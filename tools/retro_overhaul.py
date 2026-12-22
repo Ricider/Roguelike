@@ -14,6 +14,7 @@ names and sizes match what the game already loads. Run:
     python3 tools/retro_overhaul.py            # everything
     python3 tools/retro_overhaul.py cards ui   # selected groups
     python3 tools/retro_overhaul.py cards=Missile,Nuke   # selected cards
+    python3 tools/retro_overhaul.py nations=Hospital     # one card's nation variants
     python3 tools/retro_overhaul.py preview    # contact sheet only
 """
 import math
@@ -1000,6 +1001,64 @@ def draw_housing(i, atk):
     return card_frame(body, i, atk, (15, 27, 15, 80), fx)
 
 
+# ------------------------------------------------------------- hospital
+CROSS_RED = (222, 50, 58)
+
+
+def draw_hospital_card(i, atk):
+    def body(g):
+        # two-storey white block with a lower wing
+        g.r(8, 8, 18, 19, "4")
+        g.r(8, 8, 18, 1, "5")
+        g.r(25, 9, 1, 18, "3")
+        g.r(1, 16, 8, 11, "4")
+        g.r(1, 16, 8, 1, "5")
+        # rooftop helipad
+        g.r(10, 6, 14, 2, "2")
+        g.r(15, 6, 1, 2, "Y")
+        g.r(18, 6, 1, 2, "Y")
+        g.r(16, 6, 2, 1, "Y")
+        # big red cross on the facade (always red: nation palettes recolour "R")
+        g.r(14, 11, 6, 2, CROSS_RED)
+        g.r(16, 9, 2, 6, CROSS_RED)
+        # windows (glass) and the front door
+        for wx in (10, 22):
+            for wy in (11, 17):
+                g.r(wx, wy, 2, 3, "g")
+                g.p(wx, wy, "h")
+        for wx in (3, 6):
+            g.r(wx, 19, 2, 2, "g")
+        g.r(14, 20, 6, 7, "c")
+        g.r(16, 20, 2, 7, "C")
+        g.r(13, 19, 8, 1, "2")
+        # a little ambulance by the wing
+        g.r(1, 24, 7, 3, "5")
+        g.r(1, 24, 7, 1, "4")
+        g.p(4, 25, CROSS_RED)
+        g.r(6, 24, 2, 2, "g")
+        g.p(2, 27, "k")
+        g.p(6, 27, "k")
+
+    def fx(g):
+        # the cross glows, the ambulance light flashes, sparks of healing rise
+        if blink(i, (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)):
+            g.r(16, 11, 2, 2, (255, 150, 150))
+        g.p(3, 23, "R" if i % 4 < 2 else "C")
+        for st, x0 in ((0, 23), (7, 11), (14, 19)):
+            t = smoke_age(i, st, 12)
+            if 0 <= t < 1:
+                y = int(6 - t * 6)
+                a = int(255 * (1 - t))
+                col = PAL["G"] + (a,)
+                g.p(x0, y, col)
+                g.p(x0 - 1, y, col)
+                g.p(x0 + 1, y, col)
+                g.p(x0, y - 1, col)
+                g.p(x0, y + 1, col)
+
+    return card_frame(body, i, atk, (14, 28, 14, 80), fx)
+
+
 # ------------------------------------------------------------- corporation
 def draw_corp(i, atk):
     def body(g):
@@ -1144,6 +1203,7 @@ CARDS = {
     "Housing": draw_housing,
     "Corporation": draw_corp,
     "Airport": draw_airport,
+    "Hospital": draw_hospital_card,
     "Missile": draw_missile_item,
     "Nuke": draw_nuke,
 }
@@ -2606,6 +2666,8 @@ def gen_nations(only=None):
         for card in CARDS:
             if card == "RocketLauncher" or card in ITEM_CARDS:
                 continue  # legacy alias folder / items never stand on the map: shared art
+            if only and card not in only:
+                continue
             frames = nation_frames(nation, card)
             base = os.path.join(ROOT, "Assets", "Cards", card, "nations", nation)
             os.makedirs(base, exist_ok=True)
@@ -2616,7 +2678,10 @@ def gen_nations(only=None):
         print("nation", nation)
     out = os.path.join(ROOT, "build", "previews")
     os.makedirs(out, exist_ok=True)
-    sheet(preview, len(CARDS) - 1 - len(ITEM_CARDS), 4, os.path.join(out, "nations.png"))
+    if only:  # a partial run gets its own sheet (one row per nation)
+        sheet(preview, len(preview) // len(NATIONS), 4, os.path.join(out, "nations_%s.png" % "_".join(only)))
+    else:
+        sheet(preview, len(CARDS) - 1 - len(ITEM_CARDS), 4, os.path.join(out, "nations.png"))
 
 
 # ============================================================== world map
@@ -2641,6 +2706,9 @@ def main(argv):
     for gname in groups:
         if gname.startswith("cards="):     # cards=Missile,Nuke: just those cards
             gen_cards(gname[len("cards="):].split(","))
+            continue
+        if gname.startswith("nations="):   # nations=Hospital: just those cards' nation art
+            gen_nations(gname[len("nations="):].split(","))
             continue
         GROUPS[gname]()
     print("retro overhaul complete")

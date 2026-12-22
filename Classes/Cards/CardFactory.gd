@@ -44,10 +44,11 @@ static func make_insurgents_deck() -> Array:
 	return deck
 
 static func make_state_troops_deck() -> Array:
-	# State Troops: [10 wall, 10 Infantry, 3 Tank, 3 Artilery, 2 Factory, 2 Housing, 1 Barrack, 3 Anti Aircraft] =34
+	# State Troops: [10 wall, 10 Infantry, 3 Tank, 3 Artilery, 2 Factory, 2 Housing, 1 Barrack, 3 Anti Aircraft, 1 Hospital] =35
 	var deck: Array = make_starting_deck()
 	for i in range(3):
 		deck.append(AntiAircraft.new())
+	deck.append(Hospital.new())
 	deck.shuffle()
 	return deck
 
@@ -96,7 +97,7 @@ static func make_mercenaries_deck() -> Array:
 	return deck
 
 static func make_peace_keepers_deck() -> Array:
-	# Peace Keepers: [12 wall, 6 Infantry, 5 Drones, 1 Fighter Jet, 1 Corporation, 2 Housing, 2 Barrack, 3 Interceptor, 3 Anti Aircraft, 2 Airport] =37
+	# Peace Keepers: [12 wall, 6 Infantry, 5 Drones, 1 Fighter Jet, 1 Corporation, 2 Housing, 2 Barrack, 3 Interceptor, 3 Anti Aircraft, 2 Airport, 2 Hospital] =39
 	var deck: Array = []
 	for i in range(12):
 		deck.append(Wall.new())
@@ -118,6 +119,8 @@ static func make_peace_keepers_deck() -> Array:
 		deck.append(AntiAircraft.new())
 	for i in range(2):
 		deck.append(Airport.new())
+	for i in range(2):
+		deck.append(Hospital.new())
 	deck.shuffle()
 	return deck
 
@@ -154,7 +157,7 @@ static func make_horde_deck() -> Array:
 	return deck
 
 static func make_coalition_army_deck() -> Array:
-	# Coalition Army: [10 wall, 8 Infantry, 8 Drones, 2 Tank, 2 Artillery, 2 Rocket Launcher, 4 Fighter Jet, 3 Factory, 1 Housing, 2 Barrack, 1 Corporation, 2 Special Ops, 1 Interceptor, 3 Airport, 2 Bomber Jet] =51
+	# Coalition Army: [10 wall, 8 Infantry, 8 Drones, 2 Tank, 2 Artillery, 2 Rocket Launcher, 4 Fighter Jet, 3 Factory, 1 Housing, 2 Barrack, 1 Corporation, 2 Special Ops, 1 Interceptor, 3 Airport, 2 Bomber Jet, 1 Hospital] =52
 	var deck: Array = []
 	for i in range(10):
 		deck.append(Wall.new())
@@ -186,6 +189,7 @@ static func make_coalition_army_deck() -> Array:
 		deck.append(Airport.new())
 	for i in range(2):
 		deck.append(BomberJet.new())
+	deck.append(Hospital.new())
 	deck.shuffle()
 	return deck
 
@@ -243,7 +247,7 @@ static func make_corporate_troops_deck() -> Array:
 
 # --- Shop pool helper ---
 static func all_card_types() -> Array:
-	return [Wall.new(), Infantry.new(), Tank.new(), Artilery.new(), RocketLauncher.new(), Drone.new(), FighterJet.new(), BomberJet.new(), Factory.new(), Barracks.new(), Housing.new(), Corporation.new(), AntiAircraft.new(), SpecialOps.new(), Interceptor.new(), Airport.new()]
+	return [Wall.new(), Infantry.new(), Tank.new(), Artilery.new(), RocketLauncher.new(), Drone.new(), FighterJet.new(), BomberJet.new(), Factory.new(), Barracks.new(), Housing.new(), Corporation.new(), AntiAircraft.new(), SpecialOps.new(), Interceptor.new(), Airport.new(), Hospital.new()]
 
 static func random_shop_offer() -> Array:
 	var pool := all_card_types()

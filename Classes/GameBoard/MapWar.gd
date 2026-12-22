@@ -12,8 +12,10 @@
 # hits on friends within INTERCEPTOR_RANGE hexes, Fighter and Bomber Jets splash the
 # target's neighbors.
 # Terrain: non-flying units on a mountain hex take 1 less damage (minimum 1);
-# units in a forest (jungle hex) take 1 less from flying attackers (minimum 1).
+# units in a forest (jungle hex) take 2 less from flying attackers (minimum 1).
 # Buildings (walls included) can't be placed on mountains.
+# Hospitals heal their nation's units within HOSPITAL_RANGE by HOSPITAL_HEAL at the
+# start of its turn.
 # Scars: a destroyed building leaves ruins on its hex (non-flying units there take
 # RUINS_COVER less per hit); a Nuke leaves nuclear wasteland (units starting their
 # turn there take FALLOUT_DAMAGE). Items (Missile, Nuke) are one-use weapons fired
@@ -46,6 +48,7 @@ var campaign: MapCampaign = null
 var players: Dictionary = {} # nation -> Player
 var scars: Dictionary = {} # "x,y" -> "ruins" | "wasteland" (see RUINS_COVER, FALLOUT_DAMAGE)
 var last_fallout: Array = [] # [[hex, died], ...] units hurt by wasteland in the latest begin_turn
+var last_healed: Array = [] # [[hex, HP regained], ...] units a Hospital healed in the latest begin_turn
 var units: Dictionary = {} # "x,y" -> {"card": Card, "owner": String}
 var ledger: Dictionary = {} # victim nation -> {attacker nation: HP damage dealt}
 var turn: int = 1
@@ -693,6 +696,7 @@ func begin_turn(nation: String) -> void:
 	last_economy[nation] = econ
 	last_attrition = jet_attrition(nation) # stranded Fighter Jets run low
 	last_fallout = fallout(nation) # units sitting in nuclear wasteland
+	last_healed = hospital_heal(nation) # then Hospitals patch up the survivors
 	restock_shop(nation)
 	last_arrivals = arrive_reinforcements(nation) # before the refill: they can move at once
 	refill_moves(nation)
@@ -1083,6 +1087,11 @@ func _position_score(nation: String, k: String, t: Vector2i, foes: Array, enemy_
 	score -= float(wts["w_flank"]) * float(flank_at(nation, t)) # don't walk into a pincer
 	if units.has(k) and in_boat(units[k]["card"], t):
 		score -= float(wts["w_boat"]) * float(SEA_DAMAGE_PENALTY) # boats are exposed: land when it can
+	var hosp: Array = wts.get("hospitals", [])
+	if not hosp.is_empty() and units.has(k) and in_hospital_range(t, hosp):
+		var hc: Card = units[k]["card"]
+		var mx := maxi(int(hc.get_meta("map_max_hp", card_hp(hc))), 1)
+		score += float(wts["w_hospital"]) * (1.0 - clampf(float(card_hp(hc)) / float(mx), 0.0, 1.0)) # hurt: get patched up
 	var scar := str(scars.get(MapCampaign.key_of(t.x, t.y), ""))
 	if scar == "wasteland":
 		score -= float(wts["w_waste"]) # fallout every turn it stays
@@ -1108,9 +1117,10 @@ func _position_score(nation: String, k: String, t: Vector2i, foes: Array, enemy_
 
 func _move_weights(nation: String) -> Dictionary:
 	var out := {}
-	for key in ["w_inrange", "w_close", "w_wall", "w_barracks", "w_interceptor", "w_flank", "w_boat", "w_weak", "w_flag", "w_home", "w_cohesion", "w_focus", "w_waste", "w_ruins"]:
+	for key in ["w_inrange", "w_close", "w_wall", "w_barracks", "w_interceptor", "w_flank", "w_boat", "w_weak", "w_flag", "w_home", "w_cohesion", "w_focus", "w_waste", "w_ruins", "w_hospital"]:
 		out[key] = float(ai_param(nation, key))
 	out["focus_hexes"] = []
+	out["hospitals"] = hospitals_of(nation)
 	if str(ai_param(nation, "focus")) == "weakest" and float(out["w_focus"]) != 0.0:
 		var victim := focus_target(nation)
 		if victim != "":
@@ -1292,7 +1302,7 @@ const AI_DEFAULT := {
 	"w_inrange": 5.0, "w_close": 2.5, "w_wall": 4.0, "w_barracks": 2.5, "w_interceptor": 2.0,
 	"w_flank": 1.0, "w_boat": 1.5, "w_weak": 6.0, "w_stay": 3.0, "w_flag": 0.0, "w_home": 0.0,
 	"w_cohesion": 1.0, "focus": "none", "w_focus": 0.0, "thin_walls": false,
-	"w_waste": 8.0, "w_ruins": 1.0,
+	"w_waste": 8.0, "w_ruins": 1.0, "w_hospital": 4.0,
 }
 # The first AI, kept for comparisons (and as an easier opponent): pass it as ai_policy.
 const AI_CLASSIC := {
@@ -1342,6 +1352,8 @@ static func _card_value(c: Card) -> float:
 		var u := c as Unit
 		var shots := 4.0 if (c is RocketLauncher or c is Howitzer) else 1.0
 		return (u.Damage * shots * 3.0 + u.HitPoints + (6.0 if u.HasRange else 0.0)) / maxf(c.InfluenceCost, 1.0)
+	if c is Hospital: # no income, but it keeps the army alive
+		return (HOSPITAL_HEAL * 4.0 + (c as Building).HitPoints * 0.3) / maxf(c.InfluenceCost, 1.0)
 	if c is Building:
 		return ((c as Building).Income * 2.0 + (c as Building).HitPoints * 0.3) / maxf(c.InfluenceCost, 1.0)
 	if c is Item:
@@ -1450,6 +1462,17 @@ func _enemy_unit_field(nation: String, flags_too: bool = false) -> PackedInt32Ar
 				sources.append(fs[fn])
 	return MapCampaign.distance_field(sources)[0]
 
+# AI: how many of `nation`'s units a Hospital on `t` would reach (hurt ones count double).
+func _hospital_cover(nation: String, t: Vector2i) -> float:
+	var n := 0.0
+	for h in hexes_within(t, HOSPITAL_RANGE):
+		var info := unit_at(h as Vector2i)
+		if info.is_empty() or str(info["owner"]) != nation or not (info["card"] is Unit):
+			continue
+		var c: Card = info["card"]
+		n += 2.0 if (c as Unit).HitPoints < int(c.get_meta("map_max_hp", (c as Unit).HitPoints)) else 1.0
+	return n
+
 func _friendly_adjacent(nation: String, t: Vector2i, want_units: bool) -> int:
 	var n := 0
 	for nb in MapCampaign.wrapped_neighbors(t):
@@ -1477,6 +1500,9 @@ func best_hex_for(nation: String, card: Card, fdist: Dictionary = {}) -> Vector2
 			score = -d * 10.0
 		elif card is Barracks or card is Interceptor:
 			score = _friendly_adjacent(nation, tv, true) * 25.0 - d * 4.0
+		elif card is Hospital:
+			# a few hexes behind the front, where most of its units (hurt ones above all) are
+			score = _hospital_cover(nation, tv) * 8.0 - absf(d - 3.0) * 4.0
 		else:
 			score = d * 10.0 - _friendly_adjacent(nation, tv, false) * 2.0
 		score += rng.randf() * 3.0
@@ -1836,16 +1862,20 @@ func _hurt_nation(victim: String, attacker: String, amount: int) -> void:
 static func can_build_on(card: Card, t: Vector2i) -> bool:
 	return not (card is Building and WorldMap.terrain_at(t.x, t.y) == WorldMap.MOUNTAIN)
 
-# Terrain cover, min 1 damage: a non-flying unit on a mountain hex takes 1 less from
-# every hit; any unit in a forest (jungle hex) takes 1 less from flying attackers.
+# Terrain cover, min 1 damage: a non-flying unit on a mountain hex takes MOUNTAIN_COVER
+# less from every hit; any unit in a forest (jungle hex) takes FOREST_COVER less from
+# flying attackers.
+const MOUNTAIN_COVER := 1
+const FOREST_COVER := 2
+
 static func terrain_adjusted(card: Card, t: Vector2i, dmg: int, attacker: Card = null) -> int:
 	if not (card is Unit):
 		return dmg
 	var terrain := WorldMap.terrain_at(t.x, t.y)
 	if terrain == WorldMap.MOUNTAIN and not (card as Unit).Flying:
-		return maxi(1, dmg - 1)
+		return maxi(1, dmg - MOUNTAIN_COVER)
 	if terrain == WorldMap.JUNGLE and attacker is Unit and (attacker as Unit).Flying:
-		return maxi(1, dmg - 1)
+		return maxi(1, dmg - FOREST_COVER)
 	return dmg
 
 # Ruins: a non-flying unit standing in a destroyed building's rubble takes
@@ -1875,6 +1905,45 @@ func fallout(nation: String) -> Array:
 		out.append([key_to_hex(k), died])
 		if died:
 			_remove(k)
+	return out
+
+# Hospitals: at the start of its nation's turn every unit of that nation within
+# HOSPITAL_RANGE of one of its living Hospitals regains HOSPITAL_HEAL HP, never above
+# its maximum (meta "map_max_hp"). Once per turn however many Hospitals reach it;
+# buildings aren't repaired.
+const HOSPITAL_RANGE := 2
+const HOSPITAL_HEAL := 3
+
+func hospitals_of(nation: String) -> Array:
+	var out: Array = []
+	for k in cards_of(nation):
+		if units[k]["card"] is Hospital and card_hp(units[k]["card"]) > 0:
+			out.append(key_to_hex(k))
+	return out
+
+func in_hospital_range(t: Vector2i, hospitals: Array) -> bool:
+	for h in hospitals:
+		if hex_distance(t, h as Vector2i) <= HOSPITAL_RANGE:
+			return true
+	return false
+
+func hospital_heal(nation: String) -> Array:
+	var out: Array = []
+	var hospitals := hospitals_of(nation)
+	if hospitals.is_empty():
+		return out
+	for k in cards_of(nation):
+		var c: Card = units[k]["card"]
+		if not (c is Unit) or (c as Unit).HitPoints <= 0:
+			continue
+		var t := key_to_hex(k)
+		if not in_hospital_range(t, hospitals):
+			continue
+		var mx: int = int(c.get_meta("map_max_hp", (c as Unit).HitPoints))
+		var gain := mini(HOSPITAL_HEAL, mx - (c as Unit).HitPoints)
+		if gain > 0:
+			(c as Unit).HitPoints += gain
+			out.append([t, gain])
 	return out
 
 func _damage_card(k: String, amount: int) -> void:

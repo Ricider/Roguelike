@@ -24,11 +24,17 @@ func test_pixel_to_hex_roundtrip():
 	view.size = Vector2(1500, 900)
 	add_child_autofree(view)
 	view.size = Vector2(1500, 900)
+	view.center_on(Vector2i(WorldMap.GRID_W / 2, WorldMap.GRID_H / 2), 1.5)
 	var m: Array = view.metrics()
+	var seen := 0
 	for y in range(WorldMap.GRID_H):
 		for x in range(WorldMap.GRID_W):
 			var c: Vector2 = view.hex_center(x, y, m)
+			if c.x < 0 or c.y < 0 or c.x > view.size.x or c.y > view.size.y:
+				continue # the tilted camera doesn't show every hex
+			seen += 1
 			assert_eq(view.tile_at_point(c), Vector2i(x, y), "centre of (%d,%d) picks itself" % [x, y])
+	assert_gt(seen, 100, "most of the map is on screen")
 	assert_eq(view.tile_at_point(Vector2(-50, -50)), Vector2i(-1, -1), "outside map picks nothing")
 
 func test_picking_after_zoom_pan_and_wrap():

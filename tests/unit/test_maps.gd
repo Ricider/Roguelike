@@ -121,13 +121,15 @@ func _terrain_hex(kind: String) -> Vector2i:
 				return Vector2i(x, y)
 	return Vector2i(-1, -1)
 
-func test_units_in_forests_take_one_less_damage_from_flying_attackers():
+func test_units_in_forests_take_less_damage_from_flying_attackers():
 	var forest := _terrain_hex(WorldMap.JUNGLE)
 	var plain := _terrain_hex(WorldMap.GRASSLAND)
 	assert_true(forest.x >= 0 and plain.x >= 0, "found a forest and a plain hex")
 	var drone_dmg := Drone.new().Damage
 	assert_eq(_hit(Infantry.new(), plain, Drone.new()), drone_dmg, "a drone hits full on grassland")
-	assert_eq(_hit(Infantry.new(), forest, Drone.new()), drone_dmg - 1, "1 less in a forest")
+	assert_eq(_hit(Infantry.new(), forest, Drone.new()), maxi(1, drone_dmg - MapWar.FOREST_COVER), "2 less in a forest")
+	assert_eq(MapWar.FOREST_COVER, 2)
+	assert_eq(MapWar.terrain_adjusted(Infantry.new(), forest, 6, Drone.new()), 4, "6 from a flying attacker: 4 in a forest")
 	assert_eq(_hit(Infantry.new(), forest), Tank.new().Damage, "no forest cover against ground attackers")
 	assert_eq(MapWar.terrain_adjusted(Infantry.new(), forest, 1, Drone.new()), 1, "never below 1")
 	assert_eq(MapWar.terrain_adjusted(Wall.new(), forest, 5, Drone.new()), 5, "buildings get no forest cover")

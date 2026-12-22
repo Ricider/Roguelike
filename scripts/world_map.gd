@@ -74,6 +74,7 @@ const DEPLOY_ZONE := Color(0.55, 1.0, 0.5) # where a selected unit card can be s
 const ITEM_ZONE := Color(1.0, 0.62, 0.2) # where a selected Missile or Nuke can be fired
 const BLAST_ZONE := Color(1.0, 0.25, 0.2) # the blast of a Missile or Nuke aimed at the hovered hex
 const INTERCEPT_ZONE := Color(0.45, 0.95, 1.0) # what a clicked Interceptor covers
+const HOSPITAL_ZONE := Color(0.45, 1.0, 0.55) # what a clicked Hospital heals
 const MOVE_STEP := 0.12 # seconds per hex for a move's walk at 1x
 const AI_THINK_USEC := 3000 # AI planning / attack resolving per frame before it lets the map draw (keeps 60 fps)
 var _busy: bool = false
@@ -879,7 +880,7 @@ func _unit_info(k: String) -> Dictionary:
 			else:
 				notes.append("[color=#c8b89a]Boarding a boat costs 1 extra move; at sea it is %d hex slower, has %d hexes less range and takes +%d damage.[/color]" % [MapWar.SEA_PENALTY, MapWar.SEA_RANGE_PENALTY, MapWar.SEA_DAMAGE_PENALTY])
 		if WorldMap.terrain_at(t.x, t.y) == WorldMap.JUNGLE:
-			notes.append("[color=#8fcf7a]Forest cover: takes 1 less damage from flying attackers.[/color]")
+			notes.append("[color=#8fcf7a]Forest cover: takes %d less damage from flying attackers.[/color]" % MapWar.FOREST_COVER)
 		var aim := _war.predict_target(k)
 		var reach := _war.attack_range(owner, u, t)
 		if aim.is_empty():
@@ -1362,15 +1363,30 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 # -------------------------------------------------------------- map input
+# What a hex does to the fight, shown right after its terrain name: " (ground units
+# take 1 less damage; no buildings)", plus its ruins or wasteland. "" for plain ground.
+func _hex_rules(x: int, y: int) -> String:
+	var rules: Array = []
+	match WorldMap.terrain_at(x, y):
+		WorldMap.MOUNTAIN:
+			rules.append("ground units take %d less damage per hit; no buildings" % MapWar.MOUNTAIN_COVER)
+		WorldMap.JUNGLE:
+			rules.append("units take %d less damage per hit from flying attackers" % MapWar.FOREST_COVER)
+	if not WorldMap.is_land(x, y) and not WorldMap.is_void(x, y):
+		rules.append("ground units here are in boats: +%d damage taken, %d hexes less reach" % [MapWar.SEA_DAMAGE_PENALTY, MapWar.SEA_RANGE_PENALTY])
+	var out := (" (%s)" % "; ".join(rules)) if not rules.is_empty() else ""
+	if _war != null:
+		match _war.scar_at(Vector2i(x, y)):
+			"ruins": out += " · Ruins (ground units take %d less damage per hit)" % MapWar.RUINS_COVER
+			"wasteland": out += " · Nuclear wasteland (units starting their turn here take %d damage)" % MapWar.FALLOUT_DAMAGE
+	return out
+
 func _describe(x: int, y: int) -> String:
 	var c := _campaign()
 	var o := c.owner_of(x, y)
-	var text := "(%d, %d) %s" % [x, y, WorldMap.terrain_at(x, y).capitalize()]
+	var text := "(%d, %d) %s%s" % [x, y, WorldMap.terrain_at(x, y).capitalize(), _hex_rules(x, y)]
 	text += " · " + (o if o != "" else ("out of this war" if WorldMap.is_void(x, y) else ("wilderness" if WorldMap.is_land(x, y) else "open sea")))
 	if _war != null:
-		match _war.scar_at(Vector2i(x, y)):
-			"ruins": text += " · ruins: ground units here take %d less damage per hit" % MapWar.RUINS_COVER
-			"wasteland": text += " · nuclear wasteland: units starting their turn here take %d damage" % MapWar.FALLOUT_DAMAGE
 		var holder := c.capital_holder_at(x, y)
 		if holder != "":
 			var hp_p: Player = _war.players[holder]
@@ -1383,7 +1399,9 @@ func _describe(x: int, y: int) -> String:
 			if card is Unit and not (card as Unit).Flying and WorldMap.terrain_at(x, y) == WorldMap.MOUNTAIN:
 				text += " · mountain cover: takes 1 less damage"
 			if card is Unit and WorldMap.terrain_at(x, y) == WorldMap.JUNGLE:
-				text += " · forest cover: takes 1 less damage from flying attackers"
+				text += " · forest cover: takes %d less damage from flying attackers" % MapWar.FOREST_COVER
+			if card is Unit and _war.in_hospital_range(Vector2i(x, y), _war.hospitals_of(owner)):
+				text += " · in Hospital range: +%d HP a turn" % MapWar.HOSPITAL_HEAL
 			if card is Unit and not (card as Unit).Flying and _war.scar_at(Vector2i(x, y)) == "ruins":
 				text += " · ruins cover: takes %d less damage" % MapWar.RUINS_COVER
 			if card is Unit:
@@ -1420,7 +1438,7 @@ func _on_tile_hovered(x: int, y: int) -> void:
 		if why == "" and _selected is Unit and not (_selected as Unit).Flying and WorldMap.terrain_at(x, y) == WorldMap.MOUNTAIN:
 			_hover_bar.text += " (mountain: takes 1 less damage)"
 		elif why == "" and _selected is Unit and WorldMap.terrain_at(x, y) == WorldMap.JUNGLE:
-			_hover_bar.text += " (forest: takes 1 less damage from flying attackers)"
+			_hover_bar.text += " (forest: takes %d less damage from flying attackers)" % MapWar.FOREST_COVER
 		return
 	_hover_bar.text = _describe(x, y)
 
@@ -1482,6 +1500,8 @@ func _on_tile_selected(x: int, y: int) -> void:
 			_show_airport_range(str(info["owner"]), t0)
 		elif not info.is_empty() and info["card"] is Interceptor:
 			_show_interceptor_range(str(info["owner"]), t0)
+		elif not info.is_empty() and info["card"] is Hospital:
+			_show_hospital_range(str(info["owner"]), t0)
 		elif not info.is_empty() and info["card"] is FighterJet:
 			_show_jet_range(str(info["owner"]), t0) # (your own jets are picked to move instead)
 		elif not info.is_empty() and info["card"] is Unit:
@@ -1643,6 +1663,7 @@ func _start_player_turn(round_over: bool = false) -> void:
 	_report_econ = (_war.last_economy.get(_me(), {}) as Dictionary).duplicate(true)
 	_log_attrition(_me())
 	_log_fallout(_me())
+	_log_healing(_me())
 	var up: Dictionary = _war.last_upkeep
 	if int(up.get("money", 0)) > 0 or int(up.get("bio", 0)) > 0:
 		_log_line("[color=#ff9a7a]Upkeep:[/color] your army costs %d Money and %d Bio this turn." % [int(up["money"]), int(up["bio"])])
@@ -1686,6 +1707,7 @@ func _on_end_turn() -> void:
 		_war.begin_turn(n)
 		_log_attrition(n)
 		_log_fallout(n)
+		_log_healing(n)
 		if _announce_arrivals(n) and not quick:
 			await _wait(0.35)
 		var bought: Array = _war.ai_shop(n)
@@ -2229,6 +2251,27 @@ func _show_airport_range(owner: String, at: Vector2i) -> void:
 	var whose := "Your" if owner == _me() else owner + "'s"
 	_hover_bar.text = "%s Airport: Fighter Jets can be deployed and fly within %d hexes of it (shown); Bomber Jets there take 1 less damage. %d jet%s in range. Click elsewhere or Esc to hide." % [whose, MapWar.AIRPORT_RANGE, jets.size() - 1, "" if jets.size() == 2 else "s"]
 
+# A clicked Hospital (anyone's): the hexes it heals and the units it covers there.
+func _show_hospital_range(owner: String, at: Vector2i) -> void:
+	var zone := {}
+	for h in _war.hexes_within(at, MapWar.HOSPITAL_RANGE):
+		zone[h] = true
+	_view.range_zones = [{"hexes": zone, "color": HOSPITAL_ZONE}]
+	var covered: Array = [at]
+	var hurt := 0
+	for k in _war.cards_of(owner):
+		var c: Card = _war.units[k]["card"]
+		var h := MapWar.key_to_hex(k)
+		if c is Unit and MapCampaign.hex_distance(h, at) <= MapWar.HOSPITAL_RANGE:
+			covered.append(h)
+			if (c as Unit).HitPoints < int(c.get_meta("map_max_hp", (c as Unit).HitPoints)):
+				hurt += 1
+	_view.group_marks = covered
+	_view.redraw_layers()
+	var whose := "Your" if owner == _me() else owner + "'s"
+	_hover_bar.text = "%s Hospital heals units within %d hexes (shown) by %d HP at the start of each turn: %d unit%s in range, %d hurt. Click elsewhere or Esc to hide." % [
+		whose, MapWar.HOSPITAL_RANGE, MapWar.HOSPITAL_HEAL, covered.size() - 1, "" if covered.size() == 2 else "s", hurt]
+
 # A clicked Interceptor (anyone's): the hexes it covers and the cards it shields there.
 func _show_interceptor_range(owner: String, at: Vector2i) -> void:
 	var zone := {}
@@ -2323,6 +2366,18 @@ func _log_fallout(n: String) -> void:
 	var who := "Your" if n == _me() else "[color=#%s]%s[/color]'s" % [_nation_hex_color(n), n]
 	_log_line("[color=#c8f060]Fallout:[/color] %s units in the wasteland lose %d HP (%d hurt, %d lost)." % [who, MapWar.FALLOUT_DAMAGE, hurt, died])
 	_refresh_player_card()
+
+# Units a Hospital patched up at the start of `n`'s turn (MapWar.last_healed).
+func _log_healing(n: String) -> void:
+	if _war.last_healed.is_empty():
+		return
+	var total := 0
+	for hl in _war.last_healed:
+		_view.add_number(hl[0] as Vector2i, "+%d" % int(hl[1]), Color(0.45, 1.0, 0.5), 0.0)
+		total += int(hl[1])
+	var who := "Your" if n == _me() else "[color=#%s]%s[/color]'s" % [_nation_hex_color(n), n]
+	var count: int = _war.last_healed.size()
+	_log_line("[color=#7dff9a]Hospitals:[/color] %s %d unit%s regain %d HP." % [who, count, "" if count == 1 else "s", total])
 
 func _log_attrition(n: String) -> void:
 	var hit := 0
@@ -2488,7 +2543,7 @@ const REPORT_COLS := [
 	["splash", "+Splash", "Fighter and Bomber Jet splash on the target's neighbours.", "add"],
 	["blocked_interceptor", "-Interceptors", "Stopped by the defender's Interceptors (they block 75% of ranged and flying hits, and half of a Missile or Nuke).", "block"],
 	["blocked_mountain", "-Mountains", "Stopped by mountain cover (1 per hit on ground units).", "block"],
-	["blocked_forest", "-Forests", "Stopped by forest cover (1 per hit from flying attackers).", "block"],
+	["blocked_forest", "-Forests", "Stopped by forest cover (2 per hit from flying attackers).", "block"],
 	["blocked_ruins", "-Ruins", "Stopped by the rubble of destroyed buildings (2 per hit on ground units).", "block"],
 	["blocked_airport", "-Airports", "Bomber Jets near one of their Airports take 1 less damage per hit.", "block"],
 	["blocked_flying", "-Flying", "Flying units take half damage from attackers without Range.", "block"],

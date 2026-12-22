@@ -1121,6 +1121,7 @@ func _unit_base_tex() -> ImageTexture:
 var _ucache: Array = [] # entries in drawing order (north to south)
 var _ucache_sig: Array = []
 var _ucache_barracks: Array = [] # hexes of Barracks (their ripples)
+var _ucache_hospitals: Array = [] # hexes of Hospitals (their green pulse)
 var _ucache_marked: Array = [] # entries with an aura, flank arrows or a boat
 var _ucache_by_key: Dictionary = {} # "x,y" -> entry
 var _campaign_rev: int = 0 # bumped by set_campaign: ownership feeds the home-ground bonus
@@ -1269,12 +1270,15 @@ func _order_cache() -> void:
 	order.sort()
 	_ucache = []
 	_ucache_barracks.clear()
+	_ucache_hospitals.clear()
 	_ucache_marked.clear()
 	for o in order:
 		var e: Dictionary = entries[o & 0xffff]
 		_ucache.append(e)
 		if e["card"] is Barracks:
 			_ucache_barracks.append(e["t"])
+		elif e["card"] is Hospital:
+			_ucache_hospitals.append(e["t"])
 		if e["buffed"] or e["shielded"] or int(e["flank"]) > 0 or e["sea"]:
 			_ucache_marked.append(e)
 
@@ -1542,6 +1546,17 @@ func _draw_barracks_ripples(m: Array) -> void:
 				var rad: float = s * (0.9 + ph * 1.35)
 				var e: float = rad * FX_HEX_SPAN
 				_ci.draw_texture_rect_region(_fx_texture(), Rect2((cp as Vector2) - Vector2(e, e), Vector2(e, e) * 2.0), _fx(FX_HEX, rad), Color(GOLD.r, GOLD.g, GOLD.b, a))
+
+# Hospital: a slow green ring spreading out to the edge of the hexes it heals.
+func _draw_hospital_pulse(m: Array) -> void:
+	var s: float = m[0]
+	var reach: float = (float(MapWar.HOSPITAL_RANGE) + 0.5) * s * SQRT3
+	for t in _ucache_hospitals:
+		for cp in _visible_copies(t, m, reach):
+			var ph: float = fposmod(_clock * 0.35 + float(t.x * 5 + t.y) * 0.021, 1.0)
+			var a: float = (1.0 - ph) * 0.55 * minf(ph * 5.0, 1.0)
+			_ci.draw_arc(cp as Vector2, reach * (0.25 + 0.75 * ph), 0.0, TAU, 40, Color(0.4, 1.0, 0.55, a * 0.4), maxf(5.0, s * 0.3))
+			_ci.draw_arc(cp as Vector2, reach * (0.25 + 0.75 * ph), 0.0, TAU, 40, Color(0.75, 1.0, 0.8, a), maxf(1.5, s * 0.08))
 
 # The per-unit animations (buff rings, chevrons, shield bubbles, glints, Barracks
 # ripples) are sprites cut from one small texture baked at start-up, moved, turned
@@ -2263,6 +2278,7 @@ func _draw_under() -> void:
 	if war != null:
 		unit_cache()
 		_draw_barracks_ripples(m)
+		_draw_hospital_pulse(m)
 		for v in _marked_units(m):
 			if v[0]["buffed"]:
 				_draw_buff_aura(v[1], s, int(v[0]["seed"]))
