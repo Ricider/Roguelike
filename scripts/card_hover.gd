@@ -170,8 +170,8 @@ func show_card(card: Card, info: Dictionary, anchor: Rect2, below: bool = false)
 	_card_panel.visible = true
 	if card is Unit:
 		_trait_box("[Flying]" if flying else "[Grounded]",
-			("Takes half damage from attackers without Range. Gets no mountain cover. In a forest it takes %d less damage from flying attackers." % MapWar.FOREST_COVER) if flying
-			else ("On a mountain hex it takes %d less damage from every hit. In a forest it takes %d less damage from flying attackers." % [MapWar.MOUNTAIN_COVER, MapWar.FOREST_COVER]))
+			"Takes half damage from attackers without Range. The ground under it does nothing: no cover from mountains, forests or ruins, no fallout from wasteland." if flying
+			else ("Takes less damage per hit on some ground: %d from ground units on a mountain, %d from flying units in a forest, %d from anything in ruins." % [MapWar.MOUNTAIN_COVER, MapWar.FOREST_COVER, MapWar.RUINS_COVER]))
 		_trait_box("[HasRange]" if ranged else "[Melee]",
 			"Fires at a random target (any card or the flag) of the closest enemy nation, up to 8 hexes away." if ranged
 			else "Fires at the closest enemy target (card or flag) up to 4 hexes away. Deals half damage to Flying units.")

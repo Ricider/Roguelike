@@ -245,25 +245,25 @@ func test_world_starting_territories():
 	# Horde: Russia and eastern China
 	for spot in [Vector2(55.8, 37.6), Vector2(55.0, 83.0), Vector2(62.0, 130.0), Vector2(39.9, 116.4), Vector2(33.0, 116.0)]:
 		assert_eq(at.call(spot.x, spot.y), "Horde", "Russia / east China at %s" % spot)
-	# Coalition Army: all of Europe, London included
-	for spot in [Vector2(51.5, -0.1), Vector2(48.9, 2.35), Vector2(52.5, 13.4), Vector2(40.4, -3.7), Vector2(52.2, 21.0), Vector2(50.45, 30.5), Vector2(62.0, 15.0)]:
+	# Coalition Army: all of Europe, Britain included
+	for spot in [Vector2(54.0, -2.0), Vector2(45.0, 4.0), Vector2(52.5, 13.4), Vector2(40.4, -3.7), Vector2(52.2, 21.0), Vector2(50.45, 30.5), Vector2(62.0, 15.0)]:
 		assert_eq(at.call(spot.x, spot.y), "Coalition Army", "Europe at %s" % spot)
 	# Fundamentalists: West Africa
 	for spot in [Vector2(15.0, -12.0), Vector2(16.8, -3.0), Vector2(12.6, -8.0), Vector2(31.6, -7.99)]:
 		assert_eq(at.call(spot.x, spot.y), "Fundamentalists", "West Africa at %s" % spot)
-	# nobody starts with land on a continent that isn't theirs through the Bering bridge
+	# nobody starts with land on a continent that isn't theirs across the Bering Strait
 	for k in c.owner.keys():
 		var t := MapWar.key_to_hex(k)
 		if WorldMap.region_of(t.x, t.y) == 1:
 			assert_true(str(c.owner[k]) in ["Corporate Troops", "Peace Keepers"], "Americas hex %s is American" % k)
 
 func test_conquest_erodes_border_evenly():
-	# Horde (Chukotka) invades Corporate Troops' Alaska over the Bering bridge: the
-	# gains must stay near the old front instead of a thin wedge into Canada.
+	# Peace Keepers (South America) invade Corporate Troops' North America through Panama:
+	# the gains must stay near the old front instead of a thin wedge into Mexico.
 	var c := MapCampaign.new("Horde")
-	var winner := "Horde" # Siberia
-	var loser := "Corporate Troops" # Alaska
-	assert_true(c.neighbors_of(loser).has(winner), "they meet at the Bering bridge")
+	var winner := "Peace Keepers"
+	var loser := "Corporate Troops"
+	assert_true(c.neighbors_of(loser).has(winner), "they meet at Panama")
 	# rings of the loser's land by distance from the pre-war front
 	var ring: Dictionary = c._depth_from_front(winner, loser)
 	var per_ring: Dictionary = {}
@@ -271,7 +271,7 @@ func test_conquest_erodes_border_evenly():
 		per_ring[ring[k]] = int(per_ring.get(ring[k], 0)) + 1
 	var need := 0
 	var minimal := 0
-	while need < 15:
+	while need < 15 and minimal < 100:
 		minimal += 1
 		need += int(per_ring.get(minimal, 0))
 	var before: Array = c.tiles_of(winner)
@@ -386,6 +386,7 @@ func test_real_nation_shop_uses_its_own_deck():
 	for pile in [fresh.DrawPile, fresh.get_all_board_cards()]:
 		for card in pile:
 			expect[(card as Card).card_name] = int(expect.get((card as Card).card_name, 0)) + 1
+	expect["Engineer"] = MapWar.STARTING_ENGINEERS # every nation gets these on the map
 	assert_eq(weights, expect, "shop odds match the starting deck")
 	assert_true(int(weights.get("Drone", 0)) >= 8, "the deck's 8 Drones are counted")
 	assert_false(weights.has("Fighter Jet"), "Insurgents never start with jets")

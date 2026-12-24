@@ -27,8 +27,22 @@ func test_every_map_starts_a_playable_campaign():
 		assert_eq(c.alive_nations().size(), 8, "%s: all nations start with land" % id)
 		for n in WorldMap.nations():
 			var nm := str((n as Dictionary)["name"])
-			assert_false(c.neighbors_of(nm).is_empty(), "%s: %s has a neighbour to fight" % [id, nm])
-			assert_true(_pieces_hold_cities(c, nm), "%s: every piece of %s holds one of its cities" % [id, nm])
+			assert_true(_enemy_near(c, nm), "%s: %s has someone to fight, by land or a short sail" % [id, nm])
+			for sd in WorldMap.nation_seeds(nm):
+				assert_eq(c.owner_of(sd.x, sd.y), nm, "%s: %s holds its own cities" % [id, nm])
+			assert_true(c.tiles_of(nm).all(func(t): return WorldMap.is_land(t.x, t.y)), "%s: %s starts on land only" % [id, nm])
+
+# Is another nation's land within 8 hexes of `nation`'s (next door, or a short sail away)?
+func _enemy_near(c: MapCampaign, nation: String) -> bool:
+	var others: Array = []
+	for k in c.owner.keys():
+		if str(c.owner[k]) != nation:
+			others.append(MapWar.key_to_hex(str(k)))
+	var dist: PackedInt32Array = MapCampaign.distance_field(others)[0]
+	for t in c.tiles_of(nation):
+		if dist[t.y * WorldMap.GRID_W + t.x] <= 8:
+			return true
+	return false
 
 func test_regional_maps_do_not_wrap():
 	WorldMap.use_map("europe")
@@ -103,16 +117,16 @@ func _hit(target_card: Card, at: Vector2i, shooter: Card = null) -> int:
 	var log := w.fire(MapCampaign.key_of(shooter_hex.x, shooter_hex.y))
 	return int(log[0]["damage"])
 
-func test_ground_units_on_mountains_take_one_less_damage():
+func test_ground_units_on_mountains_take_two_less_damage_from_ground_units():
 	var spots := _mountain_and_plain()
 	assert_true(spots[0].x >= 0 and spots[1].x >= 0, "found a mountain and a plain hex")
 	var tank_dmg := Tank.new().Damage
 	assert_eq(_hit(Infantry.new(), spots[1]), tank_dmg, "full damage on grassland")
-	assert_eq(_hit(Infantry.new(), spots[0]), tank_dmg - 1, "1 less on a mountain")
+	assert_eq(_hit(Infantry.new(), spots[0]), tank_dmg - 2, "2 less on a mountain")
 	# flying units get no cover (a non-ranged Tank still halves vs Flying)
 	assert_eq(_hit(Drone.new(), spots[0]), tank_dmg / 2, "drones get no mountain cover")
-	assert_eq(MapWar.terrain_adjusted(Infantry.new(), spots[0], 1), 1, "never below 1")
-	assert_eq(MapWar.terrain_adjusted(Wall.new(), spots[0], 5), 5, "buildings/walls get no cover")
+	assert_eq(MapWar.terrain_adjusted(Infantry.new(), spots[0], 1, Tank.new()), 1, "never below 1")
+	assert_eq(MapWar.terrain_adjusted(Wall.new(), spots[0], 5, Tank.new()), 5, "buildings/walls get no cover")
 
 func _terrain_hex(kind: String) -> Vector2i:
 	for y in range(2, WorldMap.GRID_H - 2):
@@ -165,29 +179,6 @@ func test_buildings_cannot_be_placed_on_mountains():
 		var t := w.best_hex_for(nation, Barracks.new())
 		assert_ne(WorldMap.terrain_at(t.x, t.y), WorldMap.MOUNTAIN, "AI keeps buildings off mountains")
 
-func _pieces_hold_cities(c: MapCampaign, nm: String) -> bool:
-	var seeds: Array = WorldMap.nation_seeds(nm)
-	var seen := {}
-	for t in c.tiles_of(nm):
-		if seen.has(t):
-			continue
-		var piece: Array = [t]
-		seen[t] = true
-		var i := 0
-		while i < piece.size():
-			for nb in MapCampaign.wrapped_neighbors(piece[i]):
-				if not seen.has(nb) and c.owner_of(nb.x, nb.y) == nm:
-					seen[nb] = true
-					piece.append(nb)
-			i += 1
-		var ok := false
-		for sd in seeds:
-			if piece.has(sd):
-				ok = true
-		if not ok:
-			return false
-	return true
-
 # --- the Americas, World 2x and the newer regional maps -----------------------------
 # Land hexes reachable by land from `from` without entering `blocked` (hex -> true).
 func _walk(from: Vector2i, blocked: Dictionary = {}) -> Dictionary:
@@ -232,7 +223,7 @@ func test_new_maps_cover_their_regions():
 			["Rostock", 54.0, 12.2, true], ["Aland", 60.2, 20.0, true], ["the Baltic", 56.0, 19.0, false], ["the Gulf of Bothnia", 62.0, 19.5, false]]],
 		["mediterranean", [["Sicily", 37.5, 14.2, true], ["Crete", 35.25, 24.9, true], ["Beirut", 33.8, 35.9, true], ["Gibraltar's hinterland", 36.7, -5.5, true], ["the open sea", 34.5, 18.5, false]]],
 		["southeast_asia", [["Alice Springs", -23.7, 133.9, true], ["Tasmania", -42.0, 146.6, true], ["Borneo", 1.0, 114.0, true], ["the Coral Sea", -17.0, 152.0, false]]],
-		["middle_east", [["Istanbul's hinterland", 41.2, 28.3, true], ["Mashhad", 36.3, 59.6, true], ["Aswan", 24.1, 32.9, true], ["Aden", 13.3, 45.0, true],
+		["middle_east", [["Edirne", 41.8, 26.8, true], ["Mashhad", 36.3, 59.6, true], ["Aswan", 24.1, 32.9, true], ["Aden", 13.3, 45.0, true],
 			["the Caspian Sea", 39.5, 51.2, false], ["the Persian Gulf", 27.2, 51.2, false]]],
 	]:
 		WorldMap.use_map(spec[0])
@@ -246,6 +237,33 @@ func test_named_islands_belong_to_someone():
 	for isle in [["Corfu", 39.6, 19.85], ["Lesbos", 39.2, 26.3], ["Naxos", 37.05, 25.5], ["Santorini", 36.4, 25.43]]:
 		var t := WorldMap.hex_for_latlon(isle[1], isle[2])
 		assert_ne(c.owner_of(t.x, t.y), "", "%s has an owner" % isle[0])
+
+func test_islands_are_not_joined_to_the_mainland():
+	# [map, [[place, lat, lon, other shore, lat, lon], ...]]
+	for spec in [
+		["greece", [["Crete", 35.25, 24.9, "Sparta", 37.07, 22.43], ["Rhodes", 36.2, 28.0, "Izmir", 38.4, 27.3], ["Lesbos", 39.2, 26.3, "Izmir", 38.4, 27.3],
+			["Euboea", 38.6, 23.95, "Athens", 37.98, 23.73], ["Thrace", 41.2, 26.0, "Izmir", 38.4, 27.3]]],
+		["europe", [["London", 51.51, -0.13, "Paris", 48.86, 2.35], ["Dublin", 53.35, -6.5, "London", 51.51, -0.13], ["Madrid", 40.42, -3.7, "Algeria", 35.0, 2.0]]],
+		["scandinavia", [["Copenhagen", 55.68, 12.3, "Malmo", 55.9, 13.9], ["Copenhagen", 55.68, 12.3, "Jutland", 56.0, 9.3], ["Saaremaa", 58.4, 22.5, "Riga", 56.95, 24.4]]],
+		["mediterranean", [["Sicily", 37.5, 14.2, "Rome", 41.9, 12.7], ["Spain", 38.0, -4.0, "Morocco", 34.0, -4.0], ["Thrace", 41.5, 26.5, "Anatolia", 39.5, 32.0]]],
+		["east_asia", [["Tokyo", 35.68, 139.5, "Seoul", 37.57, 127.0], ["Taiwan", 23.7, 121.0, "Manila", 14.9, 120.98]]],
+		["southeast_asia", [["Java", -7.2, 110.0, "Sumatra", -2.5, 103.5], ["Sumatra", 0.0, 101.5, "Malaya", 4.0, 102.0], ["New Guinea", -5.5, 142.0, "Australia", -20.0, 143.0], ["Manila", 14.9, 120.98, "Borneo", 1.0, 114.0]]],
+		["world", [["Japan", 36.0, 138.0, "Beijing", 39.9, 114.0], ["Alaska", 65.0, -155.0, "Siberia", 65.0, 170.0], ["Australia", -25.0, 134.0, "New Guinea", -5.0, 141.0]]],
+	]:
+		WorldMap.use_map(spec[0])
+		for p in spec[1]:
+			var a := WorldMap.hex_for_latlon(p[1], p[2])
+			var b := WorldMap.hex_for_latlon(p[4], p[5])
+			assert_true(WorldMap.is_land(a.x, a.y), "%s: %s is land" % [spec[0], p[0]])
+			assert_true(WorldMap.is_land(b.x, b.y), "%s: %s is land" % [spec[0], p[3]])
+			assert_false(_walk(a).has(b), "%s: no walking from %s to %s" % [spec[0], p[0], p[3]])
+
+func test_real_land_links_stay():
+	for spec in [["mediterranean", [30.0, 31.0, 31.8, 35.2]], ["middle_east", [30.0, 31.2, 31.8, 35.2]], ["world", [28.0, 30.0, 33.0, 44.0]], ["greece", [37.4, 22.3, 39.6, 22.4]]]:
+		WorldMap.use_map(spec[0])
+		var a := WorldMap.hex_for_latlon(spec[1][0], spec[1][1])
+		var b := WorldMap.hex_for_latlon(spec[1][2], spec[1][3])
+		assert_true(_walk(a).has(b), "%s: Suez (or Corinth) can be walked" % spec[0])
 
 func test_old_saves_fit_a_corrected_coastline():
 	WorldMap.use_map("world")

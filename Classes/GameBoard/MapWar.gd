@@ -11,14 +11,16 @@
 # from non-ranged, Barracks +2 to adjacent units, Interceptors block 75% of ranged/flying
 # hits on friends within INTERCEPTOR_RANGE hexes, Fighter and Bomber Jets splash the
 # target's neighbors.
-# Terrain: non-flying units on a mountain hex take 1 less damage (minimum 1);
-# units in a forest (jungle hex) take 2 less from flying attackers (minimum 1).
+# Terrain only affects ground (non-flying) units standing on it: on a mountain hex
+# they take 2 less damage from ground units, in a forest (jungle hex) 2 less from
+# flying ones (never below 1).
 # Buildings (walls included) can't be placed on mountains.
 # Hospitals heal their nation's units within HOSPITAL_RANGE by HOSPITAL_HEAL at the
-# start of its turn.
-# Scars: a destroyed building leaves ruins on its hex (non-flying units there take
-# RUINS_COVER less per hit); a Nuke leaves nuclear wasteland (units starting their
-# turn there take FALLOUT_DAMAGE). Items (Missile, Nuke) are one-use weapons fired
+# start of its turn. Engineers repair their nation's buildings next to them and copy
+# cards from enemy buildings and flags next to them (see "engineers" below).
+# Scars: a destroyed building leaves ruins on its hex (ground units there take
+# RUINS_COVER less per hit); a Nuke leaves nuclear wasteland (ground units starting
+# their turn there take FALLOUT_DAMAGE). Items (Missile, Nuke) are one-use weapons fired
 # from launch sites; see "items" below.
 # A destroyed card costs its owner HP equal to its BioCost. A nation at 0 HP
 # cedes border hexes (1 per 10 HP the victor has left; x2 when it fields fewer
@@ -49,6 +51,8 @@ var players: Dictionary = {} # nation -> Player
 var scars: Dictionary = {} # "x,y" -> "ruins" | "wasteland" (see RUINS_COVER, FALLOUT_DAMAGE)
 var last_fallout: Array = [] # [[hex, died], ...] units hurt by wasteland in the latest begin_turn
 var last_healed: Array = [] # [[hex, HP regained], ...] units a Hospital healed in the latest begin_turn
+var last_repaired: Array = [] # [[hex, HP regained], ...] buildings Engineers repaired in the latest begin_turn
+var last_stolen: Array = [] # [[engineer's hex, card name, victim nation], ...] in the latest begin_turn
 var units: Dictionary = {} # "x,y" -> {"card": Card, "owner": String}
 var ledger: Dictionary = {} # victim nation -> {attacker nation: HP damage dealt}
 var turn: int = 1
@@ -128,10 +132,13 @@ const STARTING_ITEMS := {
 	"State Troops": {"Missile": 2},
 }
 
+# Every nation also gets these on top of its own deck, so every shop offers them.
+const STARTING_ENGINEERS := 2
+
 func _add_starting_items(p: Player, nation: String) -> void:
+	for i in range(STARTING_ENGINEERS):
+		p.DrawPile.append(Engineer.new())
 	var items: Dictionary = STARTING_ITEMS.get(nation, {})
-	if items.is_empty():
-		return
 	for item_name in items.keys():
 		for i in range(int(items[item_name])):
 			p.DrawPile.append(p._base_card_by_name(str(item_name)))
@@ -668,6 +675,7 @@ func income_breakdown(nation: String) -> Dictionary:
 
 func begin_turn(nation: String) -> void:
 	var p: Player = players[nation]
+	last_stolen = engineer_steal(nation) # before the draw: a stolen card is drawn right away
 	var econ := income_breakdown(nation)
 	var money0 := p.MoneySupply
 	var bio0 := p.BioSupply
@@ -697,6 +705,7 @@ func begin_turn(nation: String) -> void:
 	last_attrition = jet_attrition(nation) # stranded Fighter Jets run low
 	last_fallout = fallout(nation) # units sitting in nuclear wasteland
 	last_healed = hospital_heal(nation) # then Hospitals patch up the survivors
+	last_repaired = engineer_repair(nation) # and Engineers the buildings
 	restock_shop(nation)
 	last_arrivals = arrive_reinforcements(nation) # before the refill: they can move at once
 	refill_moves(nation)
@@ -1068,7 +1077,9 @@ func _position_score(nation: String, k: String, t: Vector2i, foes: Array, enemy_
 		var fd := MapCampaign.hex_distance(t, fl as Vector2i)
 		target_d = mini(target_d, fd)
 		flag_d = mini(flag_d, fd)
-	if target_d <= reach_hexes:
+	if units.has(k) and units[k]["card"] is Engineer:
+		score += _engineer_goal(t, wts) # not there to shoot
+	elif target_d <= reach_hexes:
 		score += float(wts["w_inrange"]) # something to shoot from here
 	elif target_d < (1 << 30):
 		score -= float(wts["w_close"]) * float(target_d - reach_hexes) # else: as close as it can get
@@ -1093,7 +1104,7 @@ func _position_score(nation: String, k: String, t: Vector2i, foes: Array, enemy_
 		var mx := maxi(int(hc.get_meta("map_max_hp", card_hp(hc))), 1)
 		score += float(wts["w_hospital"]) * (1.0 - clampf(float(card_hp(hc)) / float(mx), 0.0, 1.0)) # hurt: get patched up
 	var scar := str(scars.get(MapCampaign.key_of(t.x, t.y), ""))
-	if scar == "wasteland":
+	if scar == "wasteland" and not (units.has(k) and (units[k]["card"] as Unit).Flying):
 		score -= float(wts["w_waste"]) # fallout every turn it stays
 	elif scar == "ruins" and units.has(k) and not (units[k]["card"] as Unit).Flying:
 		score += float(wts["w_ruins"]) # cover in the rubble
@@ -1117,10 +1128,34 @@ func _position_score(nation: String, k: String, t: Vector2i, foes: Array, enemy_
 
 func _move_weights(nation: String) -> Dictionary:
 	var out := {}
-	for key in ["w_inrange", "w_close", "w_wall", "w_barracks", "w_interceptor", "w_flank", "w_boat", "w_weak", "w_flag", "w_home", "w_cohesion", "w_focus", "w_waste", "w_ruins", "w_hospital"]:
+	for key in ["w_inrange", "w_close", "w_wall", "w_barracks", "w_interceptor", "w_flank", "w_boat", "w_weak", "w_flag", "w_home", "w_cohesion", "w_focus", "w_waste", "w_ruins", "w_hospital", "w_steal", "w_repair"]:
 		out[key] = float(ai_param(nation, key))
 	out["focus_hexes"] = []
 	out["hospitals"] = hospitals_of(nation)
+	var has_engineer := false
+	for k in cards_of(nation):
+		has_engineer = has_engineer or units[k]["card"] is Engineer
+	if has_engineer: # distances to what its Engineers could copy from or repair (_engineer_goal)
+		var steal: Array = []
+		var repair: Array = []
+		for k in units.keys():
+			var c: Card = units[k]["card"]
+			if not (c is Building) or card_hp(c) <= 0:
+				continue
+			var o := str(units[k]["owner"])
+			if o != nation:
+				if not cards_made_at(o, c.card_name).is_empty():
+					steal.append(key_to_hex(k))
+			elif card_hp(c) < int(c.get_meta("map_max_hp", card_hp(c))):
+				repair.append(key_to_hex(k))
+		var fs := flag_sites()
+		for fn in fs.keys():
+			if str(fn) != nation:
+				steal.append(fs[fn])
+		if not steal.is_empty():
+			out["_steal_d"] = MapCampaign.distance_field(steal)[0]
+		if not repair.is_empty():
+			out["_repair_d"] = MapCampaign.distance_field(repair)[0]
 	if str(ai_param(nation, "focus")) == "weakest" and float(out["w_focus"]) != 0.0:
 		var victim := focus_target(nation)
 		if victim != "":
@@ -1302,7 +1337,7 @@ const AI_DEFAULT := {
 	"w_inrange": 5.0, "w_close": 2.5, "w_wall": 4.0, "w_barracks": 2.5, "w_interceptor": 2.0,
 	"w_flank": 1.0, "w_boat": 1.5, "w_weak": 6.0, "w_stay": 3.0, "w_flag": 0.0, "w_home": 0.0,
 	"w_cohesion": 1.0, "focus": "none", "w_focus": 0.0, "thin_walls": false,
-	"w_waste": 8.0, "w_ruins": 1.0, "w_hospital": 4.0,
+	"w_waste": 8.0, "w_ruins": 1.0, "w_hospital": 4.0, "w_steal": 12.0, "w_repair": 9.0,
 }
 # The first AI, kept for comparisons (and as an easier opponent): pass it as ai_policy.
 const AI_CLASSIC := {
@@ -1348,6 +1383,8 @@ func _modifier_fit(nation: String, m: Modifier) -> float:
 
 # Firepower and toughness per Influence (card_pick "value").
 static func _card_value(c: Card) -> float:
+	if c is Engineer: # worth it for the repairs and the cards, not its gun
+		return 1.0
 	if c is Unit:
 		var u := c as Unit
 		var shots := 4.0 if (c is RocketLauncher or c is Howitzer) else 1.0
@@ -1862,19 +1899,19 @@ func _hurt_nation(victim: String, attacker: String, amount: int) -> void:
 static func can_build_on(card: Card, t: Vector2i) -> bool:
 	return not (card is Building and WorldMap.terrain_at(t.x, t.y) == WorldMap.MOUNTAIN)
 
-# Terrain cover, min 1 damage: a non-flying unit on a mountain hex takes MOUNTAIN_COVER
-# less from every hit; any unit in a forest (jungle hex) takes FOREST_COVER less from
-# flying attackers.
-const MOUNTAIN_COVER := 1
+# Terrain cover, min 1 damage, for ground units only: on a mountain hex they take
+# MOUNTAIN_COVER less from ground units, in a forest (jungle hex) FOREST_COVER less
+# from flying units. Missiles and Nukes (no `attacker`) ignore both.
+const MOUNTAIN_COVER := 2
 const FOREST_COVER := 2
 
 static func terrain_adjusted(card: Card, t: Vector2i, dmg: int, attacker: Card = null) -> int:
-	if not (card is Unit):
+	if not (card is Unit) or (card as Unit).Flying or not (attacker is Unit):
 		return dmg
 	var terrain := WorldMap.terrain_at(t.x, t.y)
-	if terrain == WorldMap.MOUNTAIN and not (card as Unit).Flying:
+	if terrain == WorldMap.MOUNTAIN and not (attacker as Unit).Flying:
 		return maxi(1, dmg - MOUNTAIN_COVER)
-	if terrain == WorldMap.JUNGLE and attacker is Unit and (attacker as Unit).Flying:
+	if terrain == WorldMap.JUNGLE and (attacker as Unit).Flying:
 		return maxi(1, dmg - FOREST_COVER)
 	return dmg
 
@@ -1890,7 +1927,7 @@ func ruins_adjusted(card: Card, t: Vector2i, dmg: int) -> int:
 func scar_at(t: Vector2i) -> String:
 	return str(scars.get(MapCampaign.key_of(t.x, t.y), ""))
 
-# Nuclear wasteland: every unit of `nation` that starts its turn on it loses
+# Nuclear wasteland: every ground unit of `nation` that starts its turn on it loses
 # FALLOUT_DAMAGE HP (and is lost at 0, costing its nation no HP, like a crashed jet).
 const FALLOUT_DAMAGE := 3
 
@@ -1898,7 +1935,7 @@ func fallout(nation: String) -> Array:
 	var out: Array = []
 	for k in cards_of(nation):
 		var c: Card = units[k]["card"]
-		if not (c is Unit) or str(scars.get(k, "")) != "wasteland":
+		if not (c is Unit) or (c as Unit).Flying or str(scars.get(k, "")) != "wasteland":
 			continue
 		(c as Unit).HitPoints -= FALLOUT_DAMAGE
 		var died := (c as Unit).HitPoints <= 0
@@ -1906,6 +1943,119 @@ func fallout(nation: String) -> Array:
 		if died:
 			_remove(k)
 	return out
+
+# ------------------------------------------------------------- engineers
+# At the start of its nation's turn a living Engineer
+#   - repairs each of its nation's damaged buildings next to it by ENGINEER_REPAIR HP
+#     (never above its maximum; once per building however many Engineers touch it);
+#   - copies one card of an enemy whose building or flag it stands next to onto the top
+#     of its nation's draw pile. Only cards in that enemy's starting deck (what its shop
+#     offers) that this building makes: the units deployed there (deploy_anchors), and
+#     Missiles at Barracks and Airports. A flag makes every unit but the jets, Missiles
+#     and Nukes.
+# The odds go by 1 / InfluenceCost (half the price: twice as likely); Missiles and Nukes
+# count FLAG_ITEM_BOOST times at a flag.
+const ENGINEER_REPAIR := 3
+const FLAG_ITEM_BOOST := 10.0
+
+func engineer_repair(nation: String) -> Array:
+	var out: Array = []
+	var done: Dictionary = {}
+	for k in cards_of(nation):
+		if not (units[k]["card"] is Engineer) or card_hp(units[k]["card"]) <= 0:
+			continue
+		for nb in MapCampaign.wrapped_neighbors(key_to_hex(k)):
+			var info := unit_at(nb as Vector2i)
+			if done.has(nb) or info.is_empty() or str(info["owner"]) != nation or not (info["card"] is Building):
+				continue
+			var b := info["card"] as Building
+			if b.HitPoints <= 0:
+				continue
+			done[nb] = true
+			var gain := mini(ENGINEER_REPAIR, int(b.get_meta("map_max_hp", b.HitPoints)) - b.HitPoints)
+			if gain > 0:
+				b.HitPoints += gain
+				out.append([nb, gain])
+	return out
+
+# Names of `owner`'s cards made at one of its buildings (`site` = its card name) or at
+# its flag (`site` = "flag"): {card name: weight in the draw}.
+func cards_made_at(owner: String, site: String) -> Dictionary:
+	var out: Dictionary = {}
+	var p: Player = players.get(owner)
+	if p == null:
+		return out
+	for cn in (deck_weights.get(owner, {}) as Dictionary).keys():
+		var c: Card = p._base_card_by_name(str(cn))
+		if c == null:
+			continue
+		var made := false
+		if c is Unit:
+			made = not _airport_built(c) if site == "flag" else deploy_anchors(c).has(site)
+		elif c is Missile:
+			made = site in ["flag", "Barracks", "Airport"]
+		elif c is Nuke:
+			made = site == "flag"
+		if made:
+			out[str(cn)] = (FLAG_ITEM_BOOST if c is Item and site == "flag" else 1.0) / maxf(c.InfluenceCost, 1.0)
+	return out
+
+# What an Engineer of `nation` on `t` could copy: {[victim, card name]: chance 0..1}.
+# A card made at several places it touches counts once, at its best odds.
+func engineer_loot(nation: String, t: Vector2i) -> Dictionary:
+	var out: Dictionary = {}
+	var total := 0.0
+	var flags := flag_sites()
+	for nb in MapCampaign.wrapped_neighbors(t):
+		var sites: Array = [] # [[owner, site], ...]
+		var info := unit_at(nb as Vector2i)
+		if not info.is_empty() and str(info["owner"]) != nation and info["card"] is Building and card_hp(info["card"]) > 0:
+			sites.append([str(info["owner"]), (info["card"] as Card).card_name])
+		for fn in flags.keys():
+			if str(fn) != nation and flags[fn] == nb:
+				sites.append([str(fn), "flag"])
+		for st in sites:
+			var made := cards_made_at(st[0], st[1])
+			for cn in made.keys():
+				var key: Array = [st[0], cn]
+				var old: float = out.get(key, 0.0)
+				if made[cn] > old:
+					total += made[cn] - old
+					out[key] = made[cn]
+	for key in out.keys():
+		out[key] /= total
+	return out
+
+func engineer_steal(nation: String) -> Array:
+	var out: Array = []
+	for k in cards_of(nation):
+		if not (units[k]["card"] is Engineer) or card_hp(units[k]["card"]) <= 0:
+			continue
+		var loot := engineer_loot(nation, key_to_hex(k))
+		if loot.is_empty():
+			continue
+		var roll := rng.randf()
+		var pick: Array = loot.keys()[-1]
+		for key in loot.keys():
+			roll -= float(loot[key])
+			if roll < 0.0:
+				pick = key
+				break
+		var p: Player = players[nation]
+		p.DrawPile.append(p._base_card_by_name(str(pick[1]))) # on top (draws pop from the back)
+		out.append([key_to_hex(k), str(pick[1]), str(pick[0])])
+	return out
+
+# AI: how much an Engineer wants to stand on `t`: beside something to copy cards from,
+# or beside a damaged building of its own, else as near to one as it can get.
+func _engineer_goal(t: Vector2i, wts: Dictionary) -> float:
+	var cell: int = t.y * WorldMap.GRID_W + t.x
+	var best := -INF
+	for goal in [["_steal_d", "w_steal"], ["_repair_d", "w_repair"]]:
+		if wts.has(goal[0]):
+			var d: int = (wts[goal[0]] as PackedInt32Array)[cell]
+			best = maxf(best, float(wts[goal[1]]) - 1.5 * float(maxi(d - 1, 0)))
+	return best if best > -INF else 0.0
 
 # Hospitals: at the start of its nation's turn every unit of that nation within
 # HOSPITAL_RANGE of one of its living Hospitals regains HOSPITAL_HEAL HP, never above
@@ -2136,7 +2286,7 @@ func fire(k: String) -> Array:
 # from one of the nation's launch sites (Item.LaunchRanges: card name -> range) at
 # any hex in play within that range, for their MoneyCost. Every enemy card and
 # enemy flag within BlastRadius of the impact takes Damage (the firing nation's own
-# cards are spared; mountain, forest and ruins cover count as for any hit). If an
+# cards are spared; ruins cover counts, mountains and forests don't). If an
 # enemy Interceptor that can pay covers the impact hex (within INTERCEPTOR_RANGE)
 # it shoots the item down to half damage, for its usual 2 HP and 6 Money. A Nuke
 # leaves nuclear wasteland on the 7 hexes at its heart. The card then goes to the
@@ -2295,7 +2445,7 @@ func item_score(nation: String, item: Item, t: Vector2i) -> float:
 		var card: Card = info["card"]
 		var hp := card_hp(card)
 		if str(info["owner"]) == nation:
-			if item is Nuke and card is Unit and hex_distance(h as Vector2i, t) <= 1:
+			if item is Nuke and card is Unit and not (card as Unit).Flying and hex_distance(h as Vector2i, t) <= 1:
 				score -= 8.0 # left standing in its own fallout
 			continue
 		if hp <= 0:
@@ -2561,6 +2711,9 @@ static func from_data(d: Dictionary, c: MapCampaign, make_player: Callable, huma
 	var wd = d.get("weights", {})
 	if wd is Dictionary and not (wd as Dictionary).is_empty():
 		w.deck_weights = (wd as Dictionary).duplicate(true)
+		for nm in w.deck_weights.keys(): # saves from before Engineers existed
+			if not (w.deck_weights[nm] as Dictionary).has("Engineer"):
+				w.deck_weights[nm]["Engineer"] = STARTING_ENGINEERS
 	else:
 		# older saves: rebuild from fresh starting decks, never the (bought/trimmed) current ones
 		for nm in w.players.keys():

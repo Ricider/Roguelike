@@ -7,9 +7,15 @@ coastlines for maps with a "coast" setting. Each hex samples 7 points
 (centre + 6 around it) and is land when 3+ hit land, so thin islands such as
 Britain and Japan survive. Terrain is assigned from latitude bands and
 hand-placed boxes for real deserts, forests and mountain ranges ('j' tiles
-are drawn as dense forest/jungle). Narrow straits are bridged with land hexes
-so no capital ends up unreachable; distant islands stay separate and become
-unclaimed wilderness.
+are drawn as dense forest/jungle).
+
+Islands are islands: units cross water by boat, so nothing is joined by land that
+isn't in reality. Straits thinner than a hex are cut open (STRAITS), and an isthmus
+thinner than a hex is filled in ("isthmus": Panama). Who starts with which island is
+worked out on a "linked" copy of the map, where narrow waters are bridged ("bridges",
+"bridge") and territory spreads across them; those borders are saved with the map
+("start_owner"). Islands far from everyone stay wilderness. The
+story maps (make_story.py) are still built on the linked terrain.
 
 Projection: equirectangular over each map's lon/lat box; grid sizes are
 chosen so shapes keep their proportions at the map's middle latitude. Hexes
@@ -49,6 +55,25 @@ REGIONAL_DESERT = [(29, 31.6, 33.5, 35.5), (31, 36, 36.5, 42)]
 REGIONAL_FOREST = [(51, 53.5, 22, 33), (56, 64, 22, 60), (58, 64, 10, 20), (45, 50, 125, 135)]
 SNOW_LAT = 64.0
 
+# Straits to keep open where the hexes on both shores would touch: (lat, lon) lines
+# cut through the land of every map they cross.
+STRAITS = [
+    ("Gibraltar", [(35.95, -7.0), (35.95, -5.6), (36.1, -4.0)]),
+    ("Dardanelles and Bosporus", [(39.9, 25.9), (40.2, 26.4), (40.5, 27.0), (40.75, 28.0), (41.0, 29.05), (41.5, 29.4)]),
+    ("Dover", [(50.2, 0.2), (50.95, 1.45), (51.7, 2.4)]),
+    ("Oresund", [(56.4, 12.1), (55.95, 12.7), (55.2, 12.9)]),
+    ("Great Belt", [(56.3, 11.2), (55.4, 11.0), (54.5, 11.2)]),
+    ("Messina", [(38.6, 15.4), (38.1, 15.6), (37.5, 15.6)]),
+    ("Bab-el-Mandeb", [(13.6, 42.7), (12.6, 43.35), (12.0, 44.2)]),
+    ("Hormuz", [(26.2, 55.2), (26.6, 56.5), (25.6, 57.0)]),
+    ("Malacca", [(5.8, 97.8), (3.6, 100.2), (2.2, 101.9), (1.15, 103.6), (1.1, 104.8)]),
+    ("Sunda", [(-7.0, 104.8), (-6.0, 105.8), (-5.0, 106.3)]),
+    ("Korea Strait", [(33.4, 128.4), (34.6, 129.5), (35.9, 130.6)]),
+    ("Tsugaru", [(41.0, 139.7), (41.45, 140.7), (41.7, 141.9)]),
+    ("Tartary", [(46.5, 140.0), (49.0, 141.0), (51.6, 141.6), (53.8, 141.0)]),
+    ("Bering Strait", [(67.5, -171.0), (65.8, -169.0), (63.5, -170.0)]),
+]
+
 MAPS = {
     "world": {
         "name": "World", "blurb": "The whole Earth. Wraps east-west at the Bering Strait.",
@@ -60,12 +85,11 @@ MAPS = {
             "Peace Keepers": ("Rio de Janeiro", -22.91, -43.17), "Horde": ("Moscow", 55.76, 37.62),
             "Coalition Army": ("Paris", 48.86, 2.35), "Corporate Troops": ("San Francisco", 37.77, -122.42),
         },
-        # Sulawesi -> New Guinea: joins Australia/New Guinea to Asia so every
-        # territory there can be fought over (the gap is too wide to auto-bridge).
-        # Costa Rica -> Panama -> Colombia: the isthmus is thinner than a hex, and without
-        # it the Americas would get auto-bridged through Cuba and Jamaica instead.
-        "bridges": [(-2.0, 121.0, -2.5, 133.5), (9.5, -84.0, 7.5, -77.0)],
-        "islands": [("Havana", 21.4, -79.0)],  # Cuba: an island, not a stepping stone (see "islands" below)
+        # Sulawesi -> New Guinea, on the linked copy only
+        "bridges": [(-2.0, 121.0, -2.5, 133.5)],
+        # Costa Rica -> Panama -> Colombia: real land, but thinner than a hex
+        "isthmus": [(9.5, -84.0, 7.5, -77.0)],
+        "islands": [("Havana", 21.4, -79.0)],  # see "islands" below
         # Extra starting cities for nations spread over more than one area.
         "seeds": {
             "Peace Keepers": [("Sydney", -33.87, 151.21)],
@@ -107,7 +131,7 @@ MAPS = {
     "east_asia": {
         "name": "East Asia", "blurb": "China, Mongolia, Korea, Japan, Southeast Asia and the Philippines.",
         "grid": (45, 50), "lon": (88.0, 148.0), "lat": (54.0, 4.0), "wraps": False, "regional": True,
-        "bridges": [(22.0, 120.7, 18.4, 121.0)],  # Taiwan -> Luzon (Luzon Strait is too wide to auto-bridge)
+        "bridges": [(22.0, 120.7, 18.4, 121.0)],  # linked copy: Taiwan -> Luzon
         "cities": {
             "Corporate Troops": ("Tokyo", 35.68, 139.69), "State Troops": ("Beijing", 39.90, 116.40),
             "Coalition Army": ("Seoul", 37.57, 126.98), "Peace Keepers": ("Manila", 14.60, 120.98),
@@ -175,10 +199,11 @@ MAPS = {
         "forests": [(45.9, 47.3, 23.0, 26.0), (44.0, 45.2, 15.5, 17.5)],
     },
     # ---- maps on the finer coastlines ("coast"). Optional settings they use:
-    #   "bridge": (max gap, min size)  auto-bridge only landmasses of at least `min size`
-    #             hexes across gaps up to `max gap` (default 3, 2), so archipelagos stay islands
-    #   "islands": [(name, lat, lon)]  each gets at least one hex and is never auto-bridged; those left cut off from
-    #             every capital become an extra starting city of the nation nearest by
+    #   "bridge": (max gap, min size)  on the linked copy, auto-bridge only landmasses of at
+    #             least `min size` hexes across gaps up to `max gap` (default 3, 2)
+    #   "islands": [(name, lat, lon)]  each gets at least one hex and is never auto-bridged; those
+    #             nobody owns otherwise start with the nation whose capital is nearest
+    #   "straits": more lines to keep open, like STRAITS
     #   "fertile": boxes kept green inside a desert (river valleys)
     "greece": {
         "name": "Greece", "blurb": "The mainland, the Peloponnese, Crete and the Aegean islands, to the coast of Asia Minor.",
@@ -190,7 +215,7 @@ MAPS = {
             "Insurgents": ("Ioannina", 39.66, 20.85), "Peace Keepers": ("Larissa", 39.64, 22.42),
             "Horde": ("Alexandroupoli", 40.85, 25.87), "Corporate Troops": ("Rhodes", 36.43, 28.22),
         },
-        # Peloponnese -> Kythira -> Antikythera -> Crete, the real island chain; Rhodes -> Marmaris
+        # linked copy: Peloponnese -> Kythira -> Crete, and Rhodes -> Marmaris (so Rhodes holds the coast there)
         "bridges": [(36.5, 23.05, 35.5, 23.65), (36.4, 28.2, 36.9, 28.4)],
         "islands": [("Corfu", 39.6, 19.85), ("Lefkada", 38.72, 20.65), ("Kefalonia", 38.2, 20.55), ("Zakynthos", 37.78, 20.8),
                     ("Skiathos", 39.17, 23.45), ("Skopelos", 39.12, 23.7), ("Skyros", 38.87, 24.55), ("Limnos", 39.9, 25.2),
@@ -201,6 +226,7 @@ MAPS = {
                     ("Amorgos", 36.85, 25.9), ("Astypalaia", 36.55, 26.35), ("Patmos", 37.32, 26.55), ("Kos", 36.8, 27.1),
                     ("Karpathos", 35.6, 27.13), ("Athos", 40.3, 24.2), ("Sithonia", 40.08, 23.93), ("Kassandra", 39.94, 23.62),
                     ("Imbros", 40.2, 25.95), ("Tilos", 36.66, 27.5)],
+        "straits": [("Euripus", [(39.15, 23.0), (38.85, 23.05), (38.6, 23.45), (38.35, 23.75), (38.1, 24.05), (37.8, 24.35)])],
         # Pindus, Olympus, the Taygetos and Parnon, Rhodope, the White Mountains and Ida, western Anatolia
         "regional_mountains": [(38.6, 40.8, 20.7, 21.7), (39.7, 40.3, 22.1, 22.5), (36.8, 38.1, 22.0, 22.6), (41.2, 41.9, 23.2, 25.4),
                                (35.1, 35.4, 23.8, 24.2), (35.1, 35.35, 24.7, 25.0), (37.5, 39.3, 28.0, 29.0), (40.9, 42.0, 20.2, 21.2)],
@@ -249,7 +275,7 @@ MAPS = {
             "Coalition Army": ("Manila", 14.60, 120.98), "Horde": ("Port Moresby", -9.44, 147.18),
             "Peace Keepers": ("Sydney", -33.87, 151.21), "Fundamentalists": ("Perth", -31.95, 115.86),
         },
-        # Bali -> Flores -> Timor -> Darwin, Borneo -> Sulawesi -> New Guinea, Borneo -> Mindanao
+        # linked copy: Bali -> Flores -> Timor -> Darwin, Borneo -> Sulawesi -> New Guinea, Borneo -> Mindanao
         "bridges": [(-8.4, 115.2, -8.7, 121.0), (-8.7, 121.0, -9.5, 124.5), (-9.5, 124.5, -12.8, 130.9),
                     (-1.5, 116.5, -2.0, 120.5), (-2.0, 121.5, -2.5, 133.0), (5.0, 118.5, 7.0, 122.5)],
         "islands": [("Taiwan", 23.6, 120.9), ("Hainan", 19.2, 109.7), ("Palawan", 9.8, 118.6), ("Bali", -8.4, 115.2), ("Lombok", -8.6, 116.4),
@@ -401,6 +427,7 @@ class FineLand:
     sampled latitude (land between odd and even ones). Inland seas count as water."""
 
     def __init__(self, polys):
+        self.polys = polys
         self.by_lat = {}
         self.edges = {}
         for (_x0, _x1, _y0, _y1, ring, holes) in polys:
@@ -455,35 +482,147 @@ def components(g, land):
     return comps, seen
 
 
+def start_owners(g, land, nations, spec):
+    """Who holds what at the start: the same steps as MapCampaign.new_campaign."""
+    owner, seeds = {}, {}
+    for n in nations:
+        seeds[n["name"]] = [(p["x"], p["y"]) for p in [n] + n["seeds"]]
+        for h in seeds[n["name"]]:
+            owner[h] = n["name"]
+    claims = spec.get("claims", [])
+    for h in land:
+        if h not in owner:
+            for (nm, boxes) in claims:
+                if in_boxes(boxes, *g.center(*h)):
+                    owner[h] = nm
+                    break
+    for nm, own in seeds.items():
+        keep, stack = set(own), list(own)
+        while stack:
+            for t in g.neighbors(*stack.pop()):
+                if owner.get(t) == nm and t not in keep:
+                    keep.add(t)
+                    stack.append(t)
+        for h in [h for h, o in owner.items() if o == nm and h not in keep]:
+            del owner[h]
+
+    def americas(h):
+        return spec.get("americas_split", False) and -170.0 < norm_lon(g.center(*h)[1]) <= -20.0
+
+    claimed = {c[0] for c in claims}
+    for first in (True, False):
+        queue = [h for h, o in owner.items() if not first or o not in claimed]
+        for cur in queue:  # grows while we walk it: breadth-first
+            for t in g.neighbors(*cur):
+                if t in land and t not in owner and americas(t) == americas(cur):
+                    owner[t] = owner[cur]
+                    queue.append(t)
+    return owner
+
+
+NEAR_ISLAND = 6  # hexes of open water; further out an island is wilderness (New Zealand, Antarctica)
+
+
 def build(map_id, spec, polys):
+    """The map as played. With spec["linked"] (story maps) the terrain keeps its land bridges."""
+    linked = build_terrain(map_id, spec, polys, True)
+    if spec.get("linked"):
+        return write_map(map_id, spec, *linked)
+    g, lland, _grid, lnations = linked
+    was = start_owners(g, lland, lnations, spec)
+    g, land, grid, nations = build_terrain(map_id, spec, polys, False)
+    owner = {h: was[h] for h in land if h in was}
+    for comp in components(g, land)[0]:
+        if not any(h in owner for h in comp):
+            # nobody reached it: it goes to whoever holds the nearest land, if that is close by
+            d, nm = min((g.dist(h, t), was[t]) for h in comp for t in was)
+            if d <= NEAR_ISLAND:
+                owner.update({h: nm for h in comp})
+    for n in nations:
+        for p in [n] + n["seeds"]:
+            owner[(p["x"], p["y"])] = n["name"]
+    data = write_map(map_id, spec, g, land, grid, nations)
+    index = {n["name"]: str(i) for i, n in enumerate(nations)}
+    data["start_owner"] = ["".join(index[owner[(x, y)]] if (x, y) in owner else "." for x in range(g.W)) for y in range(g.H)]
+    save_map(map_id, data)
+    return data
+
+
+def to_hex(g, lat, lon):
+    fy = (g.lat_top - lat) / (g.lat_top - g.lat_bot)
+    y = min(g.H - 1, max(0, int(fy * g.H)))
+    x = int(((lon - g.lon0) / g.span) * g.W - 0.5 * (y & 1))
+    return min(g.W - 1, max(0, x)), y
+
+
+def cut_straits(g, land, spec):
+    for (_name, pts) in STRAITS + spec.get("straits", []):
+        for (la1, lo1), (la2, lo2) in zip(pts, pts[1:]):
+            for i in range(201):  # dense enough to leave no gap on any grid
+                la, lo = la1 + (la2 - la1) * i / 200, lo1 + (lo2 - lo1) * i / 200
+                lo = g.lon0 + (lo - g.lon0) % 360.0  # maps may count longitudes past 180
+                if g.lat_bot < la < g.lat_top and lo < g.lon1:
+                    land.discard(to_hex(g, la, lo))
+
+
+def samples(g, h):
+    """The hex's centre and 6 points around it."""
+    lat, lon = g.center(*h)
+    dlat = abs(g.lat_top - g.lat_bot) / g.H * 0.33
+    dlon = g.span / g.W * 0.33
+    return [(lat, lon)] + [(lat + dlat * math.sin(a), lon + dlon * math.cos(a)) for a in [k * math.pi / 3 for k in range(6)]]
+
+
+def detach_islands(g, land, spec, polys):
+    """Named islands whose strait is thinner than a hex: open it on the mainland's side."""
+    if not isinstance(polys, FineLand):
+        return
+    isles, spots = [], {to_hex(g, la, lo) for (_n, la, lo) in spec.get("islands", [])}
+    for (_name, la, lo) in spec.get("islands", []):
+        best = None
+        for (x0, x1, y0, y1, ring, _holes) in polys.polys:
+            if x1 - x0 > 8 or y1 - y0 > 8 or not (x0 - 0.5 < lo < x1 + 0.5 and y0 - 0.5 < la < y1 + 0.5):
+                continue
+            d = 0.0 if inside(ring, lo, la) else min(math.hypot(px - lo, py - la) for (px, py) in ring)
+            if best is None or d < best[0]:
+                best = (d, ring)
+        mine = {to_hex(g, la, lo)}
+        if best is not None and best[0] < 0.4:
+            mine |= {h for h in land if g.dist(h, to_hex(g, la, lo)) <= 12
+                     and sum(inside(best[1], x, y) for (y, x) in samples(g, h)) >= 3}
+        isles.append(mine)
+    every = set().union(*isles, spots) if isles else spots
+    cities = {to_hex(g, la, lo) for (_c, la, lo) in spec["cities"].values()}
+    for mine in isles:
+        for h in mine:
+            for t in list(g.neighbors(*h)):
+                if t not in every and t not in cities:
+                    land.discard(t)
+
+
+def build_terrain(map_id, spec, polys, linked):
     g = Grid(spec)
     W, H = g.W, g.H
     rows_last = H - 1 if spec.get("antarctica") else H
     land = set()
-    dlat = abs(g.lat_top - g.lat_bot) / H * 0.33
-    dlon = g.span / W * 0.33
     for y in range(rows_last):
         for x in range(W):
-            lat, lon = g.center(x, y)
-            pts = [(lat, lon)] + [(lat + dlat * math.sin(a), lon + dlon * math.cos(a)) for a in [k * math.pi / 3 for k in range(6)]]
-            if sum(1 for p in pts if is_land(polys, *p)) >= 3:
+            if sum(1 for p in samples(g, (x, y)) if is_land(polys, *p)) >= 3:
                 land.add((x, y))
-    # Hand-placed bridges for straits too wide to auto-bridge
-    def to_hex(lat, lon):
-        fy = (g.lat_top - lat) / (g.lat_top - g.lat_bot)
-        y = min(H - 1, max(0, int(fy * H)))
-        x = int(((lon - g.lon0) / g.span) * W - 0.5 * (y & 1))
-        return min(W - 1, max(0, x)), y
-    for (la1, lo1, la2, lo2) in spec.get("bridges", []):
-        for h in g.line(to_hex(la1, lo1), to_hex(la2, lo2)):
+    if not linked:
+        cut_straits(g, land, spec)
+        detach_islands(g, land, spec, polys)
+    # Hand-placed links: a real isthmus, and (linked copy) straits too wide to auto-bridge
+    for (la1, lo1, la2, lo2) in spec.get("isthmus", []) + (spec.get("bridges", []) if linked else []):
+        for h in g.line(to_hex(g, la1, lo1), to_hex(g, la2, lo2)):
             land.add(h)
     for (_name, la, lo) in spec.get("islands", []):
-        land.add(to_hex(la, lo))  # small islands get their hex even when it is mostly sea
-    # Bridge narrow straits: join every sizeable landmass to its nearest
-    # neighbour when the water gap is at most 3 hexes. Far islands stay separate.
+        land.add(to_hex(g, la, lo))  # small islands get their hex even when it is mostly sea
+    # Linked copy: join every sizeable landmass to its nearest neighbour when the
+    # water gap is at most 3 hexes. Far islands stay separate.
     max_gap, min_size = spec.get("bridge", (3, 2))
-    named = {to_hex(la, lo) for (_name, la, lo) in spec.get("islands", [])}  # these stay islands
-    for _ in range(40):
+    named = {to_hex(g, la, lo) for (_name, la, lo) in spec.get("islands", [])}  # these stay islands
+    for _ in range(40 if linked else 0):
         comps, owner = components(g, land)
         comps.sort(key=len, reverse=True)
         joined = False
@@ -553,21 +692,27 @@ def build(map_id, spec, polys):
             taken.add(best)
             n["seeds"].append({"city": city, "x": best[0], "y": best[1]})
     comps, owner = components(g, land)
-    # Named islands no capital can reach by land start as an extra city of the nation
+    # Linked copy: named islands no capital can reach by land start as an extra city of the nation
     # whose capital is nearest, so they are fought over, not wilderness.
     held = {owner[(n["x"], n["y"])] for n in nations}
-    for (city, lat, lon) in spec.get("islands", []):
-        h = to_hex(lat, lon)
+    for (city, lat, lon) in spec.get("islands", []) if linked else []:
+        h = to_hex(g, lat, lon)
         if owner[h] in held:
             continue
         held.add(owner[h])
         near = min(nations, key=lambda n: g.dist(h, (n["x"], n["y"])))
         near["seeds"].append({"city": city, "x": h[0], "y": h[1]})
+    return g, land, grid, nations
+
+
+def write_map(map_id, spec, g, land, grid, nations):
+    W, H = g.W, g.H
+    comps, owner = components(g, land)
     main = max(comps, key=len)
     print("%-10s grid %dx%d, land %d, landmasses %d" % (map_id, W, H, len(land), len(comps)))
     for n in nations:
         size = len(comps[owner[(n["x"], n["y"])]])
-        flag = "" if size == len(main) else "   <-- not on the main landmass!"
+        flag = "" if size == len(main) else "   (its own landmass, %d hexes)" % size
         print("   %-17s %-15s (%d,%d)%s" % (n["name"], n["capital"], n["x"], n["y"], flag))
     data = {
         "id": map_id, "name": spec["name"], "blurb": spec["blurb"],
@@ -578,10 +723,14 @@ def build(map_id, spec, polys):
         "nations": nations,
         "claims": [{"nation": n, "boxes": [list(b) for b in boxes]} for (n, boxes) in spec.get("claims", [])],
     }
+    save_map(map_id, data)
+    return data
+
+
+def save_map(map_id, data):
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, map_id + ".json"), "w") as f:
         json.dump(data, f, indent=1)
-    return data
 
 
 def main(ids):

@@ -247,7 +247,7 @@ static func make_corporate_troops_deck() -> Array:
 
 # --- Shop pool helper ---
 static func all_card_types() -> Array:
-	return [Wall.new(), Infantry.new(), Tank.new(), Artilery.new(), RocketLauncher.new(), Drone.new(), FighterJet.new(), BomberJet.new(), Factory.new(), Barracks.new(), Housing.new(), Corporation.new(), AntiAircraft.new(), SpecialOps.new(), Interceptor.new(), Airport.new(), Hospital.new()]
+	return [Wall.new(), Infantry.new(), Tank.new(), Artilery.new(), RocketLauncher.new(), Drone.new(), FighterJet.new(), BomberJet.new(), Factory.new(), Barracks.new(), Housing.new(), Corporation.new(), AntiAircraft.new(), SpecialOps.new(), Interceptor.new(), Airport.new(), Hospital.new(), Engineer.new()]
 
 static func random_shop_offer() -> Array:
 	var pool := all_card_types()

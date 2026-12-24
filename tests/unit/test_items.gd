@@ -113,10 +113,10 @@ func test_hits_on_units_in_ruins_are_cut():
 	var log := w.fire(MapCampaign.key_of(14, 10))
 	assert_eq(log.size(), 1)
 	var raw: int = w.effective_damage(A, w.units[MapCampaign.key_of(14, 10)]["card"], Vector2i(14, 10))
-	var want: int = w.ruins_adjusted(tank, Vector2i(15, 10), MapWar.terrain_adjusted(tank, Vector2i(15, 10), raw))
+	var want: int = w.ruins_adjusted(tank, Vector2i(15, 10), MapWar.terrain_adjusted(tank, Vector2i(15, 10), raw, Tank.new()))
 	assert_eq(before - tank.HitPoints, want, "the hit is cut by the ruins")
 	var st: Dictionary = w.round_stats.get(A + "|" + B, {})
-	assert_eq(int(st.get("blocked_ruins", 0)), MapWar.terrain_adjusted(tank, Vector2i(15, 10), raw) - want, "counted for the round report")
+	assert_eq(int(st.get("blocked_ruins", 0)), MapWar.terrain_adjusted(tank, Vector2i(15, 10), raw, Tank.new()) - want, "counted for the round report")
 
 func test_building_over_ruins_clears_them():
 	var w := _war()
@@ -167,7 +167,7 @@ func test_missile_blast_hits_enemies_within_one_hex():
 	assert_false(ev.is_empty(), "fired")
 	for k in hit + [below]:
 		var t := MapWar.key_to_hex(k)
-		assert_eq(int(hp0[k]) - _hp(w, k), MapWar.terrain_adjusted(w.units[k]["card"], t, 6), "%s takes 6 (less mountain cover)" % k)
+		assert_eq(int(hp0[k]) - _hp(w, k), MapWar.terrain_adjusted(w.units[k]["card"], t, 6), "%s takes 6" % k)
 	assert_eq(_hp(w, far), int(hp0[far]), "2 hexes away: untouched")
 	assert_eq(_hp(w, mine), int(hp0[mine]), "own cards are spared")
 	assert_eq(p.MoneySupply, 100 - 30, "costs 30 Money")

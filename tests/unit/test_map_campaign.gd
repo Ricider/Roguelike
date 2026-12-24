@@ -11,12 +11,11 @@ func test_starting_territory_valid():
 		var nm := str(d["name"])
 		assert_true(c.is_alive(nm), "%s alive" % nm)
 		assert_eq(c.owner_of(int(d["x"]), int(d["y"])), nm, "%s owns its capital" % nm)
-		assert_true(_every_piece_has_a_city(c, nm), "%s: every piece of territory holds one of its cities" % nm)
 	for k in c.owner.keys():
 		var parts := str(k).split(",")
 		assert_true(WorldMap.is_land(int(parts[0]), int(parts[1])), "owned tile %s is land" % k)
 
-func test_wilderness_and_bering_bridge():
+func test_wilderness_and_bering_strait():
 	var c := MapCampaign.new("Horde")
 	var last := WorldMap.GRID_W - 1
 	assert_true(WorldMap.is_land(30, WorldMap.GRID_H - 1), "Antarctic shelf is land")
@@ -24,16 +23,13 @@ func test_wilderness_and_bering_bridge():
 	var nz := WorldMap.hex_for_latlon(-42.0, 172.5)
 	assert_true(WorldMap.is_land(nz.x, nz.y), "New Zealand is land")
 	assert_eq(c.owner_of(nz.x, nz.y), "", "New Zealand is unclaimed wilderness")
-	# the Bering land bridge: a row where both map edges are land
-	var by := -1
-	for y in range(WorldMap.GRID_H):
-		if WorldMap.is_land(0, y) and WorldMap.is_land(last, y):
-			by = y
-			break
-	assert_true(by >= 0, "Bering bridge exists at the wrap seam")
-	assert_true(c.owner_of(0, by) != "", "Bering bridge west owned")
-	assert_true(c.owner_of(last, by) != "", "Bering bridge east owned")
-	assert_true(MapCampaign.wrapped_neighbors(Vector2i(0, by)).has(Vector2i(last, by)), "wrap adjacency")
+	# the Bering Strait is water, narrow enough to sail across the wrap seam
+	var alaska := WorldMap.hex_for_latlon(65.0, -155.0)
+	var chukotka := WorldMap.hex_for_latlon(66.5, -178.0)
+	assert_eq(c.owner_of(alaska.x, alaska.y), "Corporate Troops")
+	assert_eq(c.owner_of(chukotka.x, chukotka.y), "Horde")
+	assert_false(c.is_neighbor("Horde", "Corporate Troops"), "no land bridge")
+	assert_lt(MapCampaign.hex_distance(alaska, chukotka), 10, "close by, over the seam")
 
 func test_neighbors_symmetric_and_sane():
 	var c := MapCampaign.new("State Troops")
@@ -42,12 +38,9 @@ func test_neighbors_symmetric_and_sane():
 		assert_false(c.neighbors_of(nm).is_empty(), "%s has a neighbor" % nm)
 		for m in c.neighbors_of(nm):
 			assert_true(c.neighbors_of(m).has(nm), "symmetric %s/%s" % [nm, m])
-	# North America (Corporate Troops) meets Asia only at the Bering bridge, where Horde holds Siberia
-	var ct: Array = c.neighbors_of("Corporate Troops")
-	assert_true(ct.has("Horde"), "Alaska borders Russia over the Bering bridge")
-	assert_true(ct.has("Peace Keepers"), "North America meets South America at Panama")
-	assert_eq(ct.size(), 2, "no Atlantic border: Corporate Troops don't touch Europe or Africa")
-	assert_true(c.neighbors_of("Peace Keepers").has("Insurgents"), "Australia is reachable through New Guinea")
+	# by land North America (Corporate Troops) only meets South America; the rest is overseas
+	assert_eq(c.neighbors_of("Corporate Troops"), ["Peace Keepers"], "they meet at Panama, and nobody else does")
+	assert_false(c.neighbors_of("Peace Keepers").has("Insurgents"), "Australia is an island")
 	# Japan's main islands (east of Korea) are owned, so they can be fought over
 	# (a lone far-north islet can stay wilderness, like New Zealand)
 	var japan_owned := 0
@@ -111,6 +104,19 @@ func test_tiles_for_hp():
 
 func test_conquer_exact_border_transfer():
 	var c := MapCampaign.new("State Troops")
+	# (just the mainland: the Insurgents' islands are apart from the start)
+	var home := MapCampaign.key_of(WorldMap.nation_start("Insurgents").x, WorldMap.nation_start("Insurgents").y)
+	var mainland := {home: true}
+	var queue: Array = [WorldMap.nation_start("Insurgents")]
+	while not queue.is_empty():
+		for nb in MapCampaign.wrapped_neighbors(queue.pop_back()):
+			var nk := MapCampaign.key_of((nb as Vector2i).x, (nb as Vector2i).y)
+			if not mainland.has(nk) and str(c.owner.get(nk, "")) == "Insurgents":
+				mainland[nk] = true
+				queue.append(nb)
+	for t in c.tiles_of("Insurgents"):
+		if not mainland.has(MapCampaign.key_of(t.x, t.y)):
+			c.owner.erase(MapCampaign.key_of(t.x, t.y))
 	var before_w := c.tile_count("State Troops")
 	var before_l := c.tile_count("Insurgents")
 	var loser_before := {}
@@ -225,30 +231,6 @@ func test_old_grid_save_restarts_campaign():
 	assert_eq(c.alive_nations().size(), 8, "fresh world, not the stale layout")
 
 
-# Every connected piece of a nation's starting land contains its capital or a seed city
-# (Peace Keepers start on two continents: South America and Australia).
-func _every_piece_has_a_city(c: MapCampaign, nm: String) -> bool:
-	var seeds: Array = WorldMap.nation_seeds(nm)
-	var seen := {}
-	for t in c.tiles_of(nm):
-		if seen.has(t):
-			continue
-		var piece: Array = [t]
-		seen[t] = true
-		var i := 0
-		while i < piece.size():
-			for nb in MapCampaign.wrapped_neighbors(piece[i]):
-				if not seen.has(nb) and c.owner_of(nb.x, nb.y) == nm:
-					seen[nb] = true
-					piece.append(nb)
-			i += 1
-		var has_city := false
-		for sd in seeds:
-			if piece.has(sd):
-				has_city = true
-		if not has_city:
-			return false
-	return true
 
 func test_overseas_conquest_takes_the_nearest_hexes():
 	WorldMap.use_map("world")
@@ -278,11 +260,12 @@ func test_overseas_conquest_takes_the_nearest_hexes():
 	for t in taken:
 		closest_taken = mini(closest_taken, gap.call(t))
 	assert_eq(closest_taken, nearest, "starts at the nearest hex across the sea")
-	# and the rest spread from it, not from all over the loser's land
-	var joined := 0
+	# and the rest spread from it, not from all over the loser's land (a small island
+	# taken whole ends that landing: the next one starts elsewhere)
 	for t in taken:
+		var touches := false
+		var land_left := false
 		for nb in MapCampaign.wrapped_neighbors(t):
-			if taken.has(nb):
-				joined += 1
-				break
-	assert_eq(joined, taken.size() if taken.size() > 1 else 0, "taken hexes form one landing zone")
+			touches = touches or taken.has(nb)
+			land_left = land_left or c.owner_of((nb as Vector2i).x, (nb as Vector2i).y) == loser
+		assert_true(touches or not land_left, "%s is part of a landing zone, or a whole island" % t)

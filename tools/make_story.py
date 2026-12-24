@@ -832,6 +832,7 @@ def base_spec(base):
         spec = copy.deepcopy(MW.MAPS[base])
         spec.pop("claims", None)
         spec.pop("seeds", None)
+    spec["linked"] = True  # chapters are laid out for terrain with land bridges over the straits
     return spec
 
 

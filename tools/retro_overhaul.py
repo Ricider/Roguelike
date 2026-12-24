@@ -468,6 +468,45 @@ def draw_infantry(i, atk):
     return draw_soldier(i, atk, SOLDIER_TOP, SOLDIER_LEGS)
 
 
+def draw_engineer(i, atk):
+    """A soldier in a yellow hard hat, a wrench over the shoulder and a toolbox."""
+    top = list(SOLDIER_TOP)
+    hat = {0: "...YYYYY..........", 1: "..YYWWYYY.........", 2: "..YYYYYYYY........", 3: ".yyyyyyyyyy.......", 4: "...zssss..........",
+           11: ".pqqOOqqsss.......", 12: ".pqOqqOqqp........"}   # hi-vis braces, no rifle
+    for k, row in hat.items():
+        top[k] = row
+    breathe = 1 if (i // 5) % 2 and not atk else 0
+    swing = (0, -1, -2, -3, 2, 3, 2, 1)[(i // 2) % 8] if atk else 0
+
+    def body(g):
+        g.stamp(SOLDIER_LEGS, 8, 21)
+        g.stamp(top, 8, 7 + breathe)
+        # wrench in the right hand
+        y = 17 + breathe + swing
+        g.r(20, y - 7, 2, 10, "3")
+        g.r(20, y - 7, 1, 10, "4")
+        g.r(18, y - 11, 2, 4, "4")
+        g.r(22, y - 11, 2, 4, "4")
+        g.r(19, y - 8, 4, 2, "4")
+        # toolbox on the ground
+        g.r(1, 22, 7, 5, HAZARD_RED)
+        g.r(1, 22, 7, 1, (240, 110, 100))
+        g.r(3, 20, 3, 1, "2")
+        g.p(3, 21, "2")
+        g.p(5, 21, "2")
+        g.r(4, 24, 1, 1, "Y")
+
+    def fx(g):
+        if atk and swing > 0:
+            for k in range(4):      # sparks where the wrench lands
+                g.p(24 + (i * 3 + k * 2) % 5, 12 + (i + k * 3) % 6, "Y" if k % 2 else "W")
+
+    return card_frame(body, i, atk, (13, 27, 11, 90), fx)
+
+
+HAZARD_RED = (200, 44, 40)
+
+
 def draw_specops(i, atk):
     return draw_soldier(i, atk, SPECOPS_TOP, SPECOPS_LEGS, gun_x=16)
 
@@ -1188,6 +1227,7 @@ CARDS = {
     "Tank": draw_tank,
     "Infantry": draw_infantry,
     "Special Ops": draw_specops,
+    "Engineer": draw_engineer,
     "Drone": draw_drone,
     "Fighter Jet": draw_jet,
     "Bomber Jet": draw_bomber,
@@ -1296,6 +1336,7 @@ def p_missile(g, i):
 PROJECTILES = {
     "Infantry": p_bullet,
     "Special Ops": p_bullet,
+    "Engineer": p_bullet,
     "Anti Aircraft": p_flak,
     "Artilery": p_shell,
     "Howitzer": p_shell,

@@ -18,7 +18,7 @@ func test_interceptor_all_types_and_decks():
 	for c in all:
 		names.append(c.card_name)
 	assert_true(names.has("Interceptor"), "all_card_types has Interceptor")
-	assert_eq(all.size(), 17, "17 types now (Bomber Jet, Airport, Hospital)")
+	assert_eq(all.size(), 18, "18 types now (Bomber Jet, Airport, Hospital, Engineer)")
 	# Decks per latest spec (spec.py diff): Fundamentalists 38, Mercenaries 30, Peace Keepers 35, Horde 52, Coalition 46, Corporate 36
 	var coa := CardFactory.make_coalition_army_deck()
 	assert_eq(coa.size(), 52, "Coalition 52 (3 Airports, 2 Bomber Jets, 1 Hospital added)")

@@ -287,6 +287,7 @@ func _base_card_by_name(name: String) -> Card:
 		"Missile": return Missile.new()
 		"Nuke": return Nuke.new()
 		"Hospital": return Hospital.new()
+		"Engineer": return Engineer.new()
 		"Airport": return Airport.new()
 		"Factory": return Factory.new()
 		"Barracks": return Barracks.new()

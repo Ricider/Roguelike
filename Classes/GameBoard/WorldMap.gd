@@ -46,8 +46,9 @@ static var ROWS: Array = []
 static var NATIONS: Array = []
 # Optional starting-territory claims, first match wins: [{"nation", "boxes": [[lat0, lat1, lon0, lon1], ...]}]
 static var CLAIMS: Array = []
-# Story chapter maps (tools/make_story.py) fix who owns what at the start and grey
-# out everything outside the chapter's war. Empty on the normal maps.
+# Maps come with their starting borders (islands included, see tools/make_world.py);
+# without them territory grows from the cities (MapCampaign.new_campaign). Story chapter
+# maps (tools/make_story.py) also grey out everything outside the chapter's war.
 static var START_OWNER: Array = [] # rows: "0".."9" = index into NATIONS, "." = nobody
 static var VOID_ROWS: Array = []   # rows: "x" = out of play (greyed, never owned or entered)
 static var STORY_CHAPTER: int = 0  # chapter number on story maps, 0 otherwise
