@@ -20,7 +20,8 @@
 # cards from enemy buildings and flags next to them (see "engineers" below).
 # Scars: a destroyed building leaves ruins on its hex (ground units there take
 # RUINS_COVER less per hit); a Nuke leaves nuclear wasteland (ground units starting
-# their turn there take FALLOUT_DAMAGE). Items (Missile, Nuke) are one-use weapons fired
+# their turn there take FALLOUT_DAMAGE), and hexes a Nuke makes wasteland a second time
+# become deadlands: nothing can enter, cross or be built on them, flying units included. Items (Missile, Nuke) are one-use weapons fired
 # from launch sites; see "items" below.
 # A destroyed card costs its owner HP equal to its BioCost. A nation at 0 HP
 # cedes border hexes (1 per 10 HP the victor has left; x2 when it fields fewer
@@ -48,10 +49,11 @@ const REMOVE_COST: int = 25
 
 var campaign: MapCampaign = null
 var players: Dictionary = {} # nation -> Player
-var scars: Dictionary = {} # "x,y" -> "ruins" | "wasteland" (see RUINS_COVER, FALLOUT_DAMAGE)
+var scars: Dictionary = {} # "x,y" -> "ruins" | "wasteland" | "deadlands" (see RUINS_COVER, FALLOUT_DAMAGE, is_deadlands)
 var last_fallout: Array = [] # [[hex, died], ...] units hurt by wasteland in the latest begin_turn
 var last_healed: Array = [] # [[hex, HP regained], ...] units a Hospital healed in the latest begin_turn
 var last_repaired: Array = [] # [[hex, HP regained], ...] buildings Engineers repaired in the latest begin_turn
+var last_doctrine: Array = [] # card names Armageddon Doctrine gave in the latest begin_turn
 var last_stolen: Array = [] # [[engineer's hex, card name, victim nation], ...] in the latest begin_turn
 var units: Dictionary = {} # "x,y" -> {"card": Card, "owner": String}
 var ledger: Dictionary = {} # victim nation -> {attacker nation: HP damage dealt}
@@ -247,7 +249,7 @@ func place_extras(rules: Array) -> Array:
 	return placed
 
 func _extra_free(nation: String, t: Vector2i) -> bool:
-	return campaign.owner_of(t.x, t.y) == nation and not units.has(MapCampaign.key_of(t.x, t.y)) and campaign.capital_site(nation) != t
+	return campaign.owner_of(t.x, t.y) == nation and not is_deadlands(t) and not units.has(MapCampaign.key_of(t.x, t.y)) and campaign.capital_site(nation) != t
 
 func _extra_spot(nation: String, at: Dictionary, by_id: Dictionary) -> Vector2i:
 	var free: Array = []
@@ -528,7 +530,7 @@ func deploy_hexes(nation: String, card: Card) -> Array:
 		return out # no Airport, no Fighter Jets
 	for t in campaign.tiles_of(nation):
 		var tv := t as Vector2i
-		if units.has(MapCampaign.key_of(tv.x, tv.y)) or tv == flag or not can_build_on(card, tv):
+		if units.has(MapCampaign.key_of(tv.x, tv.y)) or tv == flag or is_deadlands(tv) or not can_build_on(card, tv):
 			continue
 		if card is FighterJet and not in_airport_range(nation, tv, airports):
 			continue
@@ -551,6 +553,8 @@ func can_place(nation: String, card: Card, t: Vector2i) -> String:
 		return "That hex is taken"
 	if campaign.capital_site(nation) == t:
 		return "Your flag stands here; it needs its own hex"
+	if is_deadlands(t):
+		return "Deadlands: nothing can stand there any more"
 	if not can_build_on(card, t):
 		return "Buildings can't be placed on mountains"
 	if not in_deploy_zone(nation, card, t):
@@ -676,6 +680,7 @@ func income_breakdown(nation: String) -> Dictionary:
 func begin_turn(nation: String) -> void:
 	var p: Player = players[nation]
 	last_stolen = engineer_steal(nation) # before the draw: a stolen card is drawn right away
+	last_doctrine = armageddon_supply(nation)
 	var econ := income_breakdown(nation)
 	var money0 := p.MoneySupply
 	var bio0 := p.BioSupply
@@ -714,6 +719,7 @@ func begin_turn(nation: String) -> void:
 # Units can move each turn; buildings (walls included) and flags never move.
 # Hexes per turn, first rule that applies:
 #   Flying 6  >  ranged (HasRange, modifiers included) 3  >  BioCost < MoneyCost 4  >  else 5
+# and LIGHTNING_MOVES more with the Lightning Doctrine modifier.
 # Units cross borders: they can stop on any free hex in play, enemy land and sea
 # included (ground units sail there by boat), but never on a flag. Ground units
 # pass their own cards but not other nations'; flying units pass over anything.
@@ -721,6 +727,7 @@ func begin_turn(nation: String) -> void:
 # collapses. Ground units are slower by boat, and 1-move units can't sail
 # (SEA_PENALTY). A card deployed this turn starts moving next turn. Moves left are
 # kept on the card (meta "moves_left"); missing means a full turn's worth.
+const LIGHTNING_MOVES := 2
 const MOVE_FLYING := 6
 const MOVE_RANGED := 3
 const MOVE_CHEAP := 4   # BioCost < MoneyCost (machines more than men: tanks, AA...)
@@ -730,13 +737,14 @@ func move_allowance(nation: String, card: Card) -> int:
 	if not (card is Unit):
 		return 0
 	var u := card as Unit
+	var bonus: int = LIGHTNING_MOVES if (players[nation] as Player).has_modifier("Lightning Doctrine") else 0
 	if u.Flying:
-		return MOVE_FLYING
+		return MOVE_FLYING + bonus
 	if (players[nation] as Player).has_range_for(u):
-		return MOVE_RANGED
+		return MOVE_RANGED + bonus
 	if card.BioCost < card.MoneyCost:
-		return MOVE_CHEAP
-	return MOVE_DEFAULT
+		return MOVE_CHEAP + bonus
+	return MOVE_DEFAULT + bonus
 
 # Boats: ground units are slower at sea. Boarding (a step from land onto the sea)
 # costs 1 extra move, and a turn begun at sea refills SEA_PENALTY fewer moves; so an
@@ -815,7 +823,7 @@ func reachable(k: String) -> Dictionary:
 		head += 1
 		for nb in MapCampaign.wrapped_neighbors(cur):
 			var t := nb as Vector2i
-			if t == start or WorldMap.is_void(t.x, t.y):
+			if t == start or WorldMap.is_void(t.x, t.y) or is_deadlands(t):
 				continue
 			var tk := MapCampaign.key_of(t.x, t.y)
 			if not flying and units.has(tk) and str(units[tk]["owner"]) != nation:
@@ -1104,7 +1112,7 @@ func _position_score(nation: String, k: String, t: Vector2i, foes: Array, enemy_
 		var mx := maxi(int(hc.get_meta("map_max_hp", card_hp(hc))), 1)
 		score += float(wts["w_hospital"]) * (1.0 - clampf(float(card_hp(hc)) / float(mx), 0.0, 1.0)) # hurt: get patched up
 	var scar := str(scars.get(MapCampaign.key_of(t.x, t.y), ""))
-	if scar == "wasteland" and not (units.has(k) and (units[k]["card"] as Unit).Flying):
+	if scar in ["wasteland", "deadlands"] and not (units.has(k) and (units[k]["card"] as Unit).Flying):
 		score -= float(wts["w_waste"]) # fallout every turn it stays
 	elif scar == "ruins" and units.has(k) and not (units[k]["card"] as Unit).Flying:
 		score += float(wts["w_ruins"]) # cover in the rubble
@@ -1223,7 +1231,7 @@ func restock_shop(nation: String) -> void:
 	for m in p.Modifiers:
 		if m is Modifier:
 			owned.append((m as Modifier).modifier_name)
-	shops[nation] = {"cards": cards, "mods": CardFactory.random_modifier_offer_excluding(owned), "remove_used": false}
+	shops[nation] = {"cards": cards, "mods": CardFactory.random_modifier_offer_excluding(owned, true), "remove_used": false}
 
 func shop_of(nation: String) -> Dictionary:
 	if not shops.has(nation):
@@ -1379,6 +1387,8 @@ func _modifier_fit(nation: String, m: Modifier) -> float:
 		"Conscription": return 1.0 if (players[nation] as Player).BioSupply < 60 else 0.3
 		"State of emergency": return 0.7
 		"Defensive Doctrine": return 0.6
+		"Lightning Doctrine": return 0.8 * units_n / total
+		"Armageddon Doctrine": return 2.5
 	return 0.0
 
 # Firepower and toughness per Influence (card_pick "value").
@@ -1927,7 +1937,11 @@ func ruins_adjusted(card: Card, t: Vector2i, dmg: int) -> int:
 func scar_at(t: Vector2i) -> String:
 	return str(scars.get(MapCampaign.key_of(t.x, t.y), ""))
 
-# Nuclear wasteland: every ground unit of `nation` that starts its turn on it loses
+# Hexes made wasteland twice. A unit caught there when it happens can still leave.
+func is_deadlands(t: Vector2i) -> bool:
+	return not scars.is_empty() and str(scars.get(MapCampaign.key_of(t.x, t.y), "")) == "deadlands"
+
+# Nuclear wasteland (and deadlands): every ground unit of `nation` that starts its turn on it loses
 # FALLOUT_DAMAGE HP (and is lost at 0, costing its nation no HP, like a crashed jet).
 const FALLOUT_DAMAGE := 3
 
@@ -1935,7 +1949,7 @@ func fallout(nation: String) -> Array:
 	var out: Array = []
 	for k in cards_of(nation):
 		var c: Card = units[k]["card"]
-		if not (c is Unit) or (c as Unit).Flying or str(scars.get(k, "")) != "wasteland":
+		if not (c is Unit) or (c as Unit).Flying or not (str(scars.get(k, "")) in ["wasteland", "deadlands"]):
 			continue
 		(c as Unit).HitPoints -= FALLOUT_DAMAGE
 		var died := (c as Unit).HitPoints <= 0
@@ -1979,6 +1993,21 @@ func engineer_repair(nation: String) -> Array:
 			if gain > 0:
 				b.HitPoints += gain
 				out.append([nb, gain])
+	return out
+
+# Armageddon Doctrine: each turn a chance of a Missile and, apart from it, of a Nuke, on
+# top of the draw pile just before the draw. Returns the names of the cards given.
+const ARMAGEDDON_ODDS := {"Missile": 0.5, "Nuke": 0.25}
+
+func armageddon_supply(nation: String) -> Array:
+	var p: Player = players[nation]
+	var out: Array = []
+	if not p.has_modifier("Armageddon Doctrine"):
+		return out
+	for cn in ARMAGEDDON_ODDS.keys():
+		if rng.randf() < float(ARMAGEDDON_ODDS[cn]):
+			p.DrawPile.append(p._base_card_by_name(cn))
+			out.append(cn)
 	return out
 
 # What an Engineer can copy at one of `owner`'s buildings (`site` = its card name: the
@@ -2145,7 +2174,7 @@ func _reap(attacker: String) -> Array:
 		_stat(attacker, str(info["owner"]), "kills", 1)
 		_stat(attacker, str(info["owner"]), "kill_hp", (info["card"] as Card).BioCost)
 		_hurt_nation(str(info["owner"]), attacker, (info["card"] as Card).BioCost)
-		if info["card"] is Building and str(scars.get(k, "")) != "wasteland":
+		if info["card"] is Building and not (str(scars.get(k, "")) in ["wasteland", "deadlands"]):
 			scars[k] = "ruins" # what is left of it gives ground units cover
 		var bounty := building_bounty(info["card"]) if str(info["owner"]) != attacker else 0
 		if bounty > 0 and players.has(attacker):
@@ -2317,7 +2346,8 @@ func fire(k: String) -> Array:
 # don't. If an
 # enemy Interceptor that can pay covers the impact hex (within INTERCEPTOR_RANGE)
 # it shoots the item down to half damage, for its usual 2 HP and 6 Money. A Nuke
-# leaves nuclear wasteland on the 7 hexes at its heart. The card then goes to the
+# leaves nuclear wasteland on the 7 hexes at its heart; those that already were
+# wasteland become deadlands. The card then goes to the
 # graveyard.
 
 # Living cards of `nation` that can fire `item`: [[hex, range], ...].
@@ -2384,7 +2414,8 @@ func item_interceptor(nation: String, t: Vector2i) -> Vector2i:
 
 # Fire `item` at `t`. Returns {} if it can't (see can_fire_item), else
 # {"item", "from", "to", "radius", "damage" (per hit, after interception),
-#  "intercept_from" (hex or (-1, -1)), "wasteland": [hexes], "entries": [...]}
+#  "intercept_from" (hex or (-1, -1)), "wasteland": [hexes changed], "deadlands": how many
+#  of them became deadlands, "entries": [...]}
 # where entries are shaped like fire()'s log (one per card or flag hit, with
 # "destroyed" and, on the last, "collapses"), so the screen replays them the same way.
 func fire_item(nation: String, item: Item, t: Vector2i) -> Dictionary:
@@ -2446,9 +2477,13 @@ func fire_item(nation: String, item: Item, t: Vector2i) -> Dictionary:
 			"victim": str(fn), "damage": fd, "direct": true, "intercepted": icpt.x >= 0, "destroyed": [], "splash": [],
 			"buffed": false, "intercept_from": icpt, "item": true})
 	var wasteland: Array = []
+	var deadlands := 0
 	if item is Nuke:
 		for h in hexes_within(t, 1):
-			scars[MapCampaign.key_of((h as Vector2i).x, (h as Vector2i).y)] = "wasteland"
+			var hk := MapCampaign.key_of((h as Vector2i).x, (h as Vector2i).y)
+			var again: bool = str(scars.get(hk, "")) in ["wasteland", "deadlands"]
+			scars[hk] = "deadlands" if again else "wasteland"
+			deadlands += int(again)
 			wasteland.append(h)
 	for dd in _reap(nation):
 		var de: Dictionary = by_key.get(str(dd["key"]), {})
@@ -2457,7 +2492,7 @@ func fire_item(nation: String, item: Item, t: Vector2i) -> Dictionary:
 	if not entries.is_empty():
 		_collapse_now(entries)
 	return {"item": item.card_name, "from": from, "to": t, "radius": item.BlastRadius, "damage": dmg,
-		"intercept_from": icpt, "wasteland": wasteland, "entries": entries, "nuke": item is Nuke}
+		"intercept_from": icpt, "wasteland": wasteland, "deadlands": deadlands, "entries": entries, "nuke": item is Nuke}
 
 # AI: how much firing `item` at `t` is worth to `nation` (damage it would do, kills,
 # flag hits). Damage to its own cards counts OWN_LOSS times against it, and for a Nuke
@@ -2647,6 +2682,9 @@ func _collapse_all() -> Array:
 			var blocked: Dictionary = {}
 			for k in units.keys():
 				blocked[k] = true # its own cards, and enemy units standing on its land
+			for k in scars.keys():
+				if str(scars[k]) == "deadlands":
+					blocked[k] = true
 			var site := campaign.relocate_flag(loser, blocked)
 			var fk := MapCampaign.key_of(site.x, site.y)
 			if units.has(fk):

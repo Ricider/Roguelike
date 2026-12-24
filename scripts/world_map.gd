@@ -1159,7 +1159,12 @@ func _preview_item(t: Vector2i) -> void:
 	if icpt.x >= 0:
 		text += " · %s's Interceptor covers it: half damage (%d where it lands)" % [str(_war.unit_at(icpt)["owner"]), item.damage_at(0, true)]
 	if item is Nuke:
+		var twice := 0
+		for h in _war.hexes_within(t, 1):
+			twice += int(_war.scar_at(h) == "wasteland")
 		text += " · the 7 hexes at its heart become nuclear wasteland"
+		if twice > 0:
+			text += " (%d already are: they become deadlands, which nothing can cross)" % twice
 	_hover_bar.text = text + "."
 
 # "6" for a Missile; "20 where it lands, 3 less per hex out (8 at 4 hexes)" for a Nuke.
@@ -1425,6 +1430,7 @@ func _hex_rules(x: int, y: int) -> String:
 	if _war != null:
 		match _war.scar_at(Vector2i(x, y)):
 			"ruins": out += " · Ruins (ground units take %d less damage per hit)" % MapWar.RUINS_COVER
+			"deadlands": out += " · DEADLANDS (nothing can enter, cross or be built here)"
 			"wasteland": out += " · Nuclear wasteland (ground units starting their turn here take %d damage)" % MapWar.FALLOUT_DAMAGE
 	return out
 
@@ -1671,6 +1677,8 @@ func _play_item(n: String, item: Item, t: Vector2i, quick: bool = false) -> void
 		line += " [color=#7fd8ff]%s's Interceptor shoots it down to half damage.[/color]" % str(_war.unit_at(icpt)["owner"]) if not _war.unit_at(icpt).is_empty() else " [color=#7fd8ff]An Interceptor shoots it down to half damage.[/color]"
 	if nuke:
 		line += " [color=#c8f060]Nuclear wasteland where it fell.[/color]"
+		if int(ev["deadlands"]) > 0:
+			line += " [color=#ff7a50]Nuked before: %d hex%s are deadlands now.[/color]" % [int(ev["deadlands"]), "" if int(ev["deadlands"]) == 1 else "es"]
 	_log_line(line)
 	if quick:
 		_view.release_scars()
@@ -2090,7 +2098,7 @@ func _walk_path(k: String, target: Vector2i, taken: Dictionary, min_gap: int = 1
 		if _campaign().is_alive(str(nm)):
 			flags[_campaign().capital_site(str(nm))] = true
 	var free := func(t: Vector2i) -> bool:
-		return t == home or (not taken.has(t) and not flags.has(t) and not _war.units.has(MapCampaign.key_of(t.x, t.y)))
+		return t == home or (not _war.is_deadlands(t) and not taken.has(t) and not flags.has(t) and not _war.units.has(MapCampaign.key_of(t.x, t.y)))
 	var home_d := MapCampaign.hex_distance(home, target)
 	if flying:
 		# rings around the target, nearest first: the free hex closest to home wins
@@ -2153,7 +2161,7 @@ func _walk_path(k: String, target: Vector2i, taken: Dictionary, min_gap: int = 1
 			best_score = score
 			best = t
 		for nb in MapCampaign.wrapped_neighbors(t):
-			if parent.has(nb) or MapCampaign.hex_distance(nb, target) > reach or WorldMap.is_void(nb.x, nb.y):
+			if parent.has(nb) or MapCampaign.hex_distance(nb, target) > reach or WorldMap.is_void(nb.x, nb.y) or _war.is_deadlands(nb):
 				continue
 			if not sails and not WorldMap.is_land(nb.x, nb.y):
 				continue
@@ -2449,6 +2457,8 @@ func _log_engineers(n: String) -> void:
 	if total > 0:
 		var count: int = _war.last_repaired.size()
 		_log_line("[color=#7dff9a]Engineers:[/color] %s %d building%s regain %d HP." % [who, count, "" if count == 1 else "s", total])
+	for cn in _war.last_doctrine: # Armageddon Doctrine
+		_log_line("[color=#c8f060]Armageddon Doctrine:[/color] %s arsenal gains a [b]%s[/b]." % [who, cn])
 	for st in _war.last_stolen:
 		_view.add_number(st[0] as Vector2i, "+" + str(st[1]), Color(1.0, 0.85, 0.35), 0.15)
 		_log_line("[color=#ffd966]Engineers:[/color] %s Engineer copies [b]%s[/b] from %s." % [who, st[1], "you" if str(st[2]) == _me() else str(st[2])])

@@ -2053,10 +2053,10 @@ func _draw_scars(m: Array) -> void:
 	for k in sc.keys():
 		var t := MapWar.key_to_hex(str(k))
 		for cp in _visible_copies(t, m, s * 2.0):
-			if str(sc[k]) == "wasteland":
-				_draw_wasteland(cp as Vector2, s)
-			else:
-				_draw_ruins(cp as Vector2, s, t)
+			match str(sc[k]):
+				"wasteland": _draw_wasteland(cp as Vector2, s)
+				"deadlands": _draw_deadlands(cp as Vector2, s, t)
+				_: _draw_ruins(cp as Vector2, s, t)
 
 # Rubble: a dusty tint, a few toppled blocks and a broken wall stub.
 func _draw_ruins(c: Vector2, s: float, t: Vector2i) -> void:
@@ -2075,6 +2075,31 @@ func _draw_ruins(c: Vector2, s: float, t: Vector2i) -> void:
 	var w0 := c + Vector2(-s * 0.45, s * 0.1)
 	_grid.draw_line(w0, w0 + Vector2(0, -s * 0.45), Color(0.08, 0.06, 0.06), maxf(3.0, s * 0.2))
 	_grid.draw_line(w0, w0 + Vector2(0, -s * 0.4), Color(0.6, 0.52, 0.45), maxf(1.5, s * 0.12))
+
+# Deadlands: scorched black ground split by glowing cracks round a crater, and a
+# skull. Drawn nearly opaque: it no longer matters what terrain it was.
+func _draw_deadlands(c: Vector2, s: float, t: Vector2i) -> void:
+	_grid.draw_colored_polygon(_hex_points(c, s), Color(0.07, 0.05, 0.07, 0.96))
+	_grid.draw_colored_polygon(_hex_points(c, s * 0.8), Color(0.13, 0.09, 0.1, 0.9))
+	if s < 5.0:
+		return
+	var seed_i: int = t.x * 29 + t.y * 53
+	for i in range(5): # cracks run from the crater to the rim, with a kink
+		var a: float = (float(i) + 0.35 * float((seed_i + i * 3) % 3)) * TAU / 5.0
+		var kink: float = a + (0.35 if (seed_i + i) % 2 == 0 else -0.35)
+		var pts := PackedVector2Array([c + Vector2(cos(a), sin(a)) * s * 0.4, c + Vector2(cos(kink), sin(kink)) * s * 0.62, c + Vector2(cos(a), sin(a)) * s * 0.84])
+		_grid.draw_polyline(pts, Color(0.75, 0.16, 0.05, 0.9), maxf(2.0, s * 0.11))
+		_grid.draw_polyline(pts, Color(1.0, 0.62, 0.15), maxf(1.0, s * 0.045))
+	if s < 8.0:
+		return
+	var bone := Color(0.86, 0.83, 0.74)
+	var dark := Color(0.07, 0.05, 0.07)
+	_grid.draw_circle(c, s * 0.38, dark)
+	_grid.draw_circle(c + Vector2(0, -s * 0.05), s * 0.25, bone)
+	_grid.draw_rect(Rect2(c + Vector2(-s * 0.13, s * 0.1), Vector2(s * 0.26, s * 0.17)), bone, true)
+	for side in [-1.0, 1.0]:
+		_grid.draw_circle(c + Vector2(side * s * 0.1, -s * 0.03), s * 0.075, dark)
+		_grid.draw_line(c + Vector2(side * s * 0.045, s * 0.17), c + Vector2(side * s * 0.045, s * 0.27), dark, maxf(1.0, s * 0.03))
 
 # Nuclear wasteland: a sickly glow with a radiation sign.
 func _draw_wasteland(c: Vector2, s: float) -> void:

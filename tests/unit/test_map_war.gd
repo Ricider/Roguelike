@@ -544,7 +544,8 @@ func test_flag_reforms_the_moment_its_nation_falls():
 	assert_eq(w.resolve_collapses().size(), 0, "and not again")
 
 func test_modifiers_cost_four_times_their_base_price():
-	for m in Modifier.all_modifiers():
+	var map_only: Array = Modifier.map_modifiers().map(func(x): return x.modifier_name) # listed at their final price
+	for m in Modifier.all_modifiers().filter(func(x): return not map_only.has(x.modifier_name)):
 		var base: int = -1
 		for b in Modifier._base_modifiers():
 			if (b as Modifier).modifier_name == (m as Modifier).modifier_name:

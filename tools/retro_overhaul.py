@@ -1894,11 +1894,41 @@ MOD_GLYPH = {
         "....454....",
         ".....4.....",
     ]),
+    "Armageddon Doctrine": ("p", [   # a mushroom cloud
+        "...OYYYO...",
+        ".OYYWWWYYO.",
+        "OYWWWWWWWYO",
+        "OYYWWWWWYYO",
+        ".OOYYYYYOO.",
+        "....OYO....",
+        "...OYWYO...",
+        "....OYO....",
+        "....OYO....",
+        "...OYYYO...",
+        ".RROYYYORR.",
+        "RRRRRRRRRRR",
+    ]),
+    "Lightning Doctrine": ("c", [
+        "....YYYYY..",
+        "...YYWYY...",
+        "...YWYY....",
+        "..YYWYY....",
+        "..YWWYYYYY.",
+        ".YYYYYWYY..",
+        "....YWYY...",
+        "...YYWY....",
+        "...YWY.....",
+        "..YYY......",
+        "..YY.......",
+        "..Y........",
+    ]),
 }
 
 
-def gen_modifiers():
+def gen_modifiers(only=None):
     for name, (col, glyph) in MOD_GLYPH.items():
+        if only and name not in only:
+            continue
         base = os.path.join(ROOT, "Assets", "Modifiers", name)
         for i in list(range(FR)) + [None]:
             g = Pix(32, 32)
@@ -2971,6 +3001,9 @@ def main(argv):
     for gname in groups:
         if gname.startswith("cards="):     # cards=Missile,Nuke: just those cards
             gen_cards(gname[len("cards="):].split(","))
+            continue
+        if gname.startswith("modifiers="):
+            gen_modifiers(gname[len("modifiers="):].split(","))
             continue
         if gname.startswith("nations="):   # nations=Hospital: just those cards' nation art
             gen_nations(gname[len("nations="):].split(","))

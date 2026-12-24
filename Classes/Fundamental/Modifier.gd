@@ -20,7 +20,15 @@ static func all_modifiers() -> Array:
 	var mods: Array = _base_modifiers()
 	for m in mods:
 		(m as Modifier).InfluenceCost *= PRICE_MULT
-	return mods
+	return mods + map_modifiers()
+
+# Modifiers of the world-map war, at their final prices. Nations only get them from
+# their shops there: nobody starts with one, and the old card battles don't sell them.
+static func map_modifiers() -> Array:
+	return [
+		Modifier.new("Armageddon Doctrine", "Every turn you have a 25% chance to get a Nuke and a 50% chance to get a Missile", 500),
+		Modifier.new("Lightning Doctrine", "All your units move 2 hexes further every turn, but have 20% less HP", 250),
+	]
 
 static func _base_modifiers() -> Array:
 	return [
@@ -53,6 +61,8 @@ func _modifier_base_color() -> Color:
 		"Advanced Robotics": return Color(0.18, 0.45, 0.78, 1) # electric blue
 		"Aerial Supremacy": return Color(0.22, 0.72, 0.88, 1) # cyan sky
 		"Defensive Doctrine": return Color(0.35, 0.45, 0.65, 1) # steel blue-gray
+		"Armageddon Doctrine": return Color(0.55, 0.68, 0.10, 1) # radioactive green
+		"Lightning Doctrine": return Color(0.95, 0.78, 0.15, 1) # electric yellow
 		_: return Color(0.2, 0.2, 0.25, 1)
 
 func _modifier_border_color() -> Color:
@@ -69,6 +79,8 @@ func _modifier_icon() -> String:
 		"Advanced Robotics": return "⚙"
 		"Aerial Supremacy": return "✈"
 		"Defensive Doctrine": return "🛡"
+		"Armageddon Doctrine": return "☢"
+		"Lightning Doctrine": return "⚡"
 		_: return "◈"
 
 func get_static_sprite() -> Texture2D:

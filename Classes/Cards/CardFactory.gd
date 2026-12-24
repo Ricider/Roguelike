@@ -260,8 +260,12 @@ static func random_shop_offer() -> Array:
 static func random_modifier_offer() -> Array:
 	return random_modifier_offer_excluding([])
 
-static func random_modifier_offer_excluding(owned_names: Array) -> Array:
+# `map_war`: also offer the modifiers that only exist in the world-map war.
+static func random_modifier_offer_excluding(owned_names: Array, map_war: bool = false) -> Array:
 	var pool := Modifier.all_modifiers()
+	if not map_war:
+		var map_only: Array = Modifier.map_modifiers().map(func(m): return (m as Modifier).modifier_name)
+		pool = pool.filter(func(m): return not map_only.has((m as Modifier).modifier_name))
 	# Exclude already-owned modifiers so shop never offers them
 	var filtered: Array = []
 	for m in pool:

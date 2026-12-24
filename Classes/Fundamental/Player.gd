@@ -262,6 +262,9 @@ func effective_hitpoints_for(card: Card) -> int:
 			hp = int(hp * 0.5)
 			if hp < 1:
 				hp = 1
+	# Lightning Doctrine: units 20% less HP
+	if has_modifier("Lightning Doctrine") and card is Unit:
+		hp = maxi(1, int(hp * 0.8))
 	# Defensive Doctrine: +10 HP
 	if has_modifier("Defensive Doctrine"):
 		hp += 10
