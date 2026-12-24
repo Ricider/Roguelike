@@ -1,0 +1,393 @@
+{
+ "id": "story_insurgents_10",
+ "name": "The Twelfth Sun",
+ "blurb": "While the whole world marches on the front door, Dara goes home by the back.",
+ "grid_w": 53,
+ "grid_h": 38,
+ "wraps": false,
+ "lon0": 8.0,
+ "lon_span": 40.0,
+ "lat_top": 47.0,
+ "lat_bot": 27.0,
+ "americas_split": false,
+ "rows": [
+  "mmmmmmmggggggggggggggggggggggggggggggg..ggggggggggggg",
+  "mmmmmmggggggggggggggggggggggg...ggg....gggggggggggggg",
+  "mmmmmmmmggggggggggggggggggggg....ggg...gggggggggggggg",
+  "mmmmm..ggggggggggggggggggggg....ggggg.ggggggggggggggg",
+  "mmmmmm...ggmmgmmgggggggggggg......m....gggggggggggggg",
+  ".mmmgm...ggmmmmmggggggggggg.............ggggggggggggg",
+  "...gggm...gmmmmmmgggggggggg...............mgmmmmmgmmm",
+  "...gggm.....mmmmmggggggggg................mmmmmmmmmmg",
+  ".gggggmmm....mmmmggggggggg..................mmmmmmmmg",
+  "gg..ggmmm.....mmmgmmmmmggg.......ggg........mmmmmmmmg",
+  ".g....ggggg....ggggmmmmmgggg...ggggggg......mmmmgmmgg",
+  "g......ggggg..ggggmmmmmggg.ggggggggggggggmmmgmggggggg",
+  "gg.......ggggg.gggggg...ggggggggggggggggggmmmmmmggggg",
+  "gg.......gg....gggg.....gggggggggggggggggmmmmmggggggg",
+  "gg........gg....gggg....ggggggggggggggggggmmmmmmggggg",
+  "..........g.....gggg....gggggggggggggggggmmmmgmgggggg",
+  ".........gg......gggg...gggggmmgmmmmmmggggggggggggggg",
+  ".....gggg........gggg...gggggmmmmmmmmmggggggggggggggg",
+  ".gg....ggg........gg......gggmmmmmmmmmggggggggggggggg",
+  "ggg.....g.........g......ggggmmmmmmmggggggggggggggggg",
+  "gggg........................gg..ggg..mggggggggggggggg",
+  "ggg.............................g....gddddddgggggggmg",
+  "gggg.................ggg.........gg..mddddddgggggggmg",
+  "ggg.............................g...ggdddddddgggggmmm",
+  "ggg..................................gdddddddgggggmmm",
+  "ggg.................................gdddddddggggggmmm",
+  "ggggg...............................ggdddddddgggggmmm",
+  "gggggggg........ggg................ggddddddgdgggggmmm",
+  "gggddgdggg......gdgggd.............gggdddddddgggggmmm",
+  "gdggdgdgdd.....gdddggddgd....gd...gggdggggdddggggggmm",
+  "ddddddddddddd...ddddggddgddgddddggdddgdgggggdggdgdmmm",
+  "ddgdgdddgdddddgddddddddgddddddggdddgdddgdddddgddddgmm",
+  "dddddddddddgddddddddgddddddddggddgdddddddgdgdddgddgmm",
+  "dddddddddddddddgdgdddgdddddggdddgggdddddddddddddddmmm",
+  "dddddddddddddddddddddddddddggdgdggggdgdddgdddgdddgddd",
+  "ddddddddddddddddddddddddddgddgggdgddgddgddddddddddddd",
+  "ddddddddddddddddddddddgdddddddddggg.ddddddddddddddddd",
+  "dddddddddddddddddddddddgdgdgddgdd...ddddddddddddddddd"
+ ],
+ "nations": [
+  {
+   "name": "Insurgents",
+   "capital": "Hakkari",
+   "x": 46,
+   "y": 17,
+   "seeds": []
+  },
+  {
+   "name": "State Troops",
+   "capital": "Ankara",
+   "x": 32,
+   "y": 13,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".................................111........1111.....",
+  "...............................1111111......11111....",
+  "...............................11111111111111111.....",
+  "...............................111111111111111111....",
+  "...............................11111111111111111.....",
+  "...............................111111111111111111....",
+  "...............................11111111111110000.....",
+  "...............................111111111111110000....",
+  "...............................11111111111110000.....",
+  "...............................111111111111110000....",
+  "...............................11111111111110000.....",
+  "................................111..111111110000....",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  "....................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 10,
+ "story_campaign": "insurgents",
+ "extras": [
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 6,
+   "at": {
+    "random": true,
+    "terrain": "mountain"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Special Ops",
+   "count": 3,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     37.57,
+     43.74
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Drone",
+   "count": 3,
+   "at": {
+    "near": [
+     37.57,
+     43.74
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "random": true,
+    "terrain": "mountain"
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     37.57,
+     43.74
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "State Troops",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "Insurgents"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Insurgents"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     37.91,
+     40.23
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Howitzer",
+   "count": 1,
+   "at": {
+    "near": [
+     39.75,
+     37.02
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "near": [
+     39.93,
+     32.85
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "near": [
+     39.75,
+     37.02
+    ]
+   },
+   "turn": 9
+  }
+ ],
+ "setup": {
+  "Insurgents": {
+   "max_hp": 150,
+   "influence": 120
+  },
+  "State Troops": {
+   "max_hp": 170,
+   "influence": 50
+  }
+ },
+ "forces": {
+  "title": "Home by the Back Door",
+  "lines": [
+   "Same hills, same enemy. This time you have the whole world on your side, a [war chest] of 120 Influence, and Brandt's old air force from round 5.",
+   "The State Troops have [170 HP], and tanks coming from Ankara in rounds 5 and 9.",
+   "Take [Diyarbakir] and [Adana], and break them [4 times]. Then nobody will ever have to chase you off a hill again."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take back Diyarbakir and Adana",
+    "cities": [
+     {
+      "name": "Diyarbakir",
+      "hex": [
+       42,
+       17
+      ]
+     },
+     {
+      "name": "Adana",
+      "hex": [
+       35,
+       19
+      ]
+     }
+    ],
+    "id": "capture_"
+   },
+   {
+    "type": "break",
+    "text": "Break the State Troops 4 times",
+    "nation": "State Troops",
+    "n": 4,
+    "id": "home"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Plant the flag in Ankara",
+    "cities": [
+     {
+      "name": "Ankara",
+      "hex": [
+       32,
+       13
+      ]
+     }
+    ],
+    "id": "bonus_ankara",
+    "reward": {
+     "influence": 60
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "baran",
+      "My sister's boys again. And their boys. Has it been that long?"
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 6
+    },
+    "radio": [
+     [
+      "aydar",
+      "Commander Dara, this is Aydar. I used to be a major. There is nobody guarding the southern gate at Diyarbakir. I should know. I wrote the rota."
+     ]
+    ],
+    "do": [
+     {
+      "give": {
+       "State Troops": {
+        "hp": -20
+       }
+      }
+     }
+    ],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}

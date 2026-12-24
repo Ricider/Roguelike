@@ -1,0 +1,428 @@
+{
+ "id": "story_corporate_10",
+ "name": "Final Offer",
+ "blurb": "The world is uniting against the State Troops. The board joins, for a fee.",
+ "grid_w": 43,
+ "grid_h": 50,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 60.0,
+ "lat_top": 71.0,
+ "lat_bot": 34.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss............",
+  "......................ssssssss.............",
+  ".....................sssssssssssss.........",
+  "...................sssssssssssssssss...ss..",
+  "...................sssssssssssssssssss..ss.",
+  "..................ssssssssssssssssssss..s.s",
+  "..................sssssssssssssss..ss.sssss",
+  ".................sssssss..sssssss....ssssss",
+  "................ssssssss..ssssssss.ssssssss",
+  "...............mmmmgjgg.jgggjggggjgggggjggj",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjj",
+  "............ggmjjmjmj..gjgjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj...gj..jjjjjjjjjjjjjj",
+  "............ggggjjjjj.....g.jjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjj",
+  "....gg..........gjjg.....jjjjjjjjjjjjjjjjjj",
+  "....ggg........g.gggg...j.jjjjjjjjjjjjgjjjg",
+  "....gg........gg.ggg...gjggjgjjjgjjjgggjgjj",
+  "....ggg.......gg.gg.....ggggggggggggggggggg",
+  "...gggg.......g.g......gggggggggggggggggggg",
+  "..gg..gg.......g.g..ggggggggggggggggggggggg",
+  ".ggg..gg.....gggggggggggggggggggggggggggggg",
+  "..gg.ggggg..ggggggggggggjgjjjjjjggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjgggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjgggggggggggg",
+  "....ggg..gggggggggggggggggggggggggggggggggg",
+  ".........gggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmmmgggggggggggggggg",
+  ".....ggggggggggggggggggggmmgggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmgggggggggggggggg",
+  ".......ggggggmmmmmmgggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.gg..gggggggg",
+  "........gggggmmmmmgggggggggggg..gg.gggggggg",
+  ".......ggggggmmmm..ggmmgggggg...m..gggggggg",
+  ".......ggggggg.ggg..mmmmggggg........ggmgmm",
+  "..ggggggggg.g..ggm..mmmggggg.........mmmmmm",
+  "..gggggmmmm....gggm...mgggggg.........mmmmm",
+  ".ggggggggg....g..mgg..mgmmmg...ggg....mmmmg",
+  "..gggggggg....g...ggg.ggmmmggggggggggmgmggm",
+  "..gggggg......g....gg.ggg..gggggggggmmmmggg",
+  "..ggggggg.....gg....g..gg..ggggggggggmmmggg",
+  ".ggggggg...........g...gg..gggggggggmgmgggg",
+  "..gggggg..........gg....gg..ggmmmmmgggggggg",
+  "..ggggg..........gg....gg...ggmmmmmgggggggg",
+  "....gg...ggggggg........g....gggggggggggggg",
+  ".....g..gggggggg..................dggggggmg",
+  "....ggggggggggggg.........g.....g.mdddggggm",
+  "...mmmmmmmgggggg..................ddddggggm"
+ ],
+ "nations": [
+  {
+   "name": "Corporate Troops",
+   "capital": "Lisbon",
+   "x": 1,
+   "y": 43,
+   "seeds": []
+  },
+  {
+   "name": "State Troops",
+   "capital": "Madrid",
+   "x": 5,
+   "y": 41,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  ".......11111...............................",
+  "........1111...............................",
+  ".......11111...............................",
+  ".......11111...............................",
+  "..111111111................................",
+  "..001111111................................",
+  ".000111111.................................",
+  "..00111111.................................",
+  "..001111...................................",
+  "..0011111..................................",
+  ".0001111...................................",
+  "..001111...................................",
+  "..00111....................................",
+  "....11...11................................",
+  "...........................................",
+  "...........................................",
+  "..........................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "x...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "x..........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "x..........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "x..........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "x..........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 10,
+ "story_campaign": "corporate",
+ "extras": [
+  {
+   "nation": "Corporate Troops",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     38.9,
+     -8.9
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Bomber Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     38.9,
+     -8.9
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     41.15,
+     -8.4
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     41.15,
+     -8.4
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "State Troops",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "near": [
+     40.42,
+     -3.7
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "near": [
+     40.42,
+     -3.7
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "near": [
+     41.65,
+     -0.89
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "near": [
+     41.5,
+     2.0
+    ]
+   },
+   "turn": 8
+  }
+ ],
+ "setup": {
+  "Corporate Troops": {
+   "influence": 130,
+   "max_hp": 130
+  },
+  "State Troops": {
+   "max_hp": 190,
+   "influence": 60
+  }
+ },
+ "forces": {
+  "title": "The Last Six",
+  "lines": [
+   "Everything is unlocked, Commander. [Nukes] fly from a [Bomber Jet], 8 hexes, and flatten everything within 4 hexes of where they land, [your own cards included].",
+   "Nuclear wasteland burns whoever stands in it. Nuke the same ground twice and it becomes [deadlands], which nobody can ever cross again. Do not do that to the road to Madrid.",
+   "The State Troops are dug in and will be reinforced from France in rounds 5 and 8."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Madrid and Seville",
+    "cities": [
+     {
+      "name": "Madrid",
+      "hex": [
+       5,
+       41
+      ]
+     },
+     {
+      "name": "Seville",
+      "hex": [
+       4,
+       44
+      ]
+     }
+    ],
+    "id": "capture_"
+   },
+   {
+    "type": "break",
+    "text": "Break the State Troops 3 times",
+    "nation": "State Troops",
+    "n": 3,
+    "id": "trial"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Barcelona too",
+    "cities": [
+     {
+      "name": "Barcelona",
+      "hex": [
+       9,
+       39
+      ]
+     }
+    ],
+    "id": "bonus_barca",
+    "reward": {
+     "influence": 60
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 1
+    },
+    "radio": [
+     [
+      "herald",
+      "One Sunrise unit released to your command. Please initial here. And here. And here, for next of kin."
+     ]
+    ],
+    "do": [
+     {
+      "cards": {
+       "Nuke": 1
+      }
+     },
+     {
+      "give": {
+       "Corporate Troops": {
+        "bio": 60,
+        "money": 60
+       }
+      }
+     }
+    ],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "State Troops",
+     "n": 1
+    },
+    "radio": [
+     [
+      "bekir",
+      "Somebody is landing in Portugal? What did we ever do to Portugal? Oh. Yes. That."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}

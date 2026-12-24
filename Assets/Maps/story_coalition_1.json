@@ -1,7 +1,7 @@
 {
  "id": "story_coalition_1",
- "name": "The Eastern Wall",
- "blurb": "Old Europe unites to stop the Horde at the Vistula.",
+ "name": "The Marching Bands",
+ "blurb": "Hold Berlin with whatever is awake.",
  "grid_w": 43,
  "grid_h": 50,
  "wraps": false,
@@ -72,9 +72,9 @@
   },
   {
    "name": "Horde",
-   "capital": "Minsk",
-   "x": 27,
-   "y": 23,
+   "capital": "Warsaw",
+   "x": 23,
+   "y": 25,
    "seeds": []
   }
  ],
@@ -95,23 +95,23 @@
   "...........................................",
   "...........................................",
   "...........................................",
-  "............000000000.....1.111111111......",
-  ".............00.00000....111111111111......",
-  "................0000.....111111111111......",
-  "...............0.0000...0.11111111111......",
-  "..............00.000...00111111111111......",
-  "..............00.00.....0111111111111......",
-  "..............0.0......00111111111111......",
-  "...............0.0..00000111111111111......",
-  ".............000000000000111111111111......",
-  "............0000000000000111111111111......",
-  "............0000000000000111111111111......",
-  "............0000000000000111111111111......",
-  "............0000000000000111111111111......",
-  "............0000000000000111111111111......",
-  "............0000000000000111111111111......",
-  "............0000000000000111111111111......",
-  "................000000000111111111111......",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "................0......11..................",
+  "...............0.0..011111.................",
+  "...............0000001111..................",
+  "...............00000011111.................",
+  "...............0000001111..................",
+  "...............00000011111.................",
+  "...............0000001111..................",
+  "...............00000011111.................",
+  "...............0000001111..................",
+  "...........................................",
+  "...........................................",
   "...........................................",
   "...........................................",
   "...........................................",
@@ -147,23 +147,23 @@
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxx.........................xxxxxx",
-  "xxxxxxxxxxxxxxxx.....................xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -189,7 +189,7 @@
   {
    "nation": "Horde",
    "card": "Tank",
-   "count": 4,
+   "count": 2,
    "at": {
     "border": "Coalition Army"
    }
@@ -203,8 +203,28 @@
    }
   },
   {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "near": [
+     52.23,
+     21.01
+    ]
+   },
+   "turn": 4
+  },
+  {
    "nation": "Coalition Army",
    "card": "Wall",
+   "count": 5,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
    "count": 4,
    "at": {
     "border": "Horde"
@@ -213,25 +233,14 @@
   {
    "nation": "Coalition Army",
    "card": "Barracks",
-   "count": 2,
+   "count": 1,
    "at": {
     "border": "Horde"
    }
   },
   {
    "nation": "Coalition Army",
-   "card": "Interceptor",
-   "count": 1,
-   "at": {
-    "near": [
-     52.52,
-     13.4
-    ]
-   }
-  },
-  {
-   "nation": "Coalition Army",
-   "card": "Fighter Jet",
+   "card": "Tank",
    "count": 2,
    "at": {
     "near": [
@@ -239,20 +248,136 @@
      13.4
     ]
    },
-   "turn": 3
+   "turn": 5
   }
  ],
  "setup": {
   "Horde": {
-   "influence": 90
+   "influence": 50,
+   "max_hp": 130
+  },
+  "Coalition Army": {
+   "max_hp": 110,
+   "influence": 40
   }
  },
  "forces": {
-  "title": "Hold the Vistula",
+  "title": "Whatever Is Awake",
   "lines": [
-   "The Horde opens with [Tanks] and [Infantry] massed on the border and [90 Influence] for more. Everything they have shoots the [closest target].",
-   "So give them something to shoot: your [Walls] stand in front, your [Barracks] behind them make every shot of yours +2.",
-   "Hold for two turns. On [turn 3] the air wing reaches Berlin, and then you go east."
+   "You are not here to win, Commander, only to still be here on Thursday. Hold for [7 rounds] and keep [Berlin].",
+   "The Horde's Infantry shoot the [closest target]. Give them [Walls] to shoot. Your Infantry beside the [Barracks] hit for 2 more.",
+   "Units firing from their [own land] deal 1 extra damage. Do not march out to meet them: let them come."
   ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "survive",
+    "text": "Hold the Oder for 7 rounds",
+    "n": 7,
+    "id": "survive_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "keep",
+    "cities": [
+     {
+      "name": "Berlin",
+      "hex": [
+       17,
+       25
+      ]
+     }
+    ],
+    "text": "Berlin fell before breakfast.",
+    "rule": "Do not lose Berlin"
+   },
+   {
+    "type": "collapses",
+    "n": 3,
+    "text": "Your army has collapsed once too often.",
+    "rule": "Do not collapse 3 times"
+   }
+  ],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break the Horde once",
+    "nation": "Horde",
+    "n": 1,
+    "id": "bonus_break_horde",
+    "reward": {
+     "influence": 30
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 2
+    },
+    "radio": [
+     [
+      "voss",
+      "Hello, Berlin! I am told you have a very good orchestra. Play something."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 5
+    },
+    "radio": [
+     [
+      "brandt",
+      "Two tanks from the museum, Commander. They run. I would not ask them to do it twice."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Coalition Army": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Horde": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": []
  }
 }

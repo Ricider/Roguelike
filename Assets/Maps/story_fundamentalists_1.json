@@ -1,7 +1,7 @@
 {
  "id": "story_fundamentalists_1",
- "name": "Between the Rivers",
- "blurb": "The Fundamentalists rise in Baghdad; the Insurgents hold the northern hills.",
+ "name": "A Voice in the Market",
+ "blurb": "Baghdad has stopped listening to the Peace Keepers.",
  "grid_w": 53,
  "grid_h": 38,
  "wraps": false,
@@ -53,16 +53,16 @@
  "nations": [
   {
    "name": "Fundamentalists",
-   "capital": "Baghdad",
+   "capital": "Kirkuk",
    "x": 47,
-   "y": 25,
+   "y": 21,
    "seeds": []
   },
   {
-   "name": "Insurgents",
-   "capital": "Erbil",
+   "name": "Peace Keepers",
+   "capital": "Baghdad",
    "x": 47,
-   "y": 20,
+   "y": 25,
    "seeds": []
   }
  ],
@@ -86,21 +86,21 @@
   ".....................................................",
   ".....................................................",
   ".....................................................",
-  "........................................0000111111111",
-  "........................................0000111111111",
-  "........................................0000111111111",
-  "........................................0000111111111",
-  "........................................0000111111111",
-  "........................................0000000000000",
-  "........................................0000000000000",
-  "........................................0000000000000",
-  "........................................0000000000000",
-  "........................................0000000000000",
-  "........................................0000000000000",
-  "........................................0000000000000",
-  "........................................0000000000000",
-  "........................................0000000000000",
-  "........................................0000000000000",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  "...........................................0000000000",
+  "...........................................0000000000",
+  "...........................................0000000000",
+  "...........................................1111111111",
+  "...........................................1111111111",
+  "...........................................1111111111",
+  "...........................................1111111111",
+  "...........................................1111111111",
+  "...........................................1111111111",
+  "...........................................1111111111",
+  "...........................................1111111111",
+  "...........................................1111111111",
   ".....................................................",
   ".....................................................",
   ".....................................................",
@@ -126,21 +126,21 @@
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -155,56 +155,166 @@
    "card": "Infantry",
    "count": 6,
    "at": {
-    "border": "Insurgents"
+    "border": "Peace Keepers"
    }
   },
   {
    "nation": "Fundamentalists",
    "card": "Barracks",
-   "count": 2,
+   "count": 1,
    "at": {
-    "border": "Insurgents"
+    "border": "Peace Keepers"
    }
   },
   {
-   "nation": "Insurgents",
+   "nation": "Peace Keepers",
    "card": "Infantry",
-   "count": 4,
+   "count": 3,
    "at": {
-    "random": true,
-    "terrain": "mountain"
+    "near": [
+     33.31,
+     44.37
+    ]
    }
   },
   {
-   "nation": "Insurgents",
+   "nation": "Peace Keepers",
    "card": "Wall",
-   "count": 2,
+   "count": 3,
    "at": {
     "border": "Fundamentalists"
    }
   },
   {
-   "nation": "Insurgents",
-   "card": "Special Ops",
-   "count": 1,
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 2,
    "at": {
-    "random": true,
-    "terrain": "mountain"
+    "near": [
+     30.51,
+     47.8
+    ]
    },
-   "turn": 3
+   "turn": 4
   }
  ],
  "setup": {
-  "Insurgents": {
-   "max_hp": 80
+  "Peace Keepers": {
+   "max_hp": 50,
+   "influence": 10
+  },
+  "Fundamentalists": {
+   "max_hp": 110,
+   "influence": 50
   }
  },
  "forces": {
-  "title": "The Flood",
+  "title": "Six Hundred Volunteers",
   "lines": [
-   "You have [numbers]: a crowd of Infantry on the border, with [Barracks] behind them for +2 damage a shot.",
-   "The Insurgents have [the hills]: Infantry on mountains take 1 less damage per hit, and [Walls] soak up your first volleys.",
-   "Weight of fire beats cover. Pile shots onto one dug-in fighter at a time. They have only [80 HP]."
+   "You have [numbers]. [Infantry] cost little and shoot the [closest target] within 4 hexes. Beside a [Barracks] each one hits for 2 more, so fight in a crowd, around it.",
+   "When a card is destroyed its nation loses HP equal to its [BioCost]. That cuts both ways, and there are more of you to lose.",
+   "Take [Baghdad]."
   ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Baghdad",
+    "cities": [
+     {
+      "name": "Baghdad",
+      "hex": [
+       47,
+       25
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take the city before help comes",
+    "cities": [
+     {
+      "name": "Baghdad",
+      "hex": [
+       47,
+       25
+      ]
+     }
+    ],
+    "id": "bonus_dawn",
+    "reward": {
+     "influence": 30
+    },
+    "by": 7
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "mirel",
+      "The gate guards have put down their rifles to listen to the singing. I told you it was a good song."
+     ]
+    ],
+    "do": [
+     {
+      "give": {
+       "Peace Keepers": {
+        "influence": -10
+       }
+      }
+     }
+    ],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Fundamentalists": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": []
  }
 }

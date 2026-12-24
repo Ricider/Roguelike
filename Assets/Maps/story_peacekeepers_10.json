@@ -1,0 +1,461 @@
+{
+ "id": "story_peacekeepers_10",
+ "name": "The United Front",
+ "blurb": "Every capital left on Earth, on the same morning.",
+ "grid_w": 54,
+ "grid_h": 55,
+ "wraps": false,
+ "lon0": 25.0,
+ "lon_span": 39.0,
+ "lat_top": 43.0,
+ "lat_bot": 12.0,
+ "americas_split": false,
+ "rows": [
+  "gggg..................mmmmmmmmgm......dddddddddddddddd",
+  "mggg...................mmmmmmmmg.....ddddddddddddddddd",
+  "mgggg.....gjjjj........mmmmmmmmmg.......dddddddddddddd",
+  "mggggggggjjjjjjjjjjj.gggmmmgmgmgg.......dddddddddddddg",
+  "..ggggggggggggggggggmmmmmmggggggggg...dddddddddddddddd",
+  ".ggggggggggggggggggggmmmmgggggggg.....gdgddddddddddddd",
+  ".gggggggggggggggggggmmmmmmgggggggg.....ddddddddddddddd",
+  "..ggggggggggggggggggmgmmmmggggggg......gdddddddddddddg",
+  "..gggggmmmmmmmgmmgggggggggggggggg.......gddddddddddddg",
+  "..ggggmmmmmmmmmmmgggggggggggggggg......gggdddddddddddg",
+  "...gggggmmmmmmmmmgggggggggggggggggj.....gdddddddggdggd",
+  ".....gg..ggg...gggggggggggggggggjjjmmmmmmggggggggggggg",
+  "...............mddddgggggggggmgggmgmmmmmmgdgdddddddddd",
+  "...........g..mdgdgdgggggggggggggmmmmmgmddgdgdgddgdgdg",
+  "..........gg...mdddddggggggggmmmmmmmmgmmdgdgddddddgddg",
+  "..............ggdddddddgggggggmmmmmmmmmmdddddgddddgddd",
+  "..............gggdddddgdgggggmmmmmmmmmgmdddddddddddddd",
+  ".............ggggddddddggggggmmmmmmmmmggdddddddddddddd",
+  "..............ggddddddddgggggmmmmmmmmmgddddddddddddddd",
+  ".............ggggdddddgggggggmmmmmmmmmgddddddddddddddd",
+  "ddd....gg....ggggddddgddgggggmgmmmmmmmmddddddddddddddd",
+  "ddgdddgggggdddgggdgddgdgggggggmmmmmmmmmmdddddddddddddd",
+  "ddgddddgggggdddddggdddddgdgddgmmmmmmmmmmgddddddddddddd",
+  "gdddgddggggddddgddddddddgdggdmmg...mmgmmdddddddddddddd",
+  "dgggddddggggggggddddgddddgdddmdm...gmmmgdddddddddddddd",
+  "gdgdddgggg.mgddggdddddddgddddddg...gddddgddddddddddddd",
+  "dddddddgggggm.gdgdddddddddddddddd...dddddddddddddddddd",
+  "ddgddgdgggg...dgddddddddddddddddd.....dddddddddddddddd",
+  "ddddddddgggg...ggdddddddddddddddddd....dddd.dddddddddd",
+  "ddggdgdggggg...gdddddddddddddddddd..........ddddddgddd",
+  "ddddddddggggg...ddddddddddddddddddddd........ggdgdddgd",
+  "ddgdgddgggggd...dddddddddddddddddddd.....dd......dggd.",
+  "ddddddddggggdd...dddddddddddddddddddd....ddg..........",
+  "dddddgdgggggdd...gdddddddddddddddddddddddddm..........",
+  "dddgddgdgggggdd....ddddddddddddddddddddddddmmmg.......",
+  "ddgddggddggggd.....ddddddddddddddddddddddddmmmg.......",
+  "dddgdddgdddgdgdd...ddddddddddddddddddddddddgdggg......",
+  "dggddgddgdggdgdd...dddddddddddddddddddddddddggg.......",
+  "ddddgddggddgddgdd..ddddddddddddddddddddddddddgg.......",
+  "ddddgddggdggdggd....dddddddddddddddddddddddggg........",
+  "ddggddgddddgddddg....ddddmmddddddddddddddddddg........",
+  "dggddggddddgdgddg....dddmmddddddddddddddddddd.........",
+  "gddddddddgggggddd.....dddmmdddddddddddddddddd.........",
+  "dggdgddggddgdggdgd....dddmddddddddddddddddd...........",
+  "dddddddddddgggdgddd....ddmmdddddddddddddddd...........",
+  "ddggdddgdddggddgddg....dmmgdgdddgdddddddd.............",
+  "dddddddggdggggdddddg....dmmddddddgdddddd..............",
+  "gddddddgggdggdgdddg.....mmmggddddddgg.................",
+  "dddgdgggggdgdgddgggd....dmmdggdddddddg................",
+  "ddgggddddddgddgdggdd....mmmdddggdgdg..................",
+  "ggggggggggggggggggggggg..mmggggggg....................",
+  "ggggggggggggggggggggggg..mmggggg......................",
+  "gggggggggggggggggggggggg.mmggg........................",
+  "gggggggggggggggggggggggg.gg...........................",
+  "gggggggggggggggggggggggggg..............g............."
+ ],
+ "nations": [
+  {
+   "name": "Peace Keepers",
+   "capital": "Aswan",
+   "x": 10,
+   "y": 33,
+   "seeds": [
+    {
+     "city": "Socotra",
+     "x": 40,
+     "y": 54
+    }
+   ]
+  },
+  {
+   "name": "State Troops",
+   "capital": "Cairo",
+   "x": 8,
+   "y": 22,
+   "seeds": [
+    {
+     "city": "Cyprus",
+     "x": 11,
+     "y": 14
+    }
+   ]
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "...............11111111...............................",
+  "...............111111111..............................",
+  "..............111111111...............................",
+  "...............111111111..............................",
+  "..............111111111...............................",
+  "..............1111111111..............................",
+  ".............1111111111...............................",
+  "..............1111111111..............................",
+  ".............1111111111...............................",
+  ".......11....11111111111..............................",
+  "..111111111111111111111...............................",
+  "...111111111111111111111..............................",
+  "..111111111111111111111...............................",
+  "...111111111111111111111..............................",
+  "..11111111.111111111111...............................",
+  "...1111111111.1111111111..............................",
+  "..111111111...111111111...............................",
+  "...111111111...111111111..............................",
+  "..1111111111...11111111...............................",
+  "...1111111111...11111111..............................",
+  "..00000000000...0000000...............................",
+  "...00000000000...0000000..............................",
+  "..000000000000...000000...............................",
+  "...000000000000....00000..............................",
+  "..000000000000.....0000...............................",
+  "...0000000000000...00000..............................",
+  "..00000000000000...0000...............................",
+  "...00000000000000..00000..............................",
+  "..00000000000000....000...............................",
+  "...00000000000000....000..............................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.......xxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.......xxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.....................xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 10,
+ "story_campaign": "peacekeepers",
+ "extras": [
+  {
+   "nation": "Peace Keepers",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Bomber Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     24.09,
+     32.9
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     24.09,
+     32.9
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Hospital",
+   "count": 1,
+   "at": {
+    "near": [
+     25.69,
+     32.64
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "border": "State Troops"
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "border": "State Troops"
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "State Troops"
+   },
+   "turn": 6
+  },
+  {
+   "nation": "State Troops",
+   "card": "Wall",
+   "count": 5,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "near": [
+     30.04,
+     31.24
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     30.04,
+     31.24
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "near": [
+     30.04,
+     31.24
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "near": [
+     33.51,
+     36.29
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "near": [
+     33.51,
+     36.29
+    ]
+   },
+   "turn": 8
+  }
+ ],
+ "setup": {
+  "Peace Keepers": {
+   "max_hp": 170,
+   "influence": 150,
+   "money": 80
+  },
+  "State Troops": {
+   "max_hp": 150,
+   "influence": 50
+  }
+ },
+ "forces": {
+  "title": "Everybody, at Once",
+  "lines": [
+   "Everyone you ever fought has sent you something: Insurgent [Special Ops] and Horde [Rocket Launchers] in round 3, Corporate [Bombers] already on the field, and more armour in round 6.",
+   "The State Troops have [150 HP], a line of [Walls] and a great many guns at Cairo. Do not batter at it. Find an end you can walk round.",
+   "Take [Cairo] and [Damascus]."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Cairo and Damascus",
+    "cities": [
+     {
+      "name": "Cairo",
+      "hex": [
+       8,
+       22
+      ]
+     },
+     {
+      "name": "Damascus",
+      "hex": [
+       15,
+       16
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Cairo quickly",
+    "cities": [
+     {
+      "name": "Cairo",
+      "hex": [
+       8,
+       22
+      ]
+     }
+    ],
+    "id": "bonus_cairo",
+    "reward": {
+     "influence": 60
+    },
+    "by": 12
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "pip",
+      "Reinforcements for the blue people! It's me! I'm the reinforcements! There's others!"
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 7
+    },
+    "radio": [
+     [
+      "bekir",
+      "Everybody? All of them? Even the ones we have not met yet? Well. That does seem excessive."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}

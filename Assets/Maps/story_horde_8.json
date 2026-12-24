@@ -1,0 +1,375 @@
+{
+ "id": "story_horde_8",
+ "name": "The Gentleman on the Horse",
+ "blurb": "The Khan has bought three suns. The Peace Keepers want to see the receipt.",
+ "grid_w": 34,
+ "grid_h": 38,
+ "wraps": false,
+ "lon0": 44.0,
+ "lon_span": 48.0,
+ "lat_top": 56.0,
+ "lat_bot": 28.0,
+ "americas_split": false,
+ "rows": [
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmgmgggggggggggggggggggggg",
+  "gggggggggmgmgggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggddd",
+  "gggggggggggggggggggggggggggggggggd",
+  "gggggggggggggggggggggggggggggggggd",
+  "ggggggggdddggdddgggggggggggggggddg",
+  "ggggggdddddddgdggggggggggggggggddd",
+  "mmmgggddddddddddggggggggggggggggdd",
+  "mmgggdgddddddddggggggggggggggggddd",
+  "mmmgggddddddddddgggggggggggggggddd",
+  "mmgggddddddddgdggggggdggdggdgddddd",
+  "ggggggddddddddddggggggdddddddddggd",
+  "gggggdddddddddggggggggdddddddddgdd",
+  "gggggggddgdgddddggggggddddddddddgd",
+  "gggggggggggggggggggggddddddddddggd",
+  "gggggggggggggggggggggggddddddddddd",
+  "gggggggggggggggggggggddddddddddgdg",
+  "ggggggggggggggggggggmggmggmmgmgggg",
+  "gggmmgmdgggggddgdggmmgmmmmgmmmmgmm",
+  "ggmmmmmdgddddgdggggggmmmmmmmmmmmmm",
+  "gmmmmmmdddgddddgdgggmmmmmmmmmmmmmm",
+  "gmmmmmmddddddddgdgggggmmmmmmmmmmmm",
+  "gmmmmmmddddddddddggmmmmmmmmmmmmmmm",
+  "gmmmmmmddddddddddggggmmmmmmmmmmmmm",
+  "gmmmmmmddddddddgdggmggmmmmmmmmmmmm",
+  "dmmmmmgddddddddddggggmmmmmmmmmmmmm",
+  "dmg.mgdddddddddddggmgmmmmmmmmmmmmm",
+  "dmm..mmgdddddddddgggmggmmmmmmmmmmm",
+  "dgg..dddddddddddggggmmmgmgmgmmgmmm"
+ ],
+ "nations": [
+  {
+   "name": "Horde",
+   "capital": "Baikonur",
+   "x": 13,
+   "y": 13,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Merv",
+   "x": 12,
+   "y": 24,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....00000000000000000000..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "....11111111111111111111..........",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  ".................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxx....................xxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 8,
+ "story_campaign": "horde",
+ "extras": [
+  {
+   "nation": "Horde",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     45.96,
+     63.3
+    ]
+   },
+   "id": "silo",
+   "tag": "silo"
+  },
+  {
+   "nation": "Horde",
+   "card": "Bomber Jet",
+   "count": 1,
+   "at": {
+    "next_to": "silo"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Airport",
+   "count": 1,
+   "at": {
+    "next_to": "silo"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Wall",
+   "count": 3,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "next_to": "silo"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Drone",
+   "count": 3,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     37.6,
+     61.83
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Horde"
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "border": "Horde"
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "Horde"
+   },
+   "turn": 6
+  }
+ ],
+ "setup": {
+  "Horde": {
+   "max_hp": 130,
+   "influence": 60,
+   "bio": 80,
+   "money": 120
+  },
+  "Peace Keepers": {
+   "max_hp": 130,
+   "influence": 100
+  }
+ },
+ "forces": {
+  "title": "The Receipt",
+  "lines": [
+   "The silo is the [Interceptor] marked in green. It must survive for [8 rounds].",
+   "One [Nuke] is in your hand. It is fired from a [Bomber Jet], up to 8 hexes away, and flattens everything within 4 hexes of the impact, [friend or foe]. Your [Missiles] fly from a Barracks, an Interceptor or an Airport.",
+   "Wait until they bunch up. In [round 4] a great many of them arrive at once."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "survive",
+    "text": "Hold off the inspection for 8 rounds",
+    "n": 8,
+    "id": "survive_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "silo",
+    "rule": "The silo must survive",
+    "text": "The Peace Keepers opened the silo, and photographed everything.",
+    "all": false
+   }
+  ],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break the inspection force twice",
+    "nation": "Peace Keepers",
+    "n": 2,
+    "id": "bonus_break_peacekeepers",
+    "reward": {
+     "influence": 50
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 1
+    },
+    "radio": [
+     [
+      "voss",
+      "Commander, one sun, for your personal use. The manual is in English. I have thrown it away."
+     ]
+    ],
+    "do": [
+     {
+      "cards": {
+       "Nuke": 1,
+       "Missile": 1
+      }
+     }
+    ],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "lindqvist",
+      "All units, advance on Baikonur. Stay together."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   },
+   {
+    "when": {
+     "turn": 5
+    },
+    "radio": [
+     [
+      "saran",
+      "They have all come to the same place, Commander. How very trusting of them."
+     ]
+    ],
+    "do": [],
+    "id": "e2"
+   }
+  ],
+  "decks": {
+   "Horde": {
+    "ban": [
+     "Nuke"
+    ]
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": [
+   "Missile"
+  ]
+ }
+}

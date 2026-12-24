@@ -1,0 +1,433 @@
+{
+ "id": "story_fundamentalists_10",
+ "name": "The Last Lantern",
+ "blurb": "The State Troops found a crate. They are following it home.",
+ "grid_w": 54,
+ "grid_h": 55,
+ "wraps": false,
+ "lon0": 25.0,
+ "lon_span": 39.0,
+ "lat_top": 43.0,
+ "lat_bot": 12.0,
+ "americas_split": false,
+ "rows": [
+  "gggg..................mmmmmmmmgm......dddddddddddddddd",
+  "mggg...................mmmmmmmmg.....ddddddddddddddddd",
+  "mgggg.....gjjjj........mmmmmmmmmg.......dddddddddddddd",
+  "mggggggggjjjjjjjjjjj.gggmmmgmgmgg.......dddddddddddddg",
+  "..ggggggggggggggggggmmmmmmggggggggg...dddddddddddddddd",
+  ".ggggggggggggggggggggmmmmgggggggg.....gdgddddddddddddd",
+  ".gggggggggggggggggggmmmmmmgggggggg.....ddddddddddddddd",
+  "..ggggggggggggggggggmgmmmmggggggg......gdddddddddddddg",
+  "..gggggmmmmmmmgmmgggggggggggggggg.......gddddddddddddg",
+  "..ggggmmmmmmmmmmmgggggggggggggggg......gggdddddddddddg",
+  "...gggggmmmmmmmmmgggggggggggggggggj.....gdddddddggdggd",
+  ".....gg..ggg...gggggggggggggggggjjjmmmmmmggggggggggggg",
+  "...............mddddgggggggggmgggmgmmmmmmgdgdddddddddd",
+  "...........g..mdgdgdgggggggggggggmmmmmgmddgdgdgddgdgdg",
+  "..........gg...mdddddggggggggmmmmmmmmgmmdgdgddddddgddg",
+  "..............ggdddddddgggggggmmmmmmmmmmdddddgddddgddd",
+  "..............gggdddddgdgggggmmmmmmmmmgmdddddddddddddd",
+  ".............ggggddddddggggggmmmmmmmmmggdddddddddddddd",
+  "..............ggddddddddgggggmmmmmmmmmgddddddddddddddd",
+  ".............ggggdddddgggggggmmmmmmmmmgddddddddddddddd",
+  "ddd....gg....ggggddddgddgggggmgmmmmmmmmddddddddddddddd",
+  "ddgdddgggggdddgggdgddgdgggggggmmmmmmmmmmdddddddddddddd",
+  "ddgddddgggggdddddggdddddgdgddgmmmmmmmmmmgddddddddddddd",
+  "gdddgddggggddddgddddddddgdggdmmg...mmgmmdddddddddddddd",
+  "dgggddddggggggggddddgddddgdddmdm...gmmmgdddddddddddddd",
+  "gdgdddgggg.mgddggdddddddgddddddg...gddddgddddddddddddd",
+  "dddddddgggggm.gdgdddddddddddddddd...dddddddddddddddddd",
+  "ddgddgdgggg...dgddddddddddddddddd.....dddddddddddddddd",
+  "ddddddddgggg...ggdddddddddddddddddd....dddd.dddddddddd",
+  "ddggdgdggggg...gdddddddddddddddddd..........ddddddgddd",
+  "ddddddddggggg...ddddddddddddddddddddd........ggdgdddgd",
+  "ddgdgddgggggd...dddddddddddddddddddd.....dd......dggd.",
+  "ddddddddggggdd...dddddddddddddddddddd....ddg..........",
+  "dddddgdgggggdd...gdddddddddddddddddddddddddm..........",
+  "dddgddgdgggggdd....ddddddddddddddddddddddddmmmg.......",
+  "ddgddggddggggd.....ddddddddddddddddddddddddmmmg.......",
+  "dddgdddgdddgdgdd...ddddddddddddddddddddddddgdggg......",
+  "dggddgddgdggdgdd...dddddddddddddddddddddddddggg.......",
+  "ddddgddggddgddgdd..ddddddddddddddddddddddddddgg.......",
+  "ddddgddggdggdggd....dddddddddddddddddddddddggg........",
+  "ddggddgddddgddddg....ddddmmddddddddddddddddddg........",
+  "dggddggddddgdgddg....dddmmddddddddddddddddddd.........",
+  "gddddddddgggggddd.....dddmmdddddddddddddddddd.........",
+  "dggdgddggddgdggdgd....dddmddddddddddddddddd...........",
+  "dddddddddddgggdgddd....ddmmdddddddddddddddd...........",
+  "ddggdddgdddggddgddg....dmmgdgdddgdddddddd.............",
+  "dddddddggdggggdddddg....dmmddddddgdddddd..............",
+  "gddddddgggdggdgdddg.....mmmggddddddgg.................",
+  "dddgdgggggdgdgddgggd....dmmdggdddddddg................",
+  "ddgggddddddgddgdggdd....mmmdddggdgdg..................",
+  "ggggggggggggggggggggggg..mmggggggg....................",
+  "ggggggggggggggggggggggg..mmggggg......................",
+  "gggggggggggggggggggggggg.mmggg........................",
+  "gggggggggggggggggggggggg.gg...........................",
+  "gggggggggggggggggggggggggg..............g............."
+ ],
+ "nations": [
+  {
+   "name": "Fundamentalists",
+   "capital": "Cairo",
+   "x": 8,
+   "y": 22,
+   "seeds": [
+    {
+     "city": "Cyprus",
+     "x": 11,
+     "y": 14
+    }
+   ]
+  },
+  {
+   "name": "State Troops",
+   "capital": "Aqaba",
+   "x": 13,
+   "y": 23,
+   "seeds": [
+    {
+     "city": "Socotra",
+     "x": 40,
+     "y": 54
+    }
+   ]
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  ".......00....111111...................................",
+  "....00000011111111....................................",
+  "....000000011111111...................................",
+  "....00000011111111....................................",
+  "....000000011111111...................................",
+  "....000000.1111111....................................",
+  "....000000011.11111...................................",
+  "....0000001...1111....................................",
+  "....00000000...0000...................................",
+  "....00000000...000....................................",
+  "....000000000...000...................................",
+  "....000000000...00....................................",
+  "....0000000000...00...................................",
+  "....0000000000...0....................................",
+  "....00000000000.......................................",
+  "....0000000000........................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 10,
+ "story_campaign": "fundamentalists",
+ "extras": [
+  {
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 1,
+   "at": {
+    "near": [
+     30.04,
+     31.24
+    ]
+   },
+   "hp": 50,
+   "tag": "azar",
+   "pace": 2
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     29.53,
+     35.01
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "Fundamentalists"
+   },
+   "turn": 5
+  },
+  {
+   "nation": "State Troops",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "border": "Fundamentalists"
+   },
+   "turn": 8
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Artilery",
+   "count": 3,
+   "at": {
+    "near": [
+     30.04,
+     31.24
+    ]
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Wall",
+   "count": 5,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "near": [
+     30.04,
+     31.24
+    ]
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "near": [
+     30.04,
+     31.24
+    ]
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Rocket Launcher",
+   "count": 1,
+   "at": {
+    "near": [
+     30.04,
+     31.24
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "State Troops": {
+   "max_hp": 200,
+   "influence": 90
+  },
+  "Fundamentalists": {
+   "max_hp": 120,
+   "influence": 50
+  }
+ },
+ "forces": {
+  "title": "Up the River",
+  "lines": [
+   "The Preacher is marked in green at Cairo. Walk him south to [Aswan], and hold on for [8 rounds] so that the others can follow.",
+   "The State Troops have [200 HP] and are not going to stop. You do not have to stop them. You have to be slow to die.",
+   "Keep a crowd between them and the river road. Everyone in it volunteered."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "reach",
+    "text": "Bring the Preacher to Aswan",
+    "tag": "azar",
+    "city": {
+     "name": "Aswan",
+     "hex": [
+      10,
+      33
+     ]
+    },
+    "n": 1,
+    "id": "reach_azar"
+   },
+   {
+    "type": "survive",
+    "text": "Hold the river road for 8 rounds",
+    "n": 8,
+    "id": "survive_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "azar",
+    "rule": "The Preacher must live",
+    "text": "The last lantern went out on the river road.",
+    "all": false
+   }
+  ],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break the State Troops once",
+    "nation": "State Troops",
+    "n": 1,
+    "id": "bonus_break_statetroops",
+    "reward": {
+     "influence": 50
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "azar",
+      "I could stay, Mirel. It would make a good ending."
+     ],
+     [
+      "mirel",
+      "It would make a good ending for YOU. The rest of us have to live after it. Walk."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "done": "reach_azar"
+    },
+    "radio": [
+     [
+      "mirel",
+      "He is on the boat. He is arguing with the boatman about the price of it. All is well."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}

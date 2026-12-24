@@ -1,7 +1,7 @@
 {
  "id": "story_2",
- "name": "Ch. 2: Fire From the South",
- "blurb": "The Fundamentalists pour out of Arabia and Egypt.",
+ "name": "The Supply Line",
+ "blurb": "The Insurgents' trucks came from somewhere. Follow the road south.",
  "grid_w": 53,
  "grid_h": 38,
  "wraps": false,
@@ -53,151 +53,195 @@
  "nations": [
   {
    "name": "State Troops",
-   "capital": "Constantinople",
-   "x": 27,
-   "y": 11,
+   "capital": "Adana",
+   "x": 35,
+   "y": 19,
    "seeds": []
   },
   {
-   "name": "Fundamentalists",
-   "capital": "Tabuk",
-   "x": 37,
-   "y": 35,
+   "name": "Insurgents",
+   "capital": "Deir ez-Zor",
+   "x": 42,
+   "y": 22,
    "seeds": []
   }
  ],
  "claims": [],
  "start_owner": [
-  "...................0000000000........................",
-  "..................00000000000........................",
-  ".......0000000000000000000000........................",
-  ".......000000000000000000000.........................",
-  ".........0000000000000000000.........................",
-  ".........000000000000000000..........................",
-  "..........00000000000000000..........................",
-  "............00000000000000...........................",
-  ".............0000000000000...........................",
-  "..............000000000000.......000.................",
-  "...............0000000000000...0000000...............",
-  "..............000000000000.000000000000000000000.....",
-  "...............000000...0000000000000000000000000....",
-  "...............0000.....000000000000000000000000.....",
-  "................0000....0000000000000000000000000....",
-  "................0000....000000000000000000000000.....",
-  ".................0000...0000000000000000000000000....",
-  ".................0000...000000000000000000000000.....",
-  "..................00......00000000000000000000000....",
-  "..................0......0000000000000000000111111111",
-  "............................0........0111111111111111",
-  ".....................................1111111111111111",
-  ".....................000.............1111111111111111",
-  "....................................11111111111111111",
-  ".....................................1111111111111111",
-  "....................................11111111111111111",
-  "....................................11111111111111111",
-  "...................................111111111111111111",
-  "...................................111111111111111111",
-  "......................111....11...1111111111111111111",
-  "......................1111111111111111111111111111111",
-  "......................1111111111111111111111111111111",
-  "......................1111111111111111111111111111111",
-  "......................1111111111111111111111111111111",
-  "......................1111111111111111111111111111111",
-  "......................1111111111111111111111111111111",
-  "......................1111111111111.11111111111111111",
-  "......................11111111111...11111111111111111"
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".................................00000000000000......",
+  ".................................00000000000000......",
+  ".................................00000000000000......",
+  ".................................00000000000000......",
+  ".................................00000000000000......",
+  ".................................00001111111111......",
+  ".................................00..0111111111......",
+  ".....................................1111111111......",
+  ".................................11..1111111111......",
+  "....................................11111111111......",
+  ".....................................1111111111......",
+  "....................................11111111111......",
+  "....................................11111111111......",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  "....................................................."
  ],
  "void": [
-  "xxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx......................xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx......................xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx......................xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx......................xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxx....................xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxx....................xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxx....................xxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxx..............................xxxxxxxxx",
-  "xxxxxxxxxxxxxx..............................xxxxxxxxx",
-  "xxxxxxxxxxxxxx..................................xxxxx",
-  "xxxxxxxxxxxxxx...................................xxxx",
-  "xxxxxxxxxxxxxx..................................xxxxx",
-  "xxxxxxxxxxxxxx...................................xxxx",
-  "xxxxxxxxxxxxxxx.................................xxxxx",
-  "xxxxxxxxxxxxxxx..................................xxxx",
-  "xxxxxxxxxxxxxxx.................................xxxxx",
-  "xxxxxxxxxxxxxxx..................................xxxx",
-  "xxxxxxxxxxxxxxx......................................",
-  "xxxxxxxxxxxxxxx..............xxxxxx..................",
-  "xxxxxxxxxxxxxxx..............xxxxx...................",
-  "xxxxxxxxxxxxxxx..............xxxxxx..................",
-  "xxxxxxxxxxxxxxx..............xxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxx...............................",
-  "xxxxxxxxxxxxxxxxxxxxxx...............................",
-  "xxxxxxxxxxxxxxxxxxxxxx...............................",
-  "xxxxxxxxxxxxxxxxxxxxxx...............................",
-  "xxxxxxxxxxxxxxxxxxxxxx...............................",
-  "xxxxxxxxxxxxxxxxxxxxxx...............................",
-  "xxxxxxxxxxxxxxxxxxxxxx...............................",
-  "xxxxxxxxxxxxxxxxxxxxxx...............................",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................."
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  ],
  "story_chapter": 2,
  "story_campaign": "state",
  "extras": [
   {
-   "nation": "Fundamentalists",
-   "card": "Barracks",
-   "count": 4,
+   "nation": "Insurgents",
+   "card": "Factory",
+   "count": 1,
    "at": {
-    "random": true
+    "near": [
+     34.7,
+     36.8
+    ]
+   },
+   "hp": 15,
+   "tag": "depot"
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     34.5,
+     38.6
+    ]
+   },
+   "hp": 15,
+   "tag": "depot"
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     34.6,
+     41.2
+    ]
+   },
+   "hp": 15,
+   "tag": "depot"
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Wall",
+   "count": 2,
+   "at": {
+    "near": [
+     35.95,
+     39.01
+    ]
    }
   },
   {
-   "nation": "Fundamentalists",
+   "nation": "Insurgents",
    "card": "Infantry",
-   "count": 6,
+   "count": 2,
+   "at": {
+    "near": [
+     34.7,
+     36.8
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 4,
    "at": {
     "border": "State Troops"
    }
   },
   {
-   "nation": "Fundamentalists",
-   "card": "Infantry",
-   "count": 4,
-   "at": {
-    "near": [
-     30.04,
-     31.24
-    ]
-   },
-   "turn": 3
-  },
-  {
    "nation": "State Troops",
-   "card": "Infantry",
-   "count": 2,
+   "card": "Tank",
+   "count": 3,
    "at": {
-    "border": "Fundamentalists"
+    "border": "Insurgents"
    }
   },
   {
    "nation": "State Troops",
-   "card": "Wall",
-   "count": 3,
+   "card": "Factory",
+   "count": 2,
    "at": {
-    "border": "Fundamentalists"
+    "near": [
+     37.0,
+     35.32
+    ]
    }
   },
   {
    "nation": "State Troops",
    "card": "Artilery",
-   "count": 2,
+   "count": 1,
    "at": {
     "near": [
      37.0,
@@ -207,28 +251,116 @@
   },
   {
    "nation": "State Troops",
-   "card": "Tank",
-   "count": 2,
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "border": "Insurgents"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 3,
    "at": {
     "near": [
-     37.0,
-     35.32
+     35.33,
+     40.14
     ]
    },
-   "turn": 4
+   "turn": 5
   }
  ],
  "setup": {
-  "Fundamentalists": {
+  "Insurgents": {
    "max_hp": 80
   }
  },
  "forces": {
-  "title": "Zeal Against Discipline",
+  "title": "Three Fires",
   "lines": [
-   "The Fundamentalists come in [waves]: a crowd of Infantry on the border now, more marching up the Nile on turn 3. Their [Barracks] make every one of them hit harder.",
-   "But zeal is brittle: their nation has only [80 HP]. Every Infantry you destroy costs them its BioCost, so a good killing ground breaks them fast.",
-   "Your [Walls] are already on the border and your [Artilery] is in the hills above Adana. Hold the line, and when the [Tanks] arrive on turn 4, go south."
+   "You do not need the land, only the three [Factories] marked in red. Each one also pays the Insurgents [15 Money] a turn, so the first fire makes the next ones easier.",
+   "Your new [Artilery] reaches [8 hexes] and ignores nobody. Your [Tanks] hit harder but have to drive there. Send them together."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "destroy",
+    "text": "Destroy the three Insurgent supply depots",
+    "tag": "depot",
+    "id": "destroy_depot"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 20,
+    "rule": "Finish within 20 rounds",
+    "text": "The depots were emptied overnight, and the trail went cold."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "intact",
+    "text": "Win without collapsing once",
+    "id": "bonus_intact_",
+    "reward": {
+     "influence": 30
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "aydar",
+      "Their convoys leave at dusk. If we take too long there will be nothing left in those depots but tyre marks."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "State Troops": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Insurgents": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": [
+   "Anti Aircraft",
+   "Artilery"
   ]
  }
 }

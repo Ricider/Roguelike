@@ -1,0 +1,412 @@
+{
+ "id": "story_fundamentalists_9",
+ "name": "The Very Big Lamp",
+ "blurb": "The Flame has announced a miracle. Now it has to do without one.",
+ "grid_w": 54,
+ "grid_h": 55,
+ "wraps": false,
+ "lon0": 25.0,
+ "lon_span": 39.0,
+ "lat_top": 43.0,
+ "lat_bot": 12.0,
+ "americas_split": false,
+ "rows": [
+  "gggg..................mmmmmmmmgm......dddddddddddddddd",
+  "mggg...................mmmmmmmmg.....ddddddddddddddddd",
+  "mgggg.....gjjjj........mmmmmmmmmg.......dddddddddddddd",
+  "mggggggggjjjjjjjjjjj.gggmmmgmgmgg.......dddddddddddddg",
+  "..ggggggggggggggggggmmmmmmggggggggg...dddddddddddddddd",
+  ".ggggggggggggggggggggmmmmgggggggg.....gdgddddddddddddd",
+  ".gggggggggggggggggggmmmmmmgggggggg.....ddddddddddddddd",
+  "..ggggggggggggggggggmgmmmmggggggg......gdddddddddddddg",
+  "..gggggmmmmmmmgmmgggggggggggggggg.......gddddddddddddg",
+  "..ggggmmmmmmmmmmmgggggggggggggggg......gggdddddddddddg",
+  "...gggggmmmmmmmmmgggggggggggggggggj.....gdddddddggdggd",
+  ".....gg..ggg...gggggggggggggggggjjjmmmmmmggggggggggggg",
+  "...............mddddgggggggggmgggmgmmmmmmgdgdddddddddd",
+  "...........g..mdgdgdgggggggggggggmmmmmgmddgdgdgddgdgdg",
+  "..........gg...mdddddggggggggmmmmmmmmgmmdgdgddddddgddg",
+  "..............ggdddddddgggggggmmmmmmmmmmdddddgddddgddd",
+  "..............gggdddddgdgggggmmmmmmmmmgmdddddddddddddd",
+  ".............ggggddddddggggggmmmmmmmmmggdddddddddddddd",
+  "..............ggddddddddgggggmmmmmmmmmgddddddddddddddd",
+  ".............ggggdddddgggggggmmmmmmmmmgddddddddddddddd",
+  "ddd....gg....ggggddddgddgggggmgmmmmmmmmddddddddddddddd",
+  "ddgdddgggggdddgggdgddgdgggggggmmmmmmmmmmdddddddddddddd",
+  "ddgddddgggggdddddggdddddgdgddgmmmmmmmmmmgddddddddddddd",
+  "gdddgddggggddddgddddddddgdggdmmg...mmgmmdddddddddddddd",
+  "dgggddddggggggggddddgddddgdddmdm...gmmmgdddddddddddddd",
+  "gdgdddgggg.mgddggdddddddgddddddg...gddddgddddddddddddd",
+  "dddddddgggggm.gdgdddddddddddddddd...dddddddddddddddddd",
+  "ddgddgdgggg...dgddddddddddddddddd.....dddddddddddddddd",
+  "ddddddddgggg...ggdddddddddddddddddd....dddd.dddddddddd",
+  "ddggdgdggggg...gdddddddddddddddddd..........ddddddgddd",
+  "ddddddddggggg...ddddddddddddddddddddd........ggdgdddgd",
+  "ddgdgddgggggd...dddddddddddddddddddd.....dd......dggd.",
+  "ddddddddggggdd...dddddddddddddddddddd....ddg..........",
+  "dddddgdgggggdd...gdddddddddddddddddddddddddm..........",
+  "dddgddgdgggggdd....ddddddddddddddddddddddddmmmg.......",
+  "ddgddggddggggd.....ddddddddddddddddddddddddmmmg.......",
+  "dddgdddgdddgdgdd...ddddddddddddddddddddddddgdggg......",
+  "dggddgddgdggdgdd...dddddddddddddddddddddddddggg.......",
+  "ddddgddggddgddgdd..ddddddddddddddddddddddddddgg.......",
+  "ddddgddggdggdggd....dddddddddddddddddddddddggg........",
+  "ddggddgddddgddddg....ddddmmddddddddddddddddddg........",
+  "dggddggddddgdgddg....dddmmddddddddddddddddddd.........",
+  "gddddddddgggggddd.....dddmmdddddddddddddddddd.........",
+  "dggdgddggddgdggdgd....dddmddddddddddddddddd...........",
+  "dddddddddddgggdgddd....ddmmdddddddddddddddd...........",
+  "ddggdddgdddggddgddg....dmmgdgdddgdddddddd.............",
+  "dddddddggdggggdddddg....dmmddddddgdddddd..............",
+  "gddddddgggdggdgdddg.....mmmggddddddgg.................",
+  "dddgdgggggdgdgddgggd....dmmdggdddddddg................",
+  "ddgggddddddgddgdggdd....mmmdddggdgdg..................",
+  "ggggggggggggggggggggggg..mmggggggg....................",
+  "ggggggggggggggggggggggg..mmggggg......................",
+  "gggggggggggggggggggggggg.mmggg........................",
+  "gggggggggggggggggggggggg.gg...........................",
+  "gggggggggggggggggggggggggg..............g............."
+ ],
+ "nations": [
+  {
+   "name": "Fundamentalists",
+   "capital": "Amman",
+   "x": 14,
+   "y": 19,
+   "seeds": [
+    {
+     "city": "Socotra",
+     "x": 40,
+     "y": 54
+    }
+   ]
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Damascus",
+   "x": 15,
+   "y": 16,
+   "seeds": [
+    {
+     "city": "Cyprus",
+     "x": 11,
+     "y": 14
+    }
+   ]
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "...............111111111..............................",
+  "...............111111111..............................",
+  "..............1111111111..............................",
+  "...............111111111..............................",
+  "..............1111111111..............................",
+  "..............1111111111..............................",
+  ".............11111111111..............................",
+  "..............0000000000..............................",
+  ".............00000000000..............................",
+  ".............00000000000..............................",
+  "............000000000000..............................",
+  ".............00000000000..............................",
+  "............000000000000..............................",
+  ".............00000000000..............................",
+  "............000000000000..............................",
+  "..............0000000000..............................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 9,
+ "story_campaign": "fundamentalists",
+ "extras": [
+  {
+   "nation": "Peace Keepers",
+   "card": "Interceptor",
+   "count": 2,
+   "at": {
+    "near": [
+     33.51,
+     36.29
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     33.51,
+     36.29
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Drone",
+   "count": 3,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "border": "Fundamentalists"
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Housing",
+   "count": 3,
+   "at": {
+    "near": [
+     31.95,
+     35.93
+    ]
+   },
+   "tag": "oil"
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Anti Aircraft",
+   "count": 3,
+   "at": {
+    "near": [
+     31.95,
+     35.93
+    ]
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Barracks",
+   "count": 2,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     31.95,
+     35.93
+    ]
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "near": [
+     29.53,
+     35.01
+    ]
+   },
+   "turn": 4
+  }
+ ],
+ "setup": {
+  "Peace Keepers": {
+   "max_hp": 130,
+   "influence": 110
+  },
+  "Fundamentalists": {
+   "max_hp": 140,
+   "influence": 60
+  }
+ },
+ "forces": {
+  "title": "The Bluff",
+  "lines": [
+   "The winter's lamp oil is in three [Housing] blocks around Amman, marked in green. Hold for [7 rounds] and keep at least [one] of them.",
+   "The Peace Keepers believe you have a second sun. They will come fast and carelessly.",
+   "Buildings cannot dodge. Put [Walls] and people in front of them, and an [Engineer] beside them."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "survive",
+    "text": "Keep up the bluff for 7 rounds",
+    "n": 7,
+    "id": "survive_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "oil",
+    "rule": "Save one oil store",
+    "text": "The oil burned early, in daylight, and nobody was impressed.",
+    "all": true
+   }
+  ],
+  "bonus": [
+   {
+    "type": "keepsafe",
+    "text": "Save all three oil stores",
+    "tag": "oil",
+    "id": "bonus_keepsafe_oil",
+    "reward": {
+     "influence": 50
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "lindqvist",
+      "Has anyone actually SEEN this weapon? No? Then keep moving. But, you know. Quietly."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 6
+    },
+    "radio": [
+     [
+      "azar",
+      "Tonight, Commander. Tell the valley to shut its doors, and tell the choir something slow."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}

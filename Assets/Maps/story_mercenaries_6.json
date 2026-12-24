@@ -1,0 +1,493 @@
+{
+ "id": "story_mercenaries_6",
+ "name": "On Our Own Account",
+ "blurb": "No client, no contract, three Italian banks.",
+ "grid_w": 72,
+ "grid_h": 40,
+ "wraps": false,
+ "lon0": -9.8,
+ "lon_span": 46.8,
+ "lat_top": 47.0,
+ "lat_bot": 29.5,
+ "americas_split": false,
+ "rows": [
+  "............gggggggjggggggmmmmmmmmgmmggggggggggggggggggggggggggggggggggg",
+  "............ggggjjjjgggggmmmmmmmmmmggggggggggggggggjgjjggggggg..ggggg...",
+  ".............ggggjjjjggggmmmmmmmmmmmmggggggggggggjjjjjjggggggg.....gg...",
+  ".............gggjjjjggggmmmmmmmmmm.mgggggggggggggjjjjgjggggg.....gggg...",
+  ".............ggggjjjjggggmmmmmmmmm..m.gggggggggggjjjjjjgggggg......gggg.",
+  "............gggggggjggggggmmgggmmm...ggggmmmmmggjjjjjjggggg.......m.....",
+  ".............gggggggggggmmgg..gmmg....mgmmmmmmmgggjjjjjgggg.............",
+  "..g.........gggggggggggggg....ggggm....mmmmmmmmgjjjjjgggggg.............",
+  ".gjjjjjjggggggggggggg..gg......gggmm....mmmmmmmggggggggggg..............",
+  "ggjjjjjjgggmmmmmmmm............gggmm.....mmmmmmggggggggggg..............",
+  ".ggggggggggggmmmmmgm........gg..ggmmm.......mmmgggmggmgggg..............",
+  ".ggggggggggggggggggg........g....gmmmm......mmmgggmmmmmggg.......gg.g...",
+  ".gggggggggggggggggg...............gggmgg.....mmggmmmmmmgggg.....ggggggg.",
+  ".gggggggggggggggg...........g.......ggggg...ggggmmmmmmgggggggggggggggggg",
+  "..gggggggggggggg............gg.......gggggg..ggggmgm...gg...gggggggggggg",
+  ".gggggggggggggg............ggg........gg..g..gggg..g...ggggggggggggggggg",
+  ".gggggggggggggg....g.g......gg.........gg....ggggg.....ggggggggggggggggg",
+  "gggggggggggggg.............gg..........gg.....gggg.....ggggggggggggggggg",
+  "ggggggggggggggg..g......................g......gggg.....gggggggggggggggg",
+  ".ggggggggggggg.........................g.......ggggg...ggggggggggggggggg",
+  ".ggggggggggggg....................gg.ggg........ggggg...gggggmmmmmmmmmmg",
+  ".gggggggggggg.....................gggg..........ggg.....ggggggmmmmmmmmmm",
+  ".ggggggggmmg.................gg.....ggg.........ggg......ggggmmmmmmmmmmm",
+  ".....ggg..g........ggggggggggggg.....g...........g......g..ggm.mmgmmmmmm",
+  "......g.........ggggggggggggggg...........................g.gg...gg...gg",
+  ".............gggggggggggggggggg.....g.................................gg",
+  "......g......ggggggggggggggggggg...................ggg.............g..md",
+  ".....gmmgggggmmgmmggggggggggggg......................g..........ggg...mg",
+  ".....mmmgmmmmgmggmggggggggggggg.......................................gg",
+  "....mmmmmmmmmmmgmmgggggggggggg.......................................ggd",
+  "...mmmmmmmmmmmmmmmgggggggggggggg.....................................ggg",
+  ".ggmgmmmmmmmmmmmmggggggggggggggg.....................................ggd",
+  ".gggmmmmmmmmmmmmmgggggggggggggggggggg...........gg...................ggd",
+  "ggmmmmmmmmmmmmmgmggggggggggggggggggggg........gggg..................gggd",
+  "dddgmmmmmmmmmmmmmmgdgddddgdggdgdggggggg.......gddgdgdg..............gggd",
+  "ddgmmgmmmmgggmgmmmddgdddddggdgggdgddgdd......ggdgddgddgd......g....gdggd",
+  "dddgmdmgmmmmmgmmmmdddggddgdddddddgdgdgddgd....ggddgdddgddgg.gggggdgdddgd",
+  "dggddgddgdgddgddgddgdddgdgdgddgddddgddggdgd..ggdggddddddddddggggggdddgdd",
+  "ddddgdddgdddddgdddgdddddgdddgdgdddddddddgdddddddddddddgdgddgdggggdgddgdd",
+  "ddddgddggdgdddddgdgddgdddddddddddddddddddddgdddddddgdddddgdggggg.gdddddg"
+ ],
+ "nations": [
+  {
+   "name": "Mercenaries",
+   "capital": "Tunis",
+   "x": 29,
+   "y": 23,
+   "seeds": [
+    {
+     "city": "Mallorca",
+     "x": 19,
+     "y": 16
+    },
+    {
+     "city": "Menorca",
+     "x": 21,
+     "y": 16
+    },
+    {
+     "city": "Ibiza",
+     "x": 17,
+     "y": 18
+    },
+    {
+     "city": "Sardinia",
+     "x": 29,
+     "y": 16
+    },
+    {
+     "city": "Malta",
+     "x": 36,
+     "y": 25
+    },
+    {
+     "city": "Crete",
+     "x": 53,
+     "y": 26
+    },
+    {
+     "city": "Rhodes",
+     "x": 58,
+     "y": 24
+    },
+    {
+     "city": "Cyprus",
+     "x": 65,
+     "y": 27
+    }
+   ]
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Rome",
+   "x": 33,
+   "y": 11,
+   "seeds": [
+    {
+     "city": "Corsica",
+     "x": 28,
+     "y": 11
+    }
+   ]
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "...............................11111....1111............................",
+  "...............................11111.....11.............................",
+  "............................11..11111...................................",
+  "............................1....11111..................................",
+  "..................................111111................................",
+  "............................1.......11111...............................",
+  "............................11.......111111.............................",
+  "...........................111........11..1.............................",
+  "............................11.........11...............................",
+  "...........................11..........11...............................",
+  "........................................1...............................",
+  ".......................................1................................",
+  "..................................01.111................................",
+  "..................................0111..................................",
+  ".............................00.....111.................................",
+  "..........................000000.....1..................................",
+  "...........................0000.........................................",
+  "..........................00000.....1...................................",
+  "...........................00000........................................",
+  "..........................00000.........................................",
+  "...........................0000.........................................",
+  "..........................0000..........................................",
+  "...........................00000........................................",
+  "..........................000000........................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 6,
+ "story_campaign": "mercenaries",
+ "extras": [
+  {
+   "nation": "Coalition Army",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   },
+   "hp": 15,
+   "tag": "bank"
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     40.85,
+     14.27
+    ]
+   },
+   "hp": 15,
+   "tag": "bank"
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     41.9,
+     12.5
+    ]
+   },
+   "hp": 15,
+   "tag": "bank"
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Anti Aircraft",
+   "count": 1,
+   "at": {
+    "near": [
+     40.85,
+     14.27
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     41.9,
+     12.5
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     41.9,
+     12.5
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "near": [
+     41.9,
+     12.5
+    ]
+   },
+   "turn": 8
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     41.9,
+     12.5
+    ]
+   },
+   "turn": 12
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Drone",
+   "count": 4,
+   "at": {
+    "near": [
+     36.7,
+     9.9
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Special Ops",
+   "count": 3,
+   "at": {
+    "near": [
+     36.7,
+     9.9
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "near": [
+     36.7,
+     9.9
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Factory",
+   "count": 3,
+   "at": {
+    "near": [
+     36.7,
+     9.9
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "near": [
+     36.7,
+     9.9
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "Coalition Army": {
+   "max_hp": 45,
+   "influence": 10
+  },
+  "Mercenaries": {
+   "influence": 120,
+   "max_hp": 240,
+   "money": 150
+  }
+ },
+ "forces": {
+  "title": "Three Vaults",
+  "lines": [
+   "The banks are [Corporations], marked in red. Destroying one pays a third of its price in [Influence], on the spot.",
+   "Tusk's lads have a foothold on the western tip of [Sicily]. It's two days across the water in a [boat], and boats are slow and easy to hit. Cross all together, then go up the coast.",
+   "The Coalition is asleep at first. The first response comes in [round 8], the jets in [round 12]."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "destroy",
+    "text": "Rob the three banks",
+    "tag": "bank",
+    "id": "destroy_bank"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 28,
+    "rule": "Finish within 28 rounds",
+    "text": "The Coalition's whole army arrived, and it was not there to make a deposit."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "bank",
+    "text": "Come home with 130 Influence",
+    "n": 130,
+    "id": "bonus_rich",
+    "reward": {
+     "influence": 50
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 6
+    },
+    "radio": [
+     [
+      "brandt",
+      "Captain Crow. I have hanged better men than you, and they had better manners."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Mercenaries": {
+    "ban": [
+     "Bomber Jet",
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Coalition Army": {
+    "ban": [
+     "Bomber Jet",
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

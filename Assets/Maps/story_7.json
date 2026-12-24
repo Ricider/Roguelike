@@ -1,0 +1,535 @@
+{
+ "id": "story_7",
+ "name": "The Puppet Masters",
+ "blurb": "Two fronts at once: the Horde in the north, its Mercenaries in Libya.",
+ "grid_w": 46,
+ "grid_h": 64,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 64.0,
+ "lat_top": 71.0,
+ "lat_bot": 24.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss...............",
+  "......................ssssssss................",
+  ".....................sssssssssssss............",
+  "....................ssssssssssssssss...ss....s",
+  "...................sssssssssssssssssss..ss.sss",
+  "..................ssssssssssssssssssss..s.ssss",
+  "..................sssssssssssssss..ss.ssssssss",
+  ".................sssssss..sssssss....sssssssss",
+  "................ssssssss..ssssssss.sssssssssss",
+  "...............ssssssss.ssssssssssssssssssssss",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjjjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjjjjj",
+  "............ggmmjmjmj..gjgjjjjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj..jgjj.jjjjjjjjjjjjjjjjj",
+  "............ggggjjjjj.......jjjjjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjjjjj",
+  "....gg.......g..gjjg.....jjjjjjjjjjjjjjjjjjjjj",
+  "....ggg..........gggg...g.jjjjjjjjjjjjgjjjgjjj",
+  "....gg........gg.ggg...gjggjgjjjjjjjgggjgjjgjj",
+  "....ggg.......gg.gg.....gggggggggggggggggggggg",
+  "....ggg.......g.g......ggggggggggggggggggggggg",
+  "..ggg.gg.......g....gggggggggggggggggggggggggg",
+  ".ggg..gg.....ggggggggggggggggggggggggggggggggg",
+  "..gg.gggg...ggggggggggggjgjjjjjjgggggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjggggggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjggggggggggggggg",
+  ".....ggggggggggggggggggggggggggggggggggggggggg",
+  ".........ggggggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmgmggggggggggggggggggg",
+  ".....ggggggggggggggggggggmmggggggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmggggggggggggggggggg",
+  ".......ggggggmmmmmmggggggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.ggg.ggggggggggg",
+  "........gggggmmmmmgggggggggggg..gg..gggggggggg",
+  ".......ggggggmmmm..ggmmgggggg...gg.ggggggggggg",
+  ".......gggggggmmmm..mmmmggggg.......gggggggggg",
+  "..ggg.ggggggg..ggm..mmmggggg.........mmmmmmggg",
+  "..gggggmmmm....gggm..mmmggggg.........mmmmmggg",
+  ".ggggggggg....g.gmm...mgmmmg....gg....mmmmgggd",
+  "..gggggggg....g...ggg.ggmmmgg..ggggg..gmmgmggg",
+  "..ggggggg.....g....gg.ggm..g.ggggggggmmmgggggg",
+  "..ggggggg......g....g..gg...gggggggggmmmgggggg",
+  ".ggggggg......g....g...gg..ggggggggggmmggggggg",
+  "..gggggg...........g....gg..ggmggggmgggggggggg",
+  "..gggggg.........gg....gg...ggmmmmmggggggggggg",
+  "....ggg.....ggggg..g....g...ggmmmgmmgggggggggg",
+  "........gggggggg...............g..gggggggggggg",
+  "....gg.gggggggggg.........g.......mdddggggmgmm",
+  "...gmmmmmmgggggg..................ddddggggmmmm",
+  "...mmmmmmmgggggg..................gddddgggmmmm",
+  "..mmmmmmmmggggggg................ggdddgggmmmmm",
+  "..ggmmmmmmggggggggg....gg.........ggdddggggmmm",
+  ".dgmmmmmmmdggdgdgdd...gdgd.......gddddgggmmmmm",
+  ".gdddddddgddgdgddgggg..gdddgdddggddgddddgdmmmm",
+  ".ddddgddddddgdddggdggdddddddggddddgdgddggmmmmm",
+  ".dddddgddggdddgddddddddddddgddddgddggdddddg..g",
+  "dddddddddddddddddddddddddddddggggggdddddddd..d",
+  "dddddddddddddddddddddddddddddgdgg.dddddddddd..",
+  "gddddddddddddddddddddddddgddgdgg..dddddddddd..",
+  "dgdddddddddddddddddddddddddddddgg..dddddddddd.",
+  "dddddddddddddddddddddddddddgddddg.gdddddddddd.",
+  "dddddddddddddddddddddddddddgddddgd.ddddddddddd",
+  "dddddddddddddddddddddddddddddgddgd.dddddddddd."
+ ],
+ "nations": [
+  {
+   "name": "State Troops",
+   "capital": "Constantinople",
+   "x": 29,
+   "y": 41,
+   "seeds": []
+  },
+  {
+   "name": "Horde",
+   "capital": "Volgograd",
+   "x": 40,
+   "y": 30,
+   "seeds": []
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Tripoli",
+   "x": 18,
+   "y": 52,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "...................................11111111111",
+  "...................................11111111111",
+  "...................................11111111111",
+  "...................................11111111111",
+  ".....................................111111111",
+  ".....................................111111111",
+  ".........................00000.......111111111",
+  "..........................0000.......111111111",
+  ".........................00000.....11111111...",
+  "..........................0000......11111111..",
+  ".........................0000......11111111...",
+  "..........................000.......11111111..",
+  "....................00000000.........111111...",
+  ".....................00000000.........0000000.",
+  "......................000000....00....000000..",
+  "......................0000000..00000..0000000.",
+  "......................000..0.000000000000000..",
+  ".......................00...00000000000000000.",
+  ".......................00..00000000000000000..",
+  "........................00..0000000000000.....",
+  ".......................00...000000000000......",
+  "........................0...000000000000000...",
+  "..................................000000000...",
+  "..........................0.......000000000...",
+  "..................................000000000...",
+  "..................................000000000...",
+  "...............22................0000000000...",
+  "................222....22.........000000000...",
+  "...............2222...2222.......0000000000...",
+  "................22222..22220000000000000000...",
+  "...............2222222222200000000000000000...",
+  "................222222222220000000000000000...",
+  "...............2222222222200000000000000000...",
+  "................22222222222000000.000000000...",
+  "...............22222222222000000..000000000...",
+  "................22222222222000000..00000000...",
+  "...............222222222220000000.000000000...",
+  "................222222222220000000.00000000...",
+  "...............2222222222200000000.00000000..."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.....xxxxxxx.........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx....xxxxxxx.........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.....xxxx.........xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx....xxxxx.........xx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.....xxxx.........xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx....xxxxx.........xx",
+  "xxxxxxxxxxxxxxxxxxx...........xxxx.........xxx",
+  "xxxxxxxxxxxxxxxxxxx...........xxxxxxx........x",
+  "xxxxxxxxxxxxxxxxxxxxxx......................xx",
+  "xxxxxxxxxxxxxxxxxxxxxx.......................x",
+  "xxxxxxxxxxxxxxxxxxxxxx......................xx",
+  "xxxxxxxxxxxxxxxxxxxxxx.......................x",
+  "xxxxxxxxxxxxxxxxxxxxxx......................xx",
+  "xxxxxxxxxxxxxxxxxxxxxxx..................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx..................xxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx....................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxx........xxx..........xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx.......xxx..........xxx",
+  "xxxxxxxxxxxxxxxxxxxxxx........xxx..........xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxx..........xxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxx..........xxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxx..........xxx",
+  "xxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxx............................xxx",
+  "xxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxx............................xxx",
+  "xxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxx............................xxx",
+  "xxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxx............................xxx",
+  "xxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxx............................xxx"
+ ],
+ "story_chapter": 7,
+ "story_campaign": "state",
+ "extras": [
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "random_in": [
+     [
+      43.3,
+      46.5,
+      36.6,
+      49.0
+     ]
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "random_in": [
+     [
+      43.3,
+      46.5,
+      36.6,
+      49.0
+     ]
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "random_in": [
+     [
+      43.3,
+      46.5,
+      36.6,
+      49.0
+     ]
+    ]
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Horde",
+   "card": "Rocket Launcher",
+   "count": 1,
+   "at": {
+    "random_in": [
+     [
+      43.3,
+      46.5,
+      36.6,
+      49.0
+     ]
+    ]
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "border": "State Troops",
+    "middle": true,
+    "room": 2
+   },
+   "id": "merc_barracks"
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "next_to": "merc_barracks"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     32.7,
+     13.19
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "State Troops",
+   "card": "Housing",
+   "count": 3,
+   "at": {
+    "near": [
+     41.01,
+     28.98
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Factory",
+   "count": 4,
+   "at": {
+    "near": [
+     41.0,
+     39.72
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Wall",
+   "count": 2,
+   "at": {
+    "border": "Horde",
+    "terrain": "mountain"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Artilery",
+   "count": 3,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Anti Aircraft",
+   "count": 1,
+   "at": {
+    "border": "Mercenaries"
+   },
+   "turn": 4
+  }
+ ],
+ "setup": {
+  "Horde": {
+   "influence": 80,
+   "max_hp": 100
+  },
+  "Mercenaries": {
+   "max_hp": 60
+  },
+  "State Troops": {
+   "max_hp": 220,
+   "influence": 90,
+   "money": 140
+  }
+ },
+ "forces": {
+  "title": "Two Fronts",
+  "lines": [
+   "The [Horde] is rich: it starts with [80 Influence] to spend and more armour comes through the Caucasus in round 3. You do not have to conquer it, only make this war too expensive: [break it twice].",
+   "The [Mercenaries] are dangerous but fragile, with only [60 HP], and they fight only while the money lasts. Take [Tripoli] and they are finished. Their paid-up [Fighter Jets] land in Tripoli in round 4.",
+   "Two weak attacks lose two wars. Hold one front, win the other, then turn round."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Tripoli from the Mercenaries",
+    "cities": [
+     {
+      "name": "Tripoli",
+      "hex": [
+       18,
+       52
+      ]
+     }
+    ],
+    "id": "libya"
+   },
+   {
+    "type": "break",
+    "text": "Break the Horde twice",
+    "nation": "Horde",
+    "n": 2,
+    "id": "khan"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Tripoli quickly",
+    "cities": [
+     {
+      "name": "Tripoli",
+      "hex": [
+       18,
+       52
+      ]
+     }
+    ],
+    "id": "bonus_fast",
+    "reward": {
+     "influence": 50
+    },
+    "by": 14
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "collapse": "Mercenaries",
+     "n": 1
+    },
+    "radio": [
+     [
+      "crow",
+      "Captain Crow here. For the record, Commander, we are billing the Khan for that."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "done": "libya"
+    },
+    "radio": [
+     [
+      "crow",
+      "The transfer from the north did not arrive this month, so neither will my men. Libya is yours. Mind the invoices."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   },
+   {
+    "when": {
+     "done": "khan"
+    },
+    "radio": [
+     [
+      "voss",
+      "Enough. The river is behind us, and so is the winter. We will discuss this again, garrison."
+     ]
+    ],
+    "do": [],
+    "id": "e2"
+   }
+  ],
+  "decks": {
+   "State Troops": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Horde": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Mercenaries": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

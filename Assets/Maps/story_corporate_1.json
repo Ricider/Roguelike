@@ -1,7 +1,7 @@
 {
  "id": "story_corporate_1",
  "name": "Market Share",
- "blurb": "The Corporate Troops push the Peace Keepers out of Mexico.",
+ "blurb": "Cross the Rio Grande and open a new market.",
  "grid_w": 60,
  "grid_h": 46,
  "wraps": false,
@@ -61,16 +61,16 @@
  "nations": [
   {
    "name": "Corporate Troops",
-   "capital": "New York",
-   "x": 47,
-   "y": 24,
+   "capital": "Dallas",
+   "x": 36,
+   "y": 30,
    "seeds": []
   },
   {
    "name": "Peace Keepers",
-   "capital": "Mexico City",
+   "capital": "Monterrey",
    "x": 34,
-   "y": 41,
+   "y": 36,
    "seeds": []
   }
  ],
@@ -94,34 +94,34 @@
   "............................................................",
   "............................................................",
   "............................................................",
-  "......................000000000000000000000000000000........",
-  "......................000000000000000000000000000000........",
-  ".......................00000000000000000000000000000........",
-  "......................00000000000000000000000000000.........",
-  ".......................000000000000000000000000000..........",
-  "......................000000000000000000000000000...........",
-  ".......................00000000000000000000000000...........",
-  "......................0000000000000000000000000.............",
-  ".......................0000000000000000000000000............",
-  ".......................000000000000000000000000.............",
-  "........................00000000000000000000000.............",
-  "........................0000000000000000000000..............",
-  "..........................00000000000000000000..............",
-  "..........................000000000000000000................",
-  "...........................00000000000000000................",
-  "............................111111111111..00................",
-  ".............................11111111......00...............",
-  "...........................1.1111111.......0................",
-  "..............................111111........0...............",
-  "............................1.111111........1...............",
-  "................................1111.........1..............",
-  "................................1111........11..............",
-  "................................1111....11....1.............",
-  "................................1111...11.....1.1...........",
-  ".................................11111111.....111111........",
-  "..................................1111111...................",
-  "....................................1.111.1.................",
-  "......................................11111................."
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "..............................0000000000....................",
+  ".............................0000000000.....................",
+  "..............................0000000000....................",
+  ".............................0000000000.....................",
+  "..............................0000000000....................",
+  ".............................1111110000.....................",
+  "..............................1111100.......................",
+  ".............................1111111........................",
+  "..............................111111........................",
+  "..............................111111........................",
+  "................................1111........................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................"
  ],
  "void": [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -142,34 +142,34 @@
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxx..............................xxxxxxxx"
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  ],
  "story_chapter": 1,
  "story_campaign": "corporate",
@@ -177,6 +177,14 @@
   {
    "nation": "Corporate Troops",
    "card": "Drone",
+   "count": 3,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Tank",
    "count": 2,
    "at": {
     "border": "Peace Keepers"
@@ -188,26 +196,15 @@
    "count": 1,
    "at": {
     "near": [
-     29.76,
+     29.9,
      -95.37
-    ]
-   }
-  },
-  {
-   "nation": "Corporate Troops",
-   "card": "Corporation",
-   "count": 1,
-   "at": {
-    "near": [
-     40.71,
-     -74.01
     ]
    }
   },
   {
    "nation": "Peace Keepers",
    "card": "Infantry",
-   "count": 6,
+   "count": 4,
    "at": {
     "border": "Corporate Troops"
    }
@@ -215,41 +212,107 @@
   {
    "nation": "Peace Keepers",
    "card": "Housing",
-   "count": 2,
-   "at": {
-    "near": [
-     19.43,
-     -99.13
-    ]
-   }
-  },
-  {
-   "nation": "Peace Keepers",
-   "card": "Barracks",
    "count": 1,
    "at": {
     "near": [
-     19.43,
-     -99.13
+     25.67,
+     -100.31
     ]
-   },
-   "turn": 3
+   }
   }
  ],
  "setup": {
   "Corporate Troops": {
-   "influence": 120
+   "influence": 80
   },
   "Peace Keepers": {
-   "max_hp": 120
+   "max_hp": 70
   }
  },
  "forces": {
   "title": "Money Versus Numbers",
   "lines": [
-   "You have the money: [120 Influence], a [Factory] in Houston and a [Corporation] that makes every card cheaper. Spend it.",
-   "The Peace Keepers have the people: [120 HP], a wall of [Infantry] on the border and [Housing] around Mexico City to recruit more.",
-   "Their Infantry can't dodge, but your [Drones] can: they take half damage from anything without Range. Buy machines, not men."
+   "You have the money: [80 Influence] and a [Factory] that pays every turn. Spend it in the [Shop]: units you buy go to your draw pile and turn up in your hand.",
+   "Your [Drones] take half damage from anything without [Range], and fly over everything. The Peace Keepers' [Infantry] will waste a lot of bullets on them.",
+   "Units shoot the closest target. Send a Tank in front and let the Drones pick at what is behind."
   ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "break",
+    "text": "Make the Peace Keepers collapse twice",
+    "nation": "Peace Keepers",
+    "n": 2,
+    "id": "break_peacekeepers"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "bank",
+    "text": "Have 110 Influence in hand",
+    "n": 110,
+    "id": "bonus_bank_",
+    "reward": {
+     "influence": 30
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "collapse": "Peace Keepers",
+     "n": 1
+    },
+    "radio": [
+     [
+      "lindqvist",
+      "Peace Keeper command to unidentified corporation: you are in breach of eleven treaties."
+     ],
+     [
+      "strand",
+      "Twelve. We are thorough."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Corporate Troops": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": []
  }
 }

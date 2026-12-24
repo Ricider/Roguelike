@@ -1,0 +1,387 @@
+{
+ "id": "story_corporate_7",
+ "name": "The Embargo",
+ "blurb": "The Coalition wants New England's harbours shut. Keep them open.",
+ "grid_w": 60,
+ "grid_h": 46,
+ "wraps": false,
+ "lon0": -170.0,
+ "lon_span": 120.0,
+ "lat_top": 72.0,
+ "lat_bot": 14.0,
+ "americas_split": false,
+ "rows": [
+  ".......................ss.sssssss..s.ss.sssssssss.........ss",
+  "...sssssssss.......ss..s..ssssssss..sss..ssssssssss......sss",
+  "..ssssssssssssssssssssssssssssssss..s.sss.ss...ssss........s",
+  "..ssssssssssssssssssssssssssssssssssssssssss..s.ssss......ss",
+  "..s.sssssssssssssssssssssssssssssssssssssss.....ssssss....ss",
+  ".ssssssssssssssssssssssssssssssssssssssssss..ssssss.s.....ss",
+  "....ggggmmgmmmgmmmmmmggggggggggggggggggg..ggg....gggg......s",
+  "..gggggmmmmmggmmmmmmggggggggggggggggggg..........gg........s",
+  "..ggggggmmmmmmgmmmmmmggggggggggggggggg........gggg..........",
+  "..gggggggg..ggmmmmmmmgggggggggggggggg.........gggg..........",
+  "....gggg........mmgmmggggggggggggggggg........ggggg.g.......",
+  ".....ggg..........ggggggggggggggggggggg.......gggggggg......",
+  "....gg.............ggggggggggggggggggjjjj......jjjjjjj......",
+  "..gg...............gggggmgmmmgggggjjjjjjjjj..jjjjjjjjggg....",
+  "..................g.ggggmmmmgmmmgggjjgjjjjjj.jjjjjjjjgggg...",
+  "....................ggggmggmmmmgggjjgjjjjjjj.jjjjjgjjjggg...",
+  ".....................ggggmmmmmmggggjjjjjjjjjjjjjjjjjjjggg...",
+  ".....................ggggmmmmmggggjjgjjjjjjjjjjjjjj.j..g....",
+  "......................jjgmmmmmmggggjgjgjjjgjgjgjjjjgj..ggg..",
+  "......................jjmmmmmmmggggggggggggggggggggg....gg..",
+  ".......................jmmmmmmggggggggggggggggggggggg.g.....",
+  "......................jjgmmmmmmgggggggggggggggggggg.gg......",
+  ".......................jgmmmmmmmgggggggggggggggggg..........",
+  "......................jggmmmmmggggggggggggggggggg...........",
+  ".......................gmgmmmmmmgggggggggggmmmggg...........",
+  "......................gggmmmmmmggggggggggggmmgg.............",
+  ".......................gggmmmmmggggggggggggmmmmg............",
+  ".......................gmmgmmmmgggggggggggggmgg.............",
+  "........................mmmmgmmmdggggggggggmmmm.............",
+  "........................ggdddddddggggggggggggg..............",
+  "..........................ddddddgdgggggggggggg..............",
+  "..........................dddddddggggggggggg................",
+  "...........................dddddddgggggggggg................",
+  "............................ddddgggggggg..gg................",
+  ".............................ddddgggg......gg...............",
+  "...........................g.ddmmgmg.......g................",
+  "..............................gmmmmg........g...............",
+  "............................g.gmmmmg........g...............",
+  "................................mmmm.........g..............",
+  "................................mmmg........gg..............",
+  "................................mmmm....gg....g.............",
+  "......g.........................mggg...gg.....g.g...........",
+  ".................................mgmggggg.....gggggg........",
+  "..................................ggggjgj...................",
+  "....................................g.ggj.j.................",
+  "......................................jjjjj................."
+ ],
+ "nations": [
+  {
+   "name": "Corporate Troops",
+   "capital": "New York",
+   "x": 47,
+   "y": 24,
+   "seeds": []
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Halifax",
+   "x": 52,
+   "y": 21,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  ".............................................00011111..1....",
+  "............................................00011111........",
+  ".............................................00011111.1.....",
+  "............................................0001111.11......",
+  ".............................................00000..........",
+  "............................................00000...........",
+  ".............................................0000...........",
+  "............................................000.............",
+  ".............................................000............",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 7,
+ "story_campaign": "corporate",
+ "extras": [
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     44.8,
+     -63.6
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Rocket Launcher",
+   "count": 1,
+   "at": {
+    "near": [
+     46.81,
+     -71.21
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "Corporate Troops"
+   },
+   "turn": 6
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     42.36,
+     -71.2
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "near": [
+     40.8,
+     -74.0
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     40.8,
+     -74.0
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Howitzer",
+   "count": 1,
+   "at": {
+    "near": [
+     40.8,
+     -74.0
+    ]
+   },
+   "turn": 5
+  }
+ ],
+ "setup": {
+  "Coalition Army": {
+   "influence": 110,
+   "max_hp": 230
+  },
+  "Corporate Troops": {
+   "max_hp": 110,
+   "influence": 50
+  }
+ },
+ "forces": {
+  "title": "Open for Business",
+  "lines": [
+   "Hold [Boston] and [New York] for [9 rounds]. The Coalition lands its heavy armour in round 6.",
+   "An [Interceptor] blocks three quarters of every ranged or flying hit within 3 hexes, for 6 Money and 2 of its own HP each time. Keep Money in the bank and an [Engineer] beside it.",
+   "You start with a [Factory]. If the front holds, more of them will win this for you."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "survive",
+    "text": "Keep the harbours open for 9 rounds",
+    "n": 9,
+    "id": "survive_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "keep",
+    "cities": [
+     {
+      "name": "Boston",
+      "hex": [
+       48,
+       23
+      ]
+     },
+     {
+      "name": "New York",
+      "hex": [
+       47,
+       24
+      ]
+     }
+    ],
+    "text": "The harbours are shut, and the share price with them.",
+    "rule": "Do not lose Boston or New York"
+   }
+  ],
+  "bonus": [
+   {
+    "type": "bank",
+    "text": "Show a profit: 120 Influence in hand",
+    "n": 120,
+    "id": "bonus_bank_",
+    "reward": {
+     "influence": 40
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "finch",
+      "Wing Commander Finch to New York tower: lovely skyline. Do keep your heads down."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "Coalition Army",
+     "n": 1
+    },
+    "radio": [
+     [
+      "brandt",
+      "You fight well for people who are paid by the hour."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Corporate Troops": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Coalition Army": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": [
+   "Bomber Jet"
+  ]
+ }
+}

@@ -1,0 +1,399 @@
+{
+ "id": "story_corporate_4",
+ "name": "Sunrise",
+ "blurb": "Keep Dr. Roth's laboratory standing until the work is done.",
+ "grid_w": 60,
+ "grid_h": 46,
+ "wraps": false,
+ "lon0": -170.0,
+ "lon_span": 120.0,
+ "lat_top": 72.0,
+ "lat_bot": 14.0,
+ "americas_split": false,
+ "rows": [
+  ".......................ss.sssssss..s.ss.sssssssss.........ss",
+  "...sssssssss.......ss..s..ssssssss..sss..ssssssssss......sss",
+  "..ssssssssssssssssssssssssssssssss..s.sss.ss...ssss........s",
+  "..ssssssssssssssssssssssssssssssssssssssssss..s.ssss......ss",
+  "..s.sssssssssssssssssssssssssssssssssssssss.....ssssss....ss",
+  ".ssssssssssssssssssssssssssssssssssssssssss..ssssss.s.....ss",
+  "....ggggmmgmmmgmmmmmmggggggggggggggggggg..ggg....gggg......s",
+  "..gggggmmmmmggmmmmmmggggggggggggggggggg..........gg........s",
+  "..ggggggmmmmmmgmmmmmmggggggggggggggggg........gggg..........",
+  "..gggggggg..ggmmmmmmmgggggggggggggggg.........gggg..........",
+  "....gggg........mmgmmggggggggggggggggg........ggggg.g.......",
+  ".....ggg..........ggggggggggggggggggggg.......gggggggg......",
+  "....gg.............ggggggggggggggggggjjjj......jjjjjjj......",
+  "..gg...............gggggmgmmmgggggjjjjjjjjj..jjjjjjjjggg....",
+  "..................g.ggggmmmmgmmmgggjjgjjjjjj.jjjjjjjjgggg...",
+  "....................ggggmggmmmmgggjjgjjjjjjj.jjjjjgjjjggg...",
+  ".....................ggggmmmmmmggggjjjjjjjjjjjjjjjjjjjggg...",
+  ".....................ggggmmmmmggggjjgjjjjjjjjjjjjjj.j..g....",
+  "......................jjgmmmmmmggggjgjgjjjgjgjgjjjjgj..ggg..",
+  "......................jjmmmmmmmggggggggggggggggggggg....gg..",
+  ".......................jmmmmmmggggggggggggggggggggggg.g.....",
+  "......................jjgmmmmmmgggggggggggggggggggg.gg......",
+  ".......................jgmmmmmmmgggggggggggggggggg..........",
+  "......................jggmmmmmggggggggggggggggggg...........",
+  ".......................gmgmmmmmmgggggggggggmmmggg...........",
+  "......................gggmmmmmmggggggggggggmmgg.............",
+  ".......................gggmmmmmggggggggggggmmmmg............",
+  ".......................gmmgmmmmgggggggggggggmgg.............",
+  "........................mmmmgmmmdggggggggggmmmm.............",
+  "........................ggdddddddggggggggggggg..............",
+  "..........................ddddddgdgggggggggggg..............",
+  "..........................dddddddggggggggggg................",
+  "...........................dddddddgggggggggg................",
+  "............................ddddgggggggg..gg................",
+  ".............................ddddgggg......gg...............",
+  "...........................g.ddmmgmg.......g................",
+  "..............................gmmmmg........g...............",
+  "............................g.gmmmmg........g...............",
+  "................................mmmm.........g..............",
+  "................................mmmg........gg..............",
+  "................................mmmm....gg....g.............",
+  "......g.........................mggg...gg.....g.g...........",
+  ".................................mgmggggg.....gggggg........",
+  "..................................ggggjgj...................",
+  "....................................g.ggj.j.................",
+  "......................................jjjjj................."
+ ],
+ "nations": [
+  {
+   "name": "Corporate Troops",
+   "capital": "Las Vegas",
+   "x": 27,
+   "y": 28,
+   "seeds": []
+  },
+  {
+   "name": "Insurgents",
+   "capital": "Denver",
+   "x": 32,
+   "y": 25,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "........................1111111111..........................",
+  "........................1111111111..........................",
+  "........................1111111111..........................",
+  "........................1111111111..........................",
+  "........................1111111111..........................",
+  "........................0000011111..........................",
+  "........................0000011111..........................",
+  "........................0000011111..........................",
+  "........................0000011111..........................",
+  "..........................00011111..........................",
+  "..........................11111111..........................",
+  "...........................1111111..........................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 4,
+ "story_campaign": "corporate",
+ "extras": [
+  {
+   "nation": "Corporate Troops",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     36.17,
+     -115.14
+    ]
+   },
+   "id": "lab",
+   "tag": "lab"
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "next_to": "lab"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Wall",
+   "count": 3,
+   "at": {
+    "border": "Insurgents"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     36.17,
+     -115.14
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Rocket Launcher",
+   "count": 1,
+   "at": {
+    "near": [
+     36.17,
+     -115.14
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Special Ops",
+   "count": 1,
+   "at": {
+    "near": [
+     39.74,
+     -104.99
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     40.76,
+     -111.89
+    ]
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "near": [
+     33.45,
+     -112.07
+    ]
+   },
+   "turn": 6
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     39.74,
+     -104.99
+    ]
+   },
+   "turn": 7
+  }
+ ],
+ "setup": {
+  "Insurgents": {
+   "max_hp": 200,
+   "influence": 60
+  },
+  "Corporate Troops": {
+   "max_hp": 100,
+   "influence": 40
+  }
+ },
+ "forces": {
+  "title": "The Building",
+  "lines": [
+   "The laboratory is the [Corporation] marked in green. Hold out for [9 rounds] and it has to be standing at the end.",
+   "They come from three sides, in turn: the front now, Salt Lake City in round 3, Phoenix in round 6. Units shoot the [closest] target, so whatever stands around the lab is its armour.",
+   "[Walls] are the cheapest hit points you can buy. An [Engineer] beside a building repairs it every turn, and new buildings can only go up near one."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "survive",
+    "text": "Protect the laboratory for 9 rounds",
+    "n": 9,
+    "id": "survive_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "lab",
+    "rule": "The laboratory must survive",
+    "text": "The laboratory burned, and Dr. Roth's notes with it.",
+    "all": false
+   }
+  ],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break the strikers twice",
+    "nation": "Insurgents",
+    "n": 2,
+    "id": "bonus_break_insurgents",
+    "reward": {
+     "influence": 40
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "herald",
+      "New picket line forming in the north. They have brought mortars. This is no longer covered by the industrial relations manual."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 6
+    },
+    "radio": [
+     [
+      "roth",
+      "They are in the south car park, Commander. I can see them from my desk. Please hurry, I am holding something you would not want dropped."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   },
+   {
+    "when": {
+     "turn": 9
+    },
+    "radio": [
+     [
+      "roth",
+      "One more night. Tell everyone to look away from the east at five in the morning. I mean it. Do not look."
+     ]
+    ],
+    "do": [],
+    "id": "e2"
+   }
+  ],
+  "decks": {
+   "Corporate Troops": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Fighter Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Insurgents": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Fighter Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": [
+   "Rocket Launcher"
+  ]
+ }
+}

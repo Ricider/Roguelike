@@ -3,12 +3,15 @@
 #   campaigns - the eight factions' campaigns (each tells a different part of the story)
 #   chronicle - every chapter of every campaign, in the order the history happened
 #   menu      - one campaign's chapters (locked until the one before is won)
-#   intro     - a chapter's illustration, story and objective, then into the war
+#   intro     - a mission's illustration, its briefing (told a beat at a time: some
+#               narration, or one of the cast talking, portrait and all) and its
+#               objectives, then into the war
 #   outro     - after a win: what happened next, over the NEXT chapter's
 #               illustration (the campaign's finale after its last chapter)
 #   epilogue  - the campaign's finale
 #   defeat    - the fallen flag, with a retry
-# Text types itself out; a click, Space or Enter shows it all at once. The art
+# Text types itself out; a click, Space or Enter shows it all at once, and the next one
+# goes on to the next beat. The art
 # drifts slowly (a pixel-art Ken Burns) and every change fades through black.
 extends Control
 
@@ -24,6 +27,13 @@ var _text: RichTextLabel = null
 var _typing: Tween = null
 var _fader: ColorRect = null
 var _buttons: HBoxContainer = null
+var _beats: Array = []   # what is left to tell: {"who": cast id or "", "text": bbcode}
+var _beat := 0
+var _speaker: HBoxContainer = null
+var _face: TextureRect = null
+var _who: Label = null
+var _role: Label = null
+var _reason := ""        # why the mission was lost, in its own words
 
 func _ready() -> void:
 	_gs = get_node_or_null("/root/GameState")
@@ -33,6 +43,7 @@ func _ready() -> void:
 	if StoryText.campaign(_campaign).is_empty():
 		_campaign = "state"
 	_chapter = clampi(int(st.get("chapter", 1)), 1, StoryText.count(_campaign))
+	_reason = str(st.get("reason", ""))
 	var sm = get_node_or_null("/root/SoundManager")
 	if sm != null:
 		sm.play_music("menu")
@@ -151,15 +162,15 @@ func _build_story() -> void:
 	var kicker := Label.new()
 	var title := Label.new()
 	var paragraphs: Array = []
-	var objective := ""
+	var closing := "" # the objectives, under the last words of a briefing
 	match _phase:
 		"intro":
-			kicker.text = "%s  ·  CHAPTER %d" % [who, _chapter]
+			kicker.text = "%s  ·  MISSION %d" % [who, _chapter]
 			title.text = str(ch["title"])
 			paragraphs = ch["intro"]
-			objective = str(ch["objective"])
+			closing = _objectives_text(ch)
 		"outro":
-			kicker.text = "%s  ·  CHAPTER %d  COMPLETE" % [who, _chapter]
+			kicker.text = "%s  ·  MISSION %d  COMPLETE" % [who, _chapter]
 			title.text = str(ch["title"])
 			paragraphs = ch["outro"]
 		"epilogue":
@@ -168,8 +179,8 @@ func _build_story() -> void:
 			title.text = str(ep.get("title", ""))
 			paragraphs = ep.get("lines", [])
 		"defeat":
-			var df: Dictionary = StoryText.defeat(_campaign)
-			kicker.text = "%s  ·  CHAPTER %d  LOST" % [who, _chapter]
+			var df: Dictionary = StoryText.defeat(_campaign, _reason)
+			kicker.text = "%s  ·  MISSION %d  LOST" % [who, _chapter]
 			title.text = str(df["title"])
 			paragraphs = df["lines"]
 	kicker.add_theme_font_size_override("font_size", 18)
@@ -182,6 +193,39 @@ func _build_story() -> void:
 	title.add_theme_constant_override("shadow_offset_x", 3)
 	title.add_theme_constant_override("shadow_offset_y", 3)
 	v.add_child(title)
+	# who is talking, when somebody is
+	var talk := HBoxContainer.new()
+	talk.add_theme_constant_override("separation", 22)
+	talk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(talk)
+	_face = TextureRect.new()
+	_face.name = "Portrait"
+	_face.custom_minimum_size = Vector2(144, 144)
+	_face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_face.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	talk.add_child(_face)
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.custom_minimum_size = Vector2(0, 150) # the slab keeps its height from beat to beat
+	words.add_theme_constant_override("separation", 6)
+	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	talk.add_child(words)
+	_speaker = HBoxContainer.new()
+	_speaker.add_theme_constant_override("separation", 14)
+	words.add_child(_speaker)
+	_who = Label.new()
+	_who.name = "Speaker"
+	_who.add_theme_font_size_override("font_size", 22)
+	_who.add_theme_color_override("font_color", Color(1.0, 0.84, 0.35))
+	_speaker.add_child(_who)
+	_role = Label.new()
+	_role.add_theme_font_size_override("font_size", 16)
+	_role.add_theme_color_override("font_color", Color(0.7, 0.74, 0.86))
+	_role.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_speaker.add_child(_role)
 	_text = RichTextLabel.new()
 	_text.bbcode_enabled = true
 	_text.fit_content = true
@@ -194,32 +238,82 @@ func _build_story() -> void:
 	_text.add_theme_constant_override("shadow_offset_x", 2)
 	_text.add_theme_constant_override("shadow_offset_y", 2)
 	_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var body := "\n\n".join(paragraphs)
-	if objective != "":
-		body += "\n\n[color=#ffd966]OBJECTIVE:[/color] [color=#fff2c0]%s[/color]" % objective
-	_text.text = body
-	v.add_child(_text)
+	words.add_child(_text)
 	_buttons = HBoxContainer.new()
 	_buttons.add_theme_constant_override("separation", 14)
 	v.add_child(_buttons)
+	_beats = beats_of(paragraphs)
+	if closing != "":
+		_beats.append({"who": "", "text": closing})
+	_beat = 0
+	_show_beat()
+
+# Paragraphs into beats: runs of narration together, every spoken line on its own.
+static func beats_of(paragraphs: Array) -> Array:
+	var out: Array = []
+	for p in paragraphs:
+		if p is Array:
+			out.append({"who": str(p[0]), "text": str(p[1])})
+		elif not out.is_empty() and str(out[-1]["who"]) == "" and str(out[-1]["text"]).length() + str(p).length() < 620:
+			out[-1]["text"] += "\n\n" + str(p)
+		else:
+			out.append({"who": "", "text": str(p)})
+	return out
+
+func _objectives_text(ch: Dictionary) -> String:
+	var t := "[color=#ffd966]OBJECTIVES[/color]"
+	for g in ch.get("goals", []):
+		t += "\n[color=#ffd966]·[/color]  [color=#fff2c0]%s[/color]" % str(g)
+	for b in ch.get("bonus", []):
+		t += "\n[color=#7fd8ff]·  Bonus: %s[/color]" % str(b)
+	return t
+
+func _show_beat() -> void:
+	var b: Dictionary = _beats[_beat] if _beat < _beats.size() else {"who": "", "text": ""}
+	var who := str(b["who"])
+	_face.visible = who != ""
+	_speaker.visible = who != ""
+	if who != "":
+		var c: Dictionary = StoryText.cast(who)
+		_face.texture = StoryText.portrait(who)
+		_who.text = str(c.get("name", who))
+		_role.text = str(c.get("role", ""))
+	_text.text = str(b["text"])
+	for c in _buttons.get_children():
+		_buttons.remove_child(c)
+		c.queue_free()
+	if _beat < _beats.size() - 1:
+		_add_button("Next", _next_beat, true)
+		_add_button("Skip", func():
+			_beat = _beats.size() - 1
+			_show_beat())
+	else:
+		_closing_buttons()
+	_type_out()
+
+func _next_beat() -> void:
+	if _beat < _beats.size() - 1:
+		_beat += 1
+		_show_beat()
+
+func _closing_buttons() -> void:
 	var last := _chapter >= StoryText.count(_campaign)
 	match _phase:
 		"intro":
-			_add_button("Begin Chapter %d" % _chapter, _begin_chapter, true)
-			_add_button("Chapters", func(): _go("menu", _chapter))
+			_add_button("Begin Mission %d" % _chapter, _begin_chapter, true)
+			_add_button("Missions", func(): _go("menu", _chapter))
 		"outro":
 			if last:
 				_add_button("Continue", func(): _go("epilogue", _chapter), true)
 			else:
-				_add_button("Continue to Chapter %d" % (_chapter + 1), func(): _go("intro", _chapter + 1), true)
-			_add_button("Chapters", func(): _go("menu", _chapter))
+				_add_button("Continue to Mission %d" % (_chapter + 1), func(): _go("intro", _chapter + 1), true)
+			_add_button("Missions", func(): _go("menu", _chapter))
 		"epilogue":
 			_add_button("Campaigns", func(): _go("campaigns", 1), true)
 			_add_button("Chronicle", func(): _go("chronicle", 1))
 		"defeat":
-			_add_button("Retry Chapter %d" % _chapter, _begin_chapter, true)
-			_add_button("Chapters", func(): _go("menu", _chapter))
-	_type_out()
+			_add_button("Retry Mission %d" % _chapter, _begin_chapter, true)
+			_add_button("Missions", func(): _go("menu", _chapter))
 
 func _add_button(text: String, cb: Callable, primary: bool = false) -> Button:
 	var b := Button.new()
@@ -241,11 +335,14 @@ func _type_out() -> void:
 	_typing.tween_property(_text, "visible_ratio", 1.0, maxf(0.3, chars * TYPE_SPEED))
 	_typing.tween_property(_buttons, "modulate", Color.WHITE, 0.35)
 
+# A click: the whole text at once, or on to the next beat if it is all there already.
 func _finish_typing() -> void:
 	if _typing != null and _typing.is_valid() and _typing.is_running():
 		_typing.kill()
 		_text.visible_ratio = 1.0
 		_buttons.modulate = Color.WHITE
+	elif _phase in ["intro", "outro", "epilogue", "defeat"]:
+		_next_beat()
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
@@ -292,7 +389,7 @@ func _footer(parent: Control) -> void:
 	_buttons = foot
 
 func _progress(cid: String) -> Dictionary:
-	return _gs.story_progress(cid) if _gs != null else {"unlocked": 1, "completed": []}
+	return _gs.story_progress(cid) if _gs != null else {"unlocked": 1, "completed": [], "bonus": {}}
 
 # The eight campaigns, each tagged with the part of history it covers.
 func _build_campaigns() -> void:
@@ -372,7 +469,7 @@ func _campaign_card(cid: String) -> Button:
 	var won := (prog["completed"] as Array).size()
 	var n := StoryText.count(cid)
 	var s := Label.new()
-	s.text = ("All %d chapters won" % n) if won >= n else ("%d of %d chapters won" % [won, n])
+	s.text = ("All %d missions won" % n) if won >= n else ("%d of %d missions won" % [won, n])
 	s.add_theme_font_size_override("font_size", 13)
 	s.add_theme_color_override("font_color", Color(0.55, 0.95, 0.5) if won >= n else Color(0.8, 0.82, 0.9))
 	v.add_child(s)
@@ -426,7 +523,7 @@ func _chronicle_row(cid: String, n: int) -> Button:
 	b.disabled = not unlocked
 	b.add_theme_font_size_override("font_size", 16)
 	var title := str(StoryText.chapter(cid, n)["title"]) if unlocked else "???"
-	b.text = "   %s  ·  %s, chapter %d:  %s%s" % [str(c["faction"]), str(c["title"]), n, title, "   (won)" if done else ""]
+	b.text = "   %s  ·  %s, mission %d:  %s%s" % [str(c["faction"]), str(c["title"]), n, title, "   (won)" if done else ""]
 	var fpath := "res://Assets/Players/%s/flag.png" % str(c["faction"])
 	if ResourceLoader.exists(fpath):
 		b.icon = load(fpath)
@@ -446,9 +543,12 @@ func _build_menu() -> void:
 	center.add_theme_constant_override("separation", 18)
 	add_child(center)
 	_title_block(center, str(c["title"]).to_upper(), "%s  ·  %s  ·  %s" % [str(c["faction"]), str(c.get("era", "")), str(c.get("subtitle", ""))])
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 16)
+	var row := GridContainer.new() # two rows of five
+	row.name = "Missions"
+	row.columns = 5
+	row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	row.add_theme_constant_override("h_separation", 16)
+	row.add_theme_constant_override("v_separation", 16)
 	center.add_child(row)
 	var prog := _progress(_campaign)
 	for n in range(1, StoryText.count(_campaign) + 1):
@@ -487,7 +587,7 @@ func _chapter_card(n: int, unlocked: bool, done: bool) -> Button:
 		art.modulate = Color(0.25, 0.25, 0.3)
 	v.add_child(art)
 	var k := Label.new()
-	k.text = "CHAPTER %d" % n
+	k.text = "MISSION %d" % n
 	k.add_theme_font_size_override("font_size", 15)
 	k.add_theme_color_override("font_color", Color(1.0, 0.84, 0.35))
 	k.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -500,6 +600,9 @@ func _chapter_card(n: int, unlocked: bool, done: bool) -> Button:
 	v.add_child(t)
 	var s := Label.new()
 	s.text = "Won" if done else ("Ready" if unlocked else "Locked")
+	var bonus: Array = (_progress(_campaign).get("bonus", {}) as Dictionary).get(n, [])
+	if done and bonus.size() == 2 and int(bonus[0]) > 0:
+		s.text = "Won, bonus too" if int(bonus[1]) == 1 else "Won, %d of %d bonuses" % [int(bonus[0]), int(bonus[1])]
 	s.add_theme_font_size_override("font_size", 14)
 	s.add_theme_color_override("font_color", Color(0.55, 0.95, 0.5) if done else (Color(0.9, 0.9, 1.0) if unlocked else Color(0.6, 0.6, 0.7)))
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

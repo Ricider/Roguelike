@@ -42,6 +42,7 @@ var _shop_panel: PanelContainer = null
 var _piles_panel: PanelContainer = null # your draw / discard / graveyard piles
 var _pile_buttons: Dictionary = {} # "draw"/"discard"/"graveyard" -> Button (shows the count)
 var _briefing: Control = null
+var _mission_hud: MissionHud = null # story missions: objectives and radio
 signal briefing_closed
 var _report_panel: PanelContainer = null
 var _report_econ: Dictionary = {} # your income this turn, line by line (MapWar.last_economy)
@@ -97,7 +98,7 @@ func _ready() -> void:
 			_log_line("[color=#9fd3ff]Difficulty: %s[/color] (change it on the main menu)." % ("Hard: the tuned AI" if gs.get_ai_difficulty() == "hard" else "Normal: the classic AI"))
 		if WorldMap.STORY_CHAPTER > 0:
 			var sch: Dictionary = StoryText.chapter(WorldMap.STORY_CAMPAIGN, WorldMap.STORY_CHAPTER)
-			_log_line("[color=#ffd966]Chapter %d: %s.[/color] %s" % [WorldMap.STORY_CHAPTER, sch["title"], sch["objective"]])
+			_log_line("[color=#ffd966]Mission %d: %s.[/color] %s" % [WorldMap.STORY_CHAPTER, sch["title"], sch["objective"]])
 		_start_player_turn()
 	_refresh()
 	_warm_card_art.call_deferred()
@@ -106,6 +107,8 @@ func _ready() -> void:
 	_go_home()
 	await _story_start_briefing()
 	await _story_forces_briefing()
+	_briefed = true
+	_mission_sync()
 
 # The first time a card type shows (hand, shop, hover card) its 40 animation frames
 # load from disk, a visible stall (~50 ms each). Load your own deck's art on a
@@ -297,6 +300,9 @@ func _build_ui() -> void:
 	_minimap.anchor_top = 1.0
 	_minimap.anchor_bottom = 1.0
 	_view.add_child(_minimap)
+	_mission_hud = MissionHud.new()
+	_mission_hud.name = "MissionHud"
+	_view.add_child(_mission_hud)
 	_hover = CardHover.new()
 	_hover.name = "CardHover"
 	add_child(_hover)
@@ -379,7 +385,7 @@ func _build_ui() -> void:
 	side.add_theme_constant_override("separation", 8)
 	panel.add_child(side)
 	var title := Label.new()
-	title.text = ("CHAPTER %d" % WorldMap.STORY_CHAPTER) if WorldMap.STORY_CHAPTER > 0 else ("WORLD WAR" if WorldMap.MAP_ID == "world" else WorldMap.MAP_NAME.to_upper())
+	title.text = ("MISSION %d" % WorldMap.STORY_CHAPTER) if WorldMap.STORY_CHAPTER > 0 else ("WORLD WAR" if WorldMap.MAP_ID == "world" else WorldMap.MAP_NAME.to_upper())
 	title.theme_type_variation = &"TitleLabel"
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", Color(0.96, 0.94, 0.86))
@@ -584,12 +590,14 @@ func _refresh() -> void:
 	_refresh_legend()
 	_refresh_player_card()
 	_refresh_hand()
+	_mission_sync()
 	if c.has_won() and WorldMap.STORY_CHAPTER > 0:
-		_show_banner("CHAPTER %d WON! The story continues..." % WorldMap.STORY_CHAPTER, Color(1.0, 0.86, 0.35))
+		_show_banner("MISSION %d WON! The story continues..." % WorldMap.STORY_CHAPTER, Color(1.0, 0.86, 0.35))
 	elif c.has_won():
 		_show_banner("WORLD CONQUERED! %s rules all %d hexes." % [c.player_nation, c.tile_count(c.player_nation)], Color(1.0, 0.86, 0.35))
 	elif c.has_lost() and WorldMap.STORY_CHAPTER > 0:
-		_show_banner("THE STATE TROOPS HAVE FALLEN.", Color(1, 0.45, 0.4))
+		var why: String = _war.mission.fail_text if _war != null and _war.mission != null else ""
+		_show_banner("MISSION FAILED. " + why, Color(1, 0.45, 0.4))
 	elif c.has_lost():
 		_show_banner("ELIMINATED! %s holds no territory. Start a New campaign." % c.player_nation, Color(1, 0.45, 0.4))
 
@@ -1231,6 +1239,7 @@ func _move_unit_to(t: Vector2i) -> void:
 		return
 	_view.animate_move(path, MOVE_STEP)
 	_sfx("card_place", -6.0)
+	_mission_moved()
 	_log_line("You move %s %d hex%s." % [card.card_name, path.size() - 1, "" if path.size() == 2 else "es"])
 	var nk := MapCampaign.key_of(t.x, t.y)
 	_moving = ""
@@ -1327,6 +1336,7 @@ func _move_group_to(goal: Vector2i) -> void:
 		var to: Vector2i = mv[1]
 		moved[str(mv[0])] = MapCampaign.key_of(to.x, to.y)
 	_sfx("card_place", -6.0)
+	_mission_moved()
 	_log_line("You move %d unit%s." % [moves.size(), "" if moves.size() == 1 else "s"])
 	var keys: Array = []
 	for k in _group:
@@ -1823,6 +1833,8 @@ func _on_end_turn() -> void:
 		_view.glide_to(my_cam, CAM_GLIDE / _speed())
 	_start_player_turn(true)
 	_refresh()
+	if _check_end(): # a mission can end as a round begins (time held out, or ran out)
+		return
 	if (not _report.is_empty() or not _report_econ.is_empty()) and not _campaign().has_won() and not _campaign().has_lost():
 		_open_report()
 
@@ -2225,11 +2237,17 @@ func _story_end(won: bool) -> void:
 	var gs = get_node_or_null("/root/GameState")
 	if gs != null:
 		if won:
-			gs.story_complete(cid, ch)
+			gs.story_complete(cid, ch, _war.mission.bonus_score() if _war != null and _war.mission != null else [])
 		gs.delete_save() # nothing left to resume in a finished chapter
-		gs.story_screen = {"phase": "outro" if won else "defeat", "campaign": cid, "chapter": ch}
-	_status.text = "Chapter %d won!" % ch if won else "Chapter %d lost..." % ch
+		gs.story_screen = {"phase": "outro" if won else "defeat", "campaign": cid, "chapter": ch,
+			"reason": _war.mission.fail_text if _war != null and _war.mission != null else ""}
+	_busy = true
+	_status.text = "Mission %d won!" % ch if won else "Mission %d lost..." % ch
 	await get_tree().create_timer(1.6).timeout
+	if _mission_hud.is_talking(): # let the last radio message finish (a click hurries it)
+		await _mission_hud.drained
+	if not is_inside_tree():
+		return
 	get_tree().change_scene_to_file("res://scenes/Story.tscn")
 
 # -------------------------------------------------------------------- shop
@@ -2237,6 +2255,68 @@ func _story_end(won: bool) -> void:
 # remove_card_from_deck), paid with Influence earned by taking hexes. Stock
 # refreshes at the start of each of your turns; bought cards join your draw pile.
 const REMOVE_COST := MapWar.REMOVE_COST
+
+# ------------------------------------------------------------- story missions
+# Objectives, radio and the marks on the map (MapWar.mission, scripts/mission_hud.gd).
+var _briefed: bool = false # radio waits until the opening briefings are closed
+
+func _mission_sync() -> void:
+	if _war == null or _mission_hud == null:
+		return
+	var m := _war.mission
+	_view.mission_marks = m.marks() if m != null else []
+	_mission_hud.sync(m)
+	_view.redraw_layers()
+	if m == null or not _briefed:
+		return
+	var news: Array = m.news.duplicate()
+	m.news.clear()
+	var hit := false
+	for n in news:
+		match str(n[0]):
+			"done":
+				_sfx("coin")
+				_log_line("[color=#8df08d]Objective complete:[/color] %s" % str(n[1]))
+			"new":
+				_sfx("war", -4.0)
+				_log_line("[color=#ffd966]New objective:[/color] %s" % str(n[1]))
+			"bonus":
+				_sfx("coin")
+				_log_line("[color=#8fd8ff]Bonus objective complete:[/color] %s" % str(n[1]))
+			"arrive":
+				_view.add_place(n[1] as Vector2i)
+				_log_line("[color=#8df08d]They made it.[/color]")
+			"land":
+				_view.add_place((n[1] as Array)[2] as Vector2i)
+			"defect":
+				_sfx("war")
+				for h in n[1]:
+					_view.add_place(h as Vector2i)
+				hit = true
+			"strike":
+				var nuke: bool = str(n[1][1]) == "Nuke"
+				_view.add_blast(n[1][0] as Vector2i, 4 if nuke else 1, nuke, 0.0)
+				_sfx("explosion", 2.0)
+				hit = true
+	var lines: Array = m.radio.duplicate()
+	m.radio.clear()
+	for l in lines:
+		_log_line("[color=#7fd8ff]%s:[/color] %s" % [str(StoryText.cast(str(l[0])).get("name", l[0])), str(l[1])])
+	_mission_hud.say(lines)
+	if hit: # land or cards changed hands outside anybody's attack
+		_view.set_campaign(_campaign())
+		_minimap.refresh()
+		_refresh_legend()
+		_resolve_collapses()
+
+# After you move units: somebody may have got where the mission wanted them.
+func _mission_moved() -> void:
+	if _war.mission == null:
+		return
+	_war.mission.update()
+	_mission_sync()
+	if _campaign().has_won() or _campaign().has_lost():
+		_check_end.call_deferred()
 
 # ------------------------------------------------------------ story briefings
 # A chapter can brief the player on the map (StoryText "briefing" at the start,
@@ -2270,7 +2350,7 @@ func _story_start_briefing() -> void:
 			foe = str(n["name"])
 			break
 	await _show_briefing(str(b["title"]), lines, str(b.get("button", "OK")),
-		[["Infantry", foe, "mountain", "Dug in: 1 less damage per hit"], ["Wall", _me(), "grassland", "Your shield: soaks up their fire"]])
+		[["Infantry", foe, "mountain", "Dug in: 2 less damage per hit"], ["Wall", _me(), "grassland", "Your shield: soaks up their fire"]])
 	var home := _campaign().capital_site(_me())
 	await _view.glide_to(_view.frame_for([home] + enemy_inf, 1.0), 0.8)
 
@@ -2283,6 +2363,9 @@ func _story_forces_briefing() -> void:
 		return
 	_war.set_meta("briefed_forces", true)
 	var lines: Array = (WorldMap.FORCES.get("lines", []) as Array).duplicate()
+	var fresh: Array = WorldMap.MISSION.get("unlocks", [])
+	if not fresh.is_empty():
+		lines.append("New in your deck and shop: %s." % ", ".join(fresh.map(func(c): return "[%s]" % str(c))))
 	var due := _reinforcement_summary()
 	if due != "":
 		lines.append("Reinforcements on the way: " + due + ".")
@@ -3372,6 +3455,7 @@ func _on_new_campaign_pressed() -> void:
 	_war = gs.ensure_map_war()
 	_view.set_war(_war)
 	_banner.visible = false
+	_mission_hud.clear()
 	_log_lines.clear()
 	_log_line("[color=#ffd966]New campaign.[/color] Turn 1.")
 	_start_player_turn()

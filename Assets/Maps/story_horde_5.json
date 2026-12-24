@@ -1,0 +1,403 @@
+{
+ "id": "story_horde_5",
+ "name": "Three in the Morning",
+ "blurb": "Straight into Poland while the marching bands are asleep.",
+ "grid_w": 43,
+ "grid_h": 50,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 60.0,
+ "lat_top": 71.0,
+ "lat_bot": 34.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss............",
+  "......................ssssssss.............",
+  ".....................sssssssssssss.........",
+  "...................sssssssssssssssss...ss..",
+  "...................sssssssssssssssssss..ss.",
+  "..................ssssssssssssssssssss..s.s",
+  "..................sssssssssssssss..ss.sssss",
+  ".................sssssss..sssssss....ssssss",
+  "................ssssssss..ssssssss.ssssssss",
+  "...............mmmmgjgg.jgggjggggjgggggjggj",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjj",
+  "............ggmjjmjmj..gjgjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj...gj..jjjjjjjjjjjjjj",
+  "............ggggjjjjj.....g.jjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjj",
+  "....gg..........gjjg.....jjjjjjjjjjjjjjjjjj",
+  "....ggg........g.gggg...j.jjjjjjjjjjjjgjjjg",
+  "....gg........gg.ggg...gjggjgjjjgjjjgggjgjj",
+  "....ggg.......gg.gg.....ggggggggggggggggggg",
+  "...gggg.......g.g......gggggggggggggggggggg",
+  "..gg..gg.......g.g..ggggggggggggggggggggggg",
+  ".ggg..gg.....gggggggggggggggggggggggggggggg",
+  "..gg.ggggg..ggggggggggggjgjjjjjjggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjgggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjgggggggggggg",
+  "....ggg..gggggggggggggggggggggggggggggggggg",
+  ".........gggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmmmgggggggggggggggg",
+  ".....ggggggggggggggggggggmmgggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmgggggggggggggggg",
+  ".......ggggggmmmmmmgggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.gg..gggggggg",
+  "........gggggmmmmmgggggggggggg..gg.gggggggg",
+  ".......ggggggmmmm..ggmmgggggg...m..gggggggg",
+  ".......ggggggg.ggg..mmmmggggg........ggmgmm",
+  "..ggggggggg.g..ggm..mmmggggg.........mmmmmm",
+  "..gggggmmmm....gggm...mgggggg.........mmmmm",
+  ".ggggggggg....g..mgg..mgmmmg...ggg....mmmmg",
+  "..gggggggg....g...ggg.ggmmmggggggggggmgmggm",
+  "..gggggg......g....gg.ggg..gggggggggmmmmggg",
+  "..ggggggg.....gg....g..gg..ggggggggggmmmggg",
+  ".ggggggg...........g...gg..gggggggggmgmgggg",
+  "..gggggg..........gg....gg..ggmmmmmgggggggg",
+  "..ggggg..........gg....gg...ggmmmmmgggggggg",
+  "....gg...ggggggg........g....gggggggggggggg",
+  ".....g..gggggggg..................dggggggmg",
+  "....ggggggggggggg.........g.....g.mdddggggm",
+  "...mmmmmmmgggggg..................ddddggggm"
+ ],
+ "nations": [
+  {
+   "name": "Horde",
+   "capital": "Minsk",
+   "x": 27,
+   "y": 23,
+   "seeds": []
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Warsaw",
+   "x": 23,
+   "y": 25,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...................11...1.100000...........",
+  "..................11...111000000...........",
+  "........................11100000...........",
+  ".......................111000000...........",
+  "....................111111100000...........",
+  "..................11111111000000...........",
+  "...................1111111100000...........",
+  "..................11111111000000...........",
+  "...................1111111100000...........",
+  "..................11111111000000...........",
+  "...................1111111100000...........",
+  "..................11111111000000...........",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "..........................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxx..............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxx..............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxx..............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxx..............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxx..............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxx..............xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 5,
+ "story_campaign": "horde",
+ "extras": [
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Factory",
+   "count": 2,
+   "at": {
+    "near": [
+     53.9,
+     27.57
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     53.9,
+     27.57
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "random": true
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Wall",
+   "count": 3,
+   "at": {
+    "near": [
+     54.69,
+     25.28
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Housing",
+   "count": 2,
+   "at": {
+    "near": [
+     52.23,
+     21.01
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     52.23,
+     21.01
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     50.06,
+     19.94
+    ]
+   },
+   "turn": 6
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "near": [
+     52.23,
+     21.01
+    ]
+   },
+   "turn": 8
+  }
+ ],
+ "setup": {
+  "Horde": {
+   "influence": 60,
+   "money": 120
+  },
+  "Coalition Army": {
+   "max_hp": 110,
+   "influence": 40
+  }
+ },
+ "forces": {
+  "title": "Before Breakfast",
+  "lines": [
+   "The Coalition is asleep: a few scattered [Infantry]. Armour comes in round 4, the air force in round 6, everybody else in round 8.",
+   "You have your first [Fighter Jets]. They hit hard and splash whatever stands beside the target, but must stay within 6 hexes of an [Airport], and die quickly to [Anti Aircraft].",
+   "Do not stop to tidy up. [Warsaw and Vilnius, 14 rounds.]"
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Vilnius and Warsaw",
+    "cities": [
+     {
+      "name": "Vilnius",
+      "hex": [
+       26,
+       22
+      ]
+     },
+     {
+      "name": "Warsaw",
+      "hex": [
+       23,
+       25
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 14,
+    "rule": "Finish within 14 rounds",
+    "text": "Europe woke up."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Riga too",
+    "cities": [
+     {
+      "name": "Riga",
+      "hex": [
+       25,
+       19
+      ]
+     }
+    ],
+    "id": "bonus_riga",
+    "reward": {
+     "influence": 40
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "brandt",
+      "This is Brandt in Berlin. Would somebody kindly tell me why there are tanks in Poland, and why they are not mine?"
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Horde": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   },
+   "Coalition Army": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   }
+  },
+  "unlocks": [
+   "Airport",
+   "Fighter Jet"
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 {
  "id": "story_1",
- "name": "Ch. 1: Smoke Over Anatolia",
+ "name": "Smoke Over Anatolia",
  "blurb": "The Balkans and Anatolia. An insurgency rises in the south-east.",
  "grid_w": 53,
  "grid_h": 38,
@@ -180,6 +180,111 @@
    "hp": 10
   }
  ],
- "setup": {},
- "forces": {}
+ "setup": {
+  "Insurgents": {
+   "max_hp": 55,
+   "influence": 0
+  },
+  "State Troops": {
+   "influence": 60
+  }
+ },
+ "forces": {},
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Retake Anatolia as far as Diyarbakir",
+    "cities": [
+     {
+      "name": "Diyarbakir",
+      "hex": [
+       42,
+       17
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "intact",
+    "text": "Win without collapsing once",
+    "id": "bonus_intact_",
+    "reward": {
+     "influence": 20
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "aydar",
+      "These rifles are factory fresh, Commander. The serial numbers have been filed off, and very neatly. That is not something hill fighters do."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "Insurgents",
+     "n": 1
+    },
+    "radio": [
+     [
+      "bekir",
+      "They ran! Look at them run! I had forgotten armies could do that. Ours usually strolls."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "State Troops": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Insurgents": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": []
+ }
 }

@@ -1,0 +1,370 @@
+{
+ "id": "story_mercenaries_7",
+ "name": "The Package",
+ "blurb": "One truck, one box, two thousand kilometres of nothing.",
+ "grid_w": 50,
+ "grid_h": 35,
+ "wraps": false,
+ "lon0": -18.0,
+ "lon_span": 70.0,
+ "lat_top": 26.0,
+ "lat_bot": 0.0,
+ "americas_split": false,
+ "rows": [
+  "..dgddddddddddddddddddddddddddgdddgggg.ddddddddddd",
+  "..ddddgddddddddddddddddddddddddddgdgg..dddddddddd.",
+  "..ddddddddddddddddddddddddddddddgdgdgd..dddddddddd",
+  ".dgddddddddddddddddddddddddddddgdddggd..dddddddddd",
+  ".dgddddddddddddddddddddddddddddgddddgdd..ddddddddd",
+  "ddddgddddddddddddddddddddddddggdddddggg.dddddddddd",
+  ".ddddddddddddddddddddddddddddddddgdgggd..ddddddddd",
+  ".ggddddddddddddddddddddddddddgdddgdggdg..ddddddddd",
+  ".gddgddddddddddddddddddddddddddgdgddgddd..dddddddd",
+  ".ggdgddddddddddddddddddddddddgddgdgdggg...dddddddd",
+  ".ggdgddddddddddddddddddddddddddddgddggdg..dddddddd",
+  ".gddgddddddddddddddddddddgddgdddddgdgddg..ddddddgg",
+  ".dgggdddddgggddgddddgdddgdddgdddgdgggdddd..gdddddd",
+  "gdgddddgdddggdddgdgdgddgdgdddggggdddgdgdd..dgdgddg",
+  ".gddddggdddggddddggddddddgdggddddggdggddgg.gddgddd",
+  "gggggggggggggggggggggggggggggggggggggggggg.ggggg..",
+  ".gggggggggggggggggggggggggggggggggggggggggg.ggg...",
+  "ggggggggggggggggggggggggggggggggggggggggggggg.....",
+  ".ggggggggggggggggggggggggggggggggggggggggggg......",
+  ".ggggggggggggggggggggggggggggggggggggggggmg....gg.",
+  "..gggggggggggggggggggggggggggggggggggggmmggg..ggg.",
+  "..ggggggggggggggggggggggggggggggggggggmmmmggggggg.",
+  "...ggggggggggggggggggggggggggggggggggggmgmggggggg.",
+  "...gggggggggggggggggggggggggggggggggggmmmggggggg..",
+  "....gggggggggggggggggggggggggggggggggggmmmggggggg.",
+  "....ggggggggggggggggggggggggggggggggggmmmmgggggg..",
+  ".....ggggggggggggggggggggggggggggggggggmmmgggggg..",
+  ".....gggggggg...ggggggggggggggggggggggmmmmggggg...",
+  "......ggg..g.....ggggjjjjjjjgjjjjggggggmmmggggg...",
+  "...................gjjjgjgjjjgjjjjgggggmmggggg....",
+  "....................ggjjjjjgjjjjgjgggggmmmgggg....",
+  "...................jjjjjjjjjjjjgjjggggmmmmggg.....",
+  "....................gjjjjjjjjjjjjjgggggmmmggg.....",
+  "...................jgjjjjjjjjjjjggggggmmmmgg......",
+  "...................jgjjjjjjjjjjjjggggggmmmgg......"
+ ],
+ "nations": [
+  {
+   "name": "Mercenaries",
+   "capital": "Faya",
+   "x": 26,
+   "y": 10,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Khartoum",
+   "x": 35,
+   "y": 13,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  ".......................0000001111111111...........",
+  "......................00000011111111111...........",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  ".................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxx.................xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 7,
+ "story_campaign": "mercenaries",
+ "extras": [
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 1,
+   "at": {
+    "near": [
+     17.92,
+     19.1
+    ]
+   },
+   "hp": 45,
+   "tag": "truck",
+   "pace": 2
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     17.92,
+     19.1
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Drone",
+   "count": 2,
+   "at": {
+    "near": [
+     17.92,
+     19.1
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "near": [
+     17.92,
+     19.1
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Infantry",
+   "count": 2,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     13.63,
+     25.35
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Drone",
+   "count": 3,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Wall",
+   "count": 2,
+   "at": {
+    "near": [
+     15.5,
+     32.56
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     15.5,
+     32.56
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     15.5,
+     32.56
+    ]
+   },
+   "turn": 6
+  }
+ ],
+ "setup": {
+  "Mercenaries": {
+   "max_hp": 110,
+   "influence": 60
+  },
+  "Peace Keepers": {
+   "max_hp": 120,
+   "influence": 80
+  }
+ },
+ "forces": {
+  "title": "Fragile",
+  "lines": [
+   "The truck is the [Tank] marked in green. Drive it to [Khartoum], within 2 hexes. Tusk drives very, very carefully: [2 hexes] a turn.",
+   "The short road goes through [El Fasher], where the infantry is. The desert to the north is empty, except for [Drones].",
+   "The Peace Keepers are looking from the air. Your [Anti Aircraft] deals triple damage to anything up there. Keep it beside the truck."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "reach",
+    "text": "Drive the truck to Khartoum",
+    "tag": "truck",
+    "city": {
+     "name": "Khartoum",
+     "hex": [
+      35,
+      13
+     ]
+    },
+    "n": 1,
+    "id": "reach_truck"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "truck",
+    "rule": "The truck must not be destroyed",
+    "text": "There is a new lake in Chad. It is perfectly round.",
+    "all": false
+   }
+  ],
+  "bonus": [
+   {
+    "type": "reach",
+    "text": "Deliver ahead of schedule",
+    "tag": "truck",
+    "city": {
+     "name": "Khartoum",
+     "hex": [
+      35,
+      13
+     ]
+    },
+    "n": 1,
+    "id": "bonus_express",
+    "reward": {
+     "influence": 40
+    },
+    "by": 9
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "lindqvist",
+      "Got them. One truck, two tanks, one man hugging a box. Aircraft up."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 6
+    },
+    "radio": [
+     [
+      "tusk",
+      "It's gone quiet, Captain. The box. It was singing, and now it's listening."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Mercenaries": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

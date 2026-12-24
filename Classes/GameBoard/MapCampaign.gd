@@ -505,9 +505,15 @@ func capital_holder_at(x: int, y: int) -> String:
 			return nm
 	return ""
 
+# A story mission's verdict (StoryMission): 1 won, -1 lost, 0 undecided. Taking every
+# hex always wins and losing every hex always loses, mission or not.
+var mission_result: int = 0
+
 func has_won() -> bool:
 	if player_nation == "" or not is_alive(player_nation):
 		return false
+	if mission_result != 0:
+		return mission_result > 0
 	for k in owner.keys():
 		if str(owner[k]) != player_nation:
 			return false
@@ -527,7 +533,7 @@ func _fit_owner_to_coast() -> void:
 		_grow_into_unowned(func(_o: String) -> bool: return true)
 
 func has_lost() -> bool:
-	return player_nation != "" and not is_alive(player_nation)
+	return player_nation != "" and (mission_result < 0 or not is_alive(player_nation))
 
 func to_data() -> Dictionary:
 	var flags: Dictionary = {}

@@ -1,232 +1,344 @@
 {
  "id": "story_insurgents_1",
- "name": "The Mountains Rise",
- "blurb": "Driven out of Mesopotamia, the Insurgents come down from the Anatolian hills.",
- "grid_w": 53,
+ "name": "Caravan Season",
+ "blurb": "The Horde's caravans cross your mountains. They have not asked.",
+ "grid_w": 34,
  "grid_h": 38,
  "wraps": false,
- "lon0": 8.0,
- "lon_span": 40.0,
- "lat_top": 47.0,
- "lat_bot": 27.0,
+ "lon0": 44.0,
+ "lon_span": 48.0,
+ "lat_top": 56.0,
+ "lat_bot": 28.0,
  "americas_split": false,
  "rows": [
-  "mmmmmmmggggggggggggggggggggggggggggggg..ggggggggggggg",
-  "mmmmmmggggggggggggggggggggggg...ggg....gggggggggggggg",
-  "mmmmmmmmggggggggggggggggggggg....ggg...gggggggggggggg",
-  "mmmmm..ggggggggggggggggggggg....ggggg.ggggggggggggggg",
-  "mmmmmm...ggmmgmmgggggggggggg......m....gggggggggggggg",
-  ".mmmgm...ggmmmmmggggggggggg.............ggggggggggggg",
-  "...gggm...gmmmmmmgggggggggg...............mgmmmmmgmmm",
-  "...gggm.....mmmmmggggggggg................mmmmmmmmmmg",
-  ".gggggmmm....mmmmggggggggg..................mmmmmmmmg",
-  "gg..ggmmm.....mmmgmmmmmggg.......ggg........mmmmmmmmg",
-  ".g....ggggg....ggggmmmmmgggg...ggggggg......mmmmgmmgg",
-  "g......ggggg..ggggmmmmmggg.ggggggggggggggmmmgmggggggg",
-  "gg.......ggggg.gggggg...ggggggggggggggggggmmmmmmggggg",
-  "gg.......gg....gggg.....gggggggggggggggggmmmmmggggggg",
-  "gg........gg....gggg....ggggggggggggggggggmmmmmmggggg",
-  "..........g.....gggg....gggggggggggggggggmmmmgmgggggg",
-  ".........gg......gggg...gggggmmgmmmmmmggggggggggggggg",
-  ".....gggg........gggg...gggggmmmmmmmmmggggggggggggggg",
-  ".gg....ggg........gg......gggmmmmmmmmmggggggggggggggg",
-  "ggg.....g.........g......ggggmmmmmmmggggggggggggggggg",
-  "gggg........................gg..ggg..mggggggggggggggg",
-  "ggg.............................g....gddddddgggggggmg",
-  "gggg.................ggg.........gg..mddddddgggggggmg",
-  "ggg.............................g...ggdddddddgggggmmm",
-  "ggg..................................gdddddddgggggmmm",
-  "ggg.................................gdddddddggggggmmm",
-  "ggggg...............................ggdddddddgggggmmm",
-  "gggggggg........ggg................ggddddddgdgggggmmm",
-  "gggddgdggg......gdgggd.............gggdddddddgggggmmm",
-  "gdggdgdgdd.....gdddggddgd....gd...gggdggggdddggggggmm",
-  "ddddddddddddd...ddddggddgddgddddggdddgdgggggdggdgdmmm",
-  "ddgdgdddgdddddgddddddddgddddddggdddgdddgdddddgddddgmm",
-  "dddddddddddgddddddddgddddddddggddgdddddddgdgdddgddgmm",
-  "dddddddddddddddgdgdddgdddddggdddgggdddddddddddddddmmm",
-  "dddddddddddddddddddddddddddggdgdggggdgdddgdddgdddgddd",
-  "ddddddddddddddddddddddddddgddgggdgddgddgddddddddddddd",
-  "ddddddddddddddddddddddgdddddddddggg.ddddddddddddddddd",
-  "dddddddddddddddddddddddgdgdgddgdd...ddddddddddddddddd"
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmmmgggggggggggggggggggggg",
+  "gggggggggmgmgggggggggggggggggggggg",
+  "gggggggggmgmgggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggggg",
+  "gggggggggggggggggggggggggggggggddd",
+  "gggggggggggggggggggggggggggggggggd",
+  "gggggggggggggggggggggggggggggggggd",
+  "ggggggggdddggdddgggggggggggggggddg",
+  "ggggggdddddddgdggggggggggggggggddd",
+  "mmmgggddddddddddggggggggggggggggdd",
+  "mmgggdgddddddddggggggggggggggggddd",
+  "mmmgggddddddddddgggggggggggggggddd",
+  "mmgggddddddddgdggggggdggdggdgddddd",
+  "ggggggddddddddddggggggdddddddddggd",
+  "gggggdddddddddggggggggdddddddddgdd",
+  "gggggggddgdgddddggggggddddddddddgd",
+  "gggggggggggggggggggggddddddddddggd",
+  "gggggggggggggggggggggggddddddddddd",
+  "gggggggggggggggggggggddddddddddgdg",
+  "ggggggggggggggggggggmggmggmmgmgggg",
+  "gggmmgmdgggggddgdggmmgmmmmgmmmmgmm",
+  "ggmmmmmdgddddgdggggggmmmmmmmmmmmmm",
+  "gmmmmmmdddgddddgdgggmmmmmmmmmmmmmm",
+  "gmmmmmmddddddddgdgggggmmmmmmmmmmmm",
+  "gmmmmmmddddddddddggmmmmmmmmmmmmmmm",
+  "gmmmmmmddddddddddggggmmmmmmmmmmmmm",
+  "gmmmmmmddddddddgdggmggmmmmmmmmmmmm",
+  "dmmmmmgddddddddddggggmmmmmmmmmmmmm",
+  "dmg.mgdddddddddddggmgmmmmmmmmmmmmm",
+  "dmm..mmgdddddddddgggmggmmmmmmmmmmm",
+  "dgg..dddddddddddggggmmmgmgmgmmgmmm"
  ],
  "nations": [
   {
    "name": "Insurgents",
-   "capital": "Hakkari",
-   "x": 46,
-   "y": 17,
+   "capital": "Dushanbe",
+   "x": 17,
+   "y": 23,
    "seeds": []
   },
   {
-   "name": "State Troops",
-   "capital": "Diyarbakir",
-   "x": 42,
-   "y": 16,
+   "name": "Horde",
+   "capital": "Tashkent",
+   "x": 17,
+   "y": 19,
    "seeds": []
   }
  ],
  "claims": [],
  "start_owner": [
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".......................................111111111.....",
-  ".....................................111111111111....",
-  "..................................11111111111111.....",
-  ".................................1111111111111111....",
-  "..............................111111111111111100.....",
-  "............................111111111111111110000....",
-  "..........................1111111111111111000000.....",
-  "..........................11111111111111000000000....",
-  ".........................1111111111111000000.........",
-  ".....................................0...............",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  ".....................................................",
-  "....................................................."
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "............1111111111............",
+  "............111111111.............",
+  "............1111111111............",
+  "............111111111.............",
+  "............1111111111............",
+  "............111111111.............",
+  "............0000000000............",
+  "............000000000.............",
+  "............0000000000............",
+  "............000000000.............",
+  "............0000000000............",
+  "............000000000.............",
+  "............0000000000............",
+  "............000000000.............",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  "..................................",
+  ".................................."
  ],
  "void": [
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxx.......xxx........xxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxx......xxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxx.........xxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxx..............xxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxx.xxxxxx..................xxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx.....................xxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxx.xx......................xxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxx.........................xxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxx.....................xxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx..........xxxxxxxxxxxx",
+  "xxxxxxxxxxxx.........xxxxxxxxxxxxx",
+  "xxxxxxxxxxxx..........xxxxxxxxxxxx",
+  "xxxxxxxxxxxx.........xxxxxxxxxxxxx",
+  "xxxxxxxxxxxx..........xxxxxxxxxxxx",
+  "xxxxxxxxxxxx.........xxxxxxxxxxxxx",
+  "xxxxxxxxxxxx..........xxxxxxxxxxxx",
+  "xxxxxxxxxxxx.........xxxxxxxxxxxxx",
+  "xxxxxxxxxxxx..........xxxxxxxxxxxx",
+  "xxxxxxxxxxxx.........xxxxxxxxxxxxx",
+  "xxxxxxxxxxxx..........xxxxxxxxxxxx",
+  "xxxxxxxxxxxx.........xxxxxxxxxxxxx",
+  "xxxxxxxxxxxx..........xxxxxxxxxxxx",
+  "xxxxxxxxxxxx.........xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  ],
  "story_chapter": 1,
  "story_campaign": "insurgents",
  "extras": [
   {
-   "nation": "Insurgents",
-   "card": "Special Ops",
-   "count": 2,
-   "at": {
-    "random": true,
-    "terrain": "mountain"
-   }
-  },
-  {
-   "nation": "Insurgents",
-   "card": "Infantry",
-   "count": 3,
-   "at": {
-    "random": true,
-    "terrain": "mountain"
-   }
-  },
-  {
-   "nation": "Insurgents",
-   "card": "Infantry",
-   "count": 3,
-   "at": {
-    "random": true,
-    "terrain": "mountain"
-   },
-   "turn": 2
-  },
-  {
-   "nation": "Insurgents",
-   "card": "Special Ops",
-   "count": 2,
-   "at": {
-    "random": true,
-    "terrain": "mountain"
-   },
-   "turn": 4
-  },
-  {
-   "nation": "State Troops",
-   "card": "Tank",
-   "count": 2,
-   "at": {
-    "border": "Insurgents"
-   }
-  },
-  {
-   "nation": "State Troops",
-   "card": "Wall",
-   "count": 2,
-   "at": {
-    "border": "Insurgents"
-   }
-  },
-  {
-   "nation": "State Troops",
+   "nation": "Horde",
    "card": "Housing",
+   "count": 1,
+   "at": {
+    "near": [
+     39.65,
+     66.96
+    ]
+   },
+   "hp": 45,
+   "tag": "caravan"
+  },
+  {
+   "nation": "Horde",
+   "card": "Housing",
+   "count": 1,
+   "at": {
+    "near": [
+     41.3,
+     69.24
+    ]
+   },
+   "hp": 45,
+   "tag": "caravan"
+  },
+  {
+   "nation": "Horde",
+   "card": "Housing",
+   "count": 1,
+   "at": {
+    "near": [
+     41.0,
+     72.5
+    ]
+   },
+   "hp": 45,
+   "tag": "caravan"
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     41.3,
+     69.24
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
    "count": 2,
    "at": {
     "near": [
-     37.91,
-     40.23
+     39.65,
+     66.96
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 8,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "near": [
+     38.56,
+     68.79
     ]
    }
   }
  ],
  "setup": {
+  "Horde": {
+   "max_hp": 90,
+   "influence": 20
+  },
   "Insurgents": {
-   "max_hp": 80
+   "max_hp": 130,
+   "influence": 50
   }
  },
  "forces": {
-  "title": "The Hills Answer",
+  "title": "Three Caravans",
   "lines": [
-   "You start with a handful of hexes and [80 HP]. The State Troops have [180 HP], [Tanks] and [Walls].",
-   "But the hills are yours. Your fighters stand on [Mountains] (1 less damage per hit), and [Special Ops] deal double damage to Tanks.",
-   "Every few turns more volunteers come down from the hills: on turn 2 and turn 4. Survive the first blows, then grow."
+   "The caravans have camped for the night: three [Housing] cards, marked in red. Destroy them and get out. You do not need the land.",
+   "[Infantry] shoot the closest target within 4 hexes. A camp has guards, so go round to the side where the camp is closer than the guards are.",
+   "Your people stand on [Mountains]: 2 less damage from every ground hit. Shoot from the hill, not from the valley."
   ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "destroy",
+    "text": "Raid the three caravans",
+    "tag": "caravan",
+    "id": "destroy_caravan"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 16,
+    "rule": "Finish within 16 rounds",
+    "text": "The caravans moved on at dawn."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "destroy",
+    "text": "Finish before breakfast",
+    "tag": "caravan",
+    "id": "bonus_fast",
+    "reward": {
+     "influence": 30
+    },
+    "by": 8
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "voss",
+      "Who is shooting at my luggage?"
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Insurgents": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Horde": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": []
  }
 }

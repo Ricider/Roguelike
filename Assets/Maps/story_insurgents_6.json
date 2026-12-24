@@ -1,0 +1,361 @@
+{
+ "id": "story_insurgents_6",
+ "name": "Orange Sunday",
+ "blurb": "Diyarbakir, Sivas, Adana: two thirds of Anatolia in a week.",
+ "grid_w": 53,
+ "grid_h": 38,
+ "wraps": false,
+ "lon0": 8.0,
+ "lon_span": 40.0,
+ "lat_top": 47.0,
+ "lat_bot": 27.0,
+ "americas_split": false,
+ "rows": [
+  "mmmmmmmggggggggggggggggggggggggggggggg..ggggggggggggg",
+  "mmmmmmggggggggggggggggggggggg...ggg....gggggggggggggg",
+  "mmmmmmmmggggggggggggggggggggg....ggg...gggggggggggggg",
+  "mmmmm..ggggggggggggggggggggg....ggggg.ggggggggggggggg",
+  "mmmmmm...ggmmgmmgggggggggggg......m....gggggggggggggg",
+  ".mmmgm...ggmmmmmggggggggggg.............ggggggggggggg",
+  "...gggm...gmmmmmmgggggggggg...............mgmmmmmgmmm",
+  "...gggm.....mmmmmggggggggg................mmmmmmmmmmg",
+  ".gggggmmm....mmmmggggggggg..................mmmmmmmmg",
+  "gg..ggmmm.....mmmgmmmmmggg.......ggg........mmmmmmmmg",
+  ".g....ggggg....ggggmmmmmgggg...ggggggg......mmmmgmmgg",
+  "g......ggggg..ggggmmmmmggg.ggggggggggggggmmmgmggggggg",
+  "gg.......ggggg.gggggg...ggggggggggggggggggmmmmmmggggg",
+  "gg.......gg....gggg.....gggggggggggggggggmmmmmggggggg",
+  "gg........gg....gggg....ggggggggggggggggggmmmmmmggggg",
+  "..........g.....gggg....gggggggggggggggggmmmmgmgggggg",
+  ".........gg......gggg...gggggmmgmmmmmmggggggggggggggg",
+  ".....gggg........gggg...gggggmmmmmmmmmggggggggggggggg",
+  ".gg....ggg........gg......gggmmmmmmmmmggggggggggggggg",
+  "ggg.....g.........g......ggggmmmmmmmggggggggggggggggg",
+  "gggg........................gg..ggg..mggggggggggggggg",
+  "ggg.............................g....gddddddgggggggmg",
+  "gggg.................ggg.........gg..mddddddgggggggmg",
+  "ggg.............................g...ggdddddddgggggmmm",
+  "ggg..................................gdddddddgggggmmm",
+  "ggg.................................gdddddddggggggmmm",
+  "ggggg...............................ggdddddddgggggmmm",
+  "gggggggg........ggg................ggddddddgdgggggmmm",
+  "gggddgdggg......gdgggd.............gggdddddddgggggmmm",
+  "gdggdgdgdd.....gdddggddgd....gd...gggdggggdddggggggmm",
+  "ddddddddddddd...ddddggddgddgddddggdddgdgggggdggdgdmmm",
+  "ddgdgdddgdddddgddddddddgddddddggdddgdddgdddddgddddgmm",
+  "dddddddddddgddddddddgddddddddggddgdddddddgdgdddgddgmm",
+  "dddddddddddddddgdgdddgdddddggdddgggdddddddddddddddmmm",
+  "dddddddddddddddddddddddddddggdgdggggdgdddgdddgdddgddd",
+  "ddddddddddddddddddddddddddgddgggdgddgddgddddddddddddd",
+  "ddddddddddddddddddddddgdddddddddggg.ddddddddddddddddd",
+  "dddddddddddddddddddddddgdgdgddgdd...ddddddddddddddddd"
+ ],
+ "nations": [
+  {
+   "name": "Insurgents",
+   "capital": "Van",
+   "x": 46,
+   "y": 16,
+   "seeds": []
+  },
+  {
+   "name": "State Troops",
+   "capital": "Diyarbakir",
+   "x": 42,
+   "y": 15,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".......................................111111111.....",
+  ".....................................111111111111....",
+  "..................................11111111111110.....",
+  ".................................1111111111110000....",
+  "..............................111111111111100000.....",
+  "............................111111111111100000000....",
+  "..........................1111111111110000000000.....",
+  "..........................11111111111000000000000....",
+  ".........................1111111110000000000.........",
+  ".....................................0...............",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  "....................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.......xxx........xxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx...xxxxxxx......xxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxx.........xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxx..............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx.xxxxxx..................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx.....................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx.xx......................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx.........................xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxx.....................xxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 6,
+ "story_campaign": "insurgents",
+ "extras": [
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Drone",
+   "count": 3,
+   "at": {
+    "near": [
+     38.49,
+     43.38
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "State Troops"
+   },
+   "turn": 3
+  },
+  {
+   "nation": "State Troops",
+   "card": "Wall",
+   "count": 3,
+   "at": {
+    "near": [
+     37.91,
+     40.23
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     39.75,
+     37.02
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "random": true
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     37.0,
+     35.32
+    ]
+   },
+   "turn": 5
+  }
+ ],
+ "setup": {
+  "Insurgents": {
+   "max_hp": 110,
+   "influence": 60
+  },
+  "State Troops": {
+   "max_hp": 110
+  }
+ },
+ "forces": {
+  "title": "We Are Going to Run",
+  "lines": [
+   "The State Troops are asleep, scattered and slow. Take [Diyarbakir], [Sivas] and [Adana] before their tanks are warm.",
+   "Every hex you win pays [Influence]. Spend it on more people, and keep moving.",
+   "Your [Tanks] are gifts. Best not to ask."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Diyarbakir, Sivas and Adana",
+    "cities": [
+     {
+      "name": "Diyarbakir",
+      "hex": [
+       42,
+       15
+      ]
+     },
+     {
+      "name": "Sivas",
+      "hex": [
+       37,
+       13
+      ]
+     },
+     {
+      "name": "Adana",
+      "hex": [
+       36,
+       18
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Diyarbakir on Sunday",
+    "cities": [
+     {
+      "name": "Diyarbakir",
+      "hex": [
+       42,
+       15
+      ]
+     }
+    ],
+    "id": "bonus_sunday",
+    "reward": {
+     "influence": 40
+    },
+    "by": 6
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "done": "bonus_sunday"
+    },
+    "radio": [
+     [
+      "dara",
+      "It's ours! The whole city! Baran, you're crying."
+     ],
+     [
+      "baran",
+      "It's the tea."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 5
+    },
+    "radio": [
+     [
+      "bekir",
+      "What do you mean, all of it? ALL of the east? Since when? Sunday? What day is it?"
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Insurgents": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "State Troops": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

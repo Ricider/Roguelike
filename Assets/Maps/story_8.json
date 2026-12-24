@@ -1,0 +1,447 @@
+{
+ "id": "story_8",
+ "name": "Appetite",
+ "blurb": "Flush with victory, the State Troops cross the Danube.",
+ "grid_w": 43,
+ "grid_h": 50,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 60.0,
+ "lat_top": 71.0,
+ "lat_bot": 34.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss............",
+  "......................ssssssss.............",
+  ".....................sssssssssssss.........",
+  "...................sssssssssssssssss...ss..",
+  "...................sssssssssssssssssss..ss.",
+  "..................ssssssssssssssssssss..s.s",
+  "..................sssssssssssssss..ss.sssss",
+  ".................sssssss..sssssss....ssssss",
+  "................ssssssss..ssssssss.ssssssss",
+  "...............mmmmgjgg.jgggjggggjgggggjggj",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjj",
+  "............ggmjjmjmj..gjgjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj...gj..jjjjjjjjjjjjjj",
+  "............ggggjjjjj.....g.jjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjj",
+  "....gg..........gjjg.....jjjjjjjjjjjjjjjjjj",
+  "....ggg........g.gggg...j.jjjjjjjjjjjjgjjjg",
+  "....gg........gg.ggg...gjggjgjjjgjjjgggjgjj",
+  "....ggg.......gg.gg.....ggggggggggggggggggg",
+  "...gggg.......g.g......gggggggggggggggggggg",
+  "..gg..gg.......g.g..ggggggggggggggggggggggg",
+  ".ggg..gg.....gggggggggggggggggggggggggggggg",
+  "..gg.ggggg..ggggggggggggjgjjjjjjggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjgggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjgggggggggggg",
+  "....ggg..gggggggggggggggggggggggggggggggggg",
+  ".........gggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmmmgggggggggggggggg",
+  ".....ggggggggggggggggggggmmgggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmgggggggggggggggg",
+  ".......ggggggmmmmmmgggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.gg..gggggggg",
+  "........gggggmmmmmgggggggggggg..gg.gggggggg",
+  ".......ggggggmmmm..ggmmgggggg...m..gggggggg",
+  ".......ggggggg.ggg..mmmmggggg........ggmgmm",
+  "..ggggggggg.g..ggm..mmmggggg.........mmmmmm",
+  "..gggggmmmm....gggm...mgggggg.........mmmmm",
+  ".ggggggggg....g..mgg..mgmmmg...ggg....mmmmg",
+  "..gggggggg....g...ggg.ggmmmggggggggggmgmggm",
+  "..gggggg......g....gg.ggg..gggggggggmmmmggg",
+  "..ggggggg.....gg....g..gg..ggggggggggmmmggg",
+  ".ggggggg...........g...gg..gggggggggmgmgggg",
+  "..gggggg..........gg....gg..ggmmmmmgggggggg",
+  "..ggggg..........gg....gg...ggmmmmmgggggggg",
+  "....gg...ggggggg........g....gggggggggggggg",
+  ".....g..gggggggg..................dggggggmg",
+  "....ggggggggggggg.........g.....g.mdddggggm",
+  "...mmmmmmmgggggg..................ddddggggm"
+ ],
+ "nations": [
+  {
+   "name": "State Troops",
+   "capital": "Belgrade",
+   "x": 22,
+   "y": 35,
+   "seeds": []
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Vienna",
+   "x": 20,
+   "y": 30,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  ".................1111111111111.............",
+  "................11111111111111.............",
+  ".................1111111111111.............",
+  "................11111111111111.............",
+  ".................1111111111111.............",
+  "................11111111000000.............",
+  ".................1111111000000.............",
+  "................11111111000000.............",
+  ".................1000000000000.............",
+  "................1..0000000000..............",
+  ".................1..000000000..............",
+  "................11..00000000...............",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "..........................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx..............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx..............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx..............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx..............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx..............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx..............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 8,
+ "story_campaign": "state",
+ "extras": [
+  {
+   "nation": "Coalition Army",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     48.21,
+     16.37
+    ]
+   },
+   "id": "corp"
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "next_to": "corp"
+   },
+   "id": "icp"
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Fighter Jet",
+   "count": 1,
+   "at": {
+    "next_to": "icp"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     50.08,
+     14.44
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "near": [
+     48.21,
+     16.37
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     50.08,
+     14.44
+    ]
+   },
+   "turn": 6
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Special Ops",
+   "count": 3,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "near": [
+     44.79,
+     20.45
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Factory",
+   "count": 2,
+   "at": {
+    "near": [
+     44.43,
+     26.1
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "State Troops": {
+   "influence": 80,
+   "max_hp": 160
+  },
+  "Coalition Army": {
+   "max_hp": 150,
+   "influence": 70
+  }
+ },
+ "forces": {
+  "title": "Blitz",
+  "lines": [
+   "The Coalition is rich, and slow. Its army only turns up in [round 4] and [round 6]. Every hex you take before then is a hex it has to win back.",
+   "The [Interceptor] at Vienna blocks most of every hit from anything with [Range] or wings. Your ground troops ignore that shield entirely.",
+   "Your [Special Ops] deal double damage to ground units, and the new [Howitzer] fires four shots a turn. Strike before Brussels wakes up."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Budapest and Vienna",
+    "cities": [
+     {
+      "name": "Budapest",
+      "hex": [
+       21,
+       31
+      ]
+     },
+     {
+      "name": "Vienna",
+      "hex": [
+       20,
+       30
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 20,
+    "rule": "Finish within 20 rounds",
+    "text": "The Coalition mobilised in time, and the Danube closed."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Budapest before the army musters",
+    "cities": [
+     {
+      "name": "Budapest",
+      "hex": [
+       21,
+       31
+      ]
+     }
+    ],
+    "id": "bonus_blitz",
+    "reward": {
+     "influence": 40
+    },
+    "by": 5
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "brandt",
+      "You have had your four days, Commander. My divisions are moving now."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "done": "bonus_blitz"
+    },
+    "radio": [
+     [
+      "bekir",
+      "Budapest in five days! They will name a cake after us."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "State Troops": {
+    "ban": [
+     "Nuke"
+    ]
+   },
+   "Coalition Army": {
+    "ban": [
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": [
+   "Missile"
+  ]
+ }
+}

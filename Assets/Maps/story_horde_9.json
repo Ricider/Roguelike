@@ -1,0 +1,378 @@
+{
+ "id": "story_horde_9",
+ "name": "Wolves at the Strait",
+ "blurb": "The Corporate Troops land on the Horde's side of the strait.",
+ "grid_w": 57,
+ "grid_h": 40,
+ "wraps": false,
+ "lon0": 145.0,
+ "lon_span": 75.0,
+ "lat_top": 72.0,
+ "lat_bot": 50.0,
+ "americas_split": false,
+ "rows": [
+  "ssss.....................................................",
+  "sssss....................sss...............ss............",
+  "sssssssssss..............s...............sssssss.........",
+  "sssssssssss.............s..............sssssssssssssss...",
+  "ssssssssssssssssss.ssssss..............ssssssssssssssssss",
+  "ssssssssssssssssss.sssssss............sssssssssssssssssss",
+  "ssssssssssssssssssssssssssss.........ssssssssssssssssssss",
+  "sssssssssssssssssssssssssssss........ssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssss.........ssssssssssssssssss",
+  "sssssssssssssssssssssssssssssssss......ssssssssssssssssss",
+  "gggggggggggggggggmgmmmmmmmmmmmmmggg..gg.ggggggggggggggggg",
+  "ggggggggggggggggggmmmmmmmg.mmmmgg.ggggggggggggggggggggggg",
+  "gggggggggggggggggmmmmmmmmmm..mmm....ggggggggggggggggggggg",
+  "gggggggggggggggggmgmgmmgm.....mg.....gggggggggggggggggggm",
+  "gggggggggggggggggggmmmmmm.......g........gggggggggggggggg",
+  "ggggggggggggggggggggggggg.......gg.....ggjjjggmmmmmmmmjjm",
+  "gggggggggggggggggggggggggg............ggggjjjjmmmmmmmmjjg",
+  "gggggggggggggggggggggggg.g...........ggggjjjjjjmmmmmmmjgm",
+  "ggggggggggggggggggggggg..............ggggggjjjjmmmmmmmmjg",
+  "gggggggg...g..ggggggg................ggggjjjjjmjjmmmmmjgm",
+  "gggggggg...g.ggggggg.................gggggjjjjjjjjj.jjgjg",
+  "ggggggg.....ggggg.g.................g.gggjjjjjj.jj...jjgm",
+  "ggggjjj.....jj..........................ggjjjjj.jj......g",
+  "....jjj....jj...........................ggjjjj...........",
+  "...........jg.............................j.jjg..........",
+  ".........jjjg..............................gg............",
+  ".........mmjjj.............................ggggg.........",
+  "........jjmjj.............................gg.............",
+  "........jmmmjg............................g..............",
+  ".......jjmmm............................gg...............",
+  "........jmmmg..........................gg................",
+  ".......ggmmm..........................g..................",
+  "........gmmm.............................................",
+  "........gmm..............................................",
+  "........ggm..............................................",
+  "........gm...............................................",
+  "........gg...............................................",
+  "........g................................................",
+  ".........................................................",
+  "........................................................."
+ ],
+ "nations": [
+  {
+   "name": "Horde",
+   "capital": "Magadan",
+   "x": 4,
+   "y": 22,
+   "seeds": []
+  },
+  {
+   "name": "Corporate Troops",
+   "capital": "Provideniya",
+   "x": 31,
+   "y": 13,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  ".........................................................",
+  "...00....................000.............................",
+  "....0000000..............0...............................",
+  "...00000000.............0................................",
+  "....00000000000000.000000................................",
+  "...000000000000000.0000000...............................",
+  "....000000000000000000000000.............................",
+  "...00000000000000000000000000............................",
+  "....00000000000000000000000000...........................",
+  "...000000000000000000000000000000........................",
+  "....0000000000000000000011111111111......................",
+  "...00000000000000000000111.111111........................",
+  "....00000000000000000000111..111.........................",
+  "...0000000000000000000011.....11.........................",
+  "....000000000000000000001.......1........................",
+  "...0000000000000000000011.......11.......................",
+  "....0000000000000000000000...............................",
+  "...000000000000000000000.0...............................",
+  "....0000000000000000000..................................",
+  "...00000...0..0000000....................................",
+  "....0000...0.0000000.....................................",
+  "...0000.....00000.0......................................",
+  "....000.....00...........................................",
+  "....000....00............................................",
+  "...........00............................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  "........................................................."
+ ],
+ "void": [
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxx...............................xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx...............................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 9,
+ "story_campaign": "horde",
+ "extras": [
+  {
+   "nation": "Corporate Troops",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     64.6,
+     -173.4
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     64.6,
+     -173.4
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     64.6,
+     -173.4
+    ]
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Drone",
+   "count": 3,
+   "at": {
+    "near": [
+     64.6,
+     -173.4
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "Horde",
+   "card": "Anti Aircraft",
+   "count": 3,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Housing",
+   "count": 2,
+   "at": {
+    "near": [
+     59.8,
+     150.8
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Factory",
+   "count": 4,
+   "at": {
+    "near": [
+     59.8,
+     150.8
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 5,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Artilery",
+   "count": 3,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Special Ops",
+   "count": 3,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Bomber Jet",
+   "count": 1,
+   "at": {
+    "near": [
+     59.8,
+     150.8
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "Corporate Troops": {
+   "influence": 30,
+   "max_hp": 45
+  },
+  "Horde": {
+   "max_hp": 240,
+   "influence": 110,
+   "money": 150
+  }
+ },
+ "forces": {
+  "title": "The Beachhead",
+  "lines": [
+   "The Corporate Troops hold only a sliver of Chukotka, but they keep [landing more]: Tanks in round 3, Drones in round 5, and [30 Influence] to spend.",
+   "Your [Anti Aircraft] guns are on the border: triple damage to anything that flies, and most of this enemy flies.",
+   "Throw them back into the sea [before] the landings pile up. The last [Nuke] is in your hand, if you want it. The Khan would rather you did not."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Retake Anadyr",
+    "cities": [
+     {
+      "name": "Anadyr",
+      "hex": [
+       23,
+       13
+      ]
+     }
+    ],
+    "id": "capture_"
+   },
+   {
+    "type": "break",
+    "text": "Break the Corporate Troops twice",
+    "nation": "Corporate Troops",
+    "n": 2,
+    "id": "recall"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Clear Anadyr fast",
+    "cities": [
+     {
+      "name": "Anadyr",
+      "hex": [
+       23,
+       13
+      ]
+     }
+    ],
+    "id": "bonus_beach",
+    "reward": {
+     "influence": 50
+    },
+    "by": 8
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 1
+    },
+    "radio": [],
+    "do": [
+     {
+      "cards": {
+       "Nuke": 1
+      }
+     }
+    ],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "Corporate Troops",
+     "n": 1
+    },
+    "radio": [
+     [
+      "strand",
+      "Commander, whatever the Khan pays you, I will match it. No? Loyalty. How quaint. HERALD, make a note."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": [
+   "Nuke"
+  ]
+ }
+}

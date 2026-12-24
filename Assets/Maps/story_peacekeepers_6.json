@@ -1,0 +1,361 @@
+{
+ "id": "story_peacekeepers_6",
+ "name": "The Corridor",
+ "blurb": "Three field hospitals, one road, and the people who tax it.",
+ "grid_w": 50,
+ "grid_h": 35,
+ "wraps": false,
+ "lon0": -18.0,
+ "lon_span": 70.0,
+ "lat_top": 26.0,
+ "lat_bot": 0.0,
+ "americas_split": false,
+ "rows": [
+  "..dgddddddddddddddddddddddddddgdddgggg.ddddddddddd",
+  "..ddddgddddddddddddddddddddddddddgdgg..dddddddddd.",
+  "..ddddddddddddddddddddddddddddddgdgdgd..dddddddddd",
+  ".dgddddddddddddddddddddddddddddgdddggd..dddddddddd",
+  ".dgddddddddddddddddddddddddddddgddddgdd..ddddddddd",
+  "ddddgddddddddddddddddddddddddggdddddggg.dddddddddd",
+  ".ddddddddddddddddddddddddddddddddgdgggd..ddddddddd",
+  ".ggddddddddddddddddddddddddddgdddgdggdg..ddddddddd",
+  ".gddgddddddddddddddddddddddddddgdgddgddd..dddddddd",
+  ".ggdgddddddddddddddddddddddddgddgdgdggg...dddddddd",
+  ".ggdgddddddddddddddddddddddddddddgddggdg..dddddddd",
+  ".gddgddddddddddddddddddddgddgdddddgdgddg..ddddddgg",
+  ".dgggdddddgggddgddddgdddgdddgdddgdgggdddd..gdddddd",
+  "gdgddddgdddggdddgdgdgddgdgdddggggdddgdgdd..dgdgddg",
+  ".gddddggdddggddddggddddddgdggddddggdggddgg.gddgddd",
+  "gggggggggggggggggggggggggggggggggggggggggg.ggggg..",
+  ".gggggggggggggggggggggggggggggggggggggggggg.ggg...",
+  "ggggggggggggggggggggggggggggggggggggggggggggg.....",
+  ".ggggggggggggggggggggggggggggggggggggggggggg......",
+  ".ggggggggggggggggggggggggggggggggggggggggmg....gg.",
+  "..gggggggggggggggggggggggggggggggggggggmmggg..ggg.",
+  "..ggggggggggggggggggggggggggggggggggggmmmmggggggg.",
+  "...ggggggggggggggggggggggggggggggggggggmgmggggggg.",
+  "...gggggggggggggggggggggggggggggggggggmmmggggggg..",
+  "....gggggggggggggggggggggggggggggggggggmmmggggggg.",
+  "....ggggggggggggggggggggggggggggggggggmmmmgggggg..",
+  ".....ggggggggggggggggggggggggggggggggggmmmgggggg..",
+  ".....gggggggg...ggggggggggggggggggggggmmmmggggg...",
+  "......ggg..g.....ggggjjjjjjjgjjjjggggggmmmggggg...",
+  "...................gjjjgjgjjjgjjjjgggggmmggggg....",
+  "....................ggjjjjjgjjjjgjgggggmmmgggg....",
+  "...................jjjjjjjjjjjjgjjggggmmmmggg.....",
+  "....................gjjjjjjjjjjjjjgggggmmmggg.....",
+  "...................jgjjjjjjjjjjjggggggmmmmgg......",
+  "...................jgjjjjjjjjjjjjggggggmmmgg......"
+ ],
+ "nations": [
+  {
+   "name": "Peace Keepers",
+   "capital": "Harar",
+   "x": 42,
+   "y": 22,
+   "seeds": []
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Mogadishu",
+   "x": 44,
+   "y": 31,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  ".......................................0000.000...",
+  "......................................0000000.....",
+  ".......................................00000......",
+  "......................................00000....00.",
+  ".......................................00000..000.",
+  "......................................00000000000.",
+  ".......................................0000000000.",
+  "......................................0000000111..",
+  ".......................................0000001111.",
+  "......................................0000000111..",
+  ".......................................001111111..",
+  "......................................000111111...",
+  ".......................................00111111...",
+  "......................................00011111....",
+  ".......................................0011111....",
+  "......................................0001111.....",
+  ".......................................001111.....",
+  "......................................000111......",
+  ".................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........x",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 6,
+ "story_campaign": "peacekeepers",
+ "extras": [
+  {
+   "nation": "Peace Keepers",
+   "card": "Hospital",
+   "count": 1,
+   "at": {
+    "near": [
+     8.2,
+     41.5
+    ]
+   },
+   "tag": "hospital"
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Hospital",
+   "count": 1,
+   "at": {
+    "near": [
+     9.31,
+     42.12
+    ]
+   },
+   "tag": "hospital"
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Hospital",
+   "count": 1,
+   "at": {
+    "near": [
+     9.56,
+     44.06
+    ]
+   },
+   "tag": "hospital"
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Tank",
+   "count": 1,
+   "at": {
+    "near": [
+     9.31,
+     42.12
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 1,
+   "at": {
+    "near": [
+     9.03,
+     38.74
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     11.5,
+     42.6
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Drone",
+   "count": 2,
+   "at": {
+    "near": [
+     2.3,
+     45.1
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "near": [
+     2.3,
+     45.1
+    ]
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "Peace Keepers"
+   },
+   "turn": 6
+  }
+ ],
+ "setup": {
+  "Mercenaries": {
+   "max_hp": 130,
+   "money": 40,
+   "influence": 80
+  },
+  "Peace Keepers": {
+   "max_hp": 110
+  }
+ },
+ "forces": {
+  "title": "One Road",
+  "lines": [
+   "Three [Hospitals], marked in green. Hold for [9 rounds], and keep at least [one] open.",
+   "The Mercenaries bring up [Rocket Launchers] in round 3: four shots a turn at random targets. An [Interceptor] near the hospitals blocks most of each.",
+   "The hospitals heal your units, and you protect the hospitals. Fight close to them."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "survive",
+    "text": "Keep the corridor open for 9 rounds",
+    "n": 9,
+    "id": "survive_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "hospital",
+    "rule": "Keep one hospital open",
+    "text": "The last hospital closed, and the road emptied.",
+    "all": true
+   }
+  ],
+  "bonus": [
+   {
+    "type": "keepsafe",
+    "text": "Keep all three hospitals open",
+    "tag": "hospital",
+    "id": "bonus_keepsafe_hospital",
+    "reward": {
+     "influence": 60
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "lindqvist",
+      "Tanks from Djibouti. The dockers unloaded them by hand. They said it was their road too."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Peace Keepers": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Mercenaries": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

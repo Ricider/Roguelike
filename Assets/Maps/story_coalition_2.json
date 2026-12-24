@@ -1,7 +1,7 @@
 {
  "id": "story_coalition_2",
- "name": "Sicilian Vespers",
- "blurb": "Mercenary raiders land in Sicily and the south of Italy.",
+ "name": "The Eastern Wall",
+ "blurb": "Push the Horde back beyond the Vistula and the Niemen.",
  "grid_w": 43,
  "grid_h": 50,
  "wraps": false,
@@ -65,16 +65,16 @@
  "nations": [
   {
    "name": "Coalition Army",
-   "capital": "Rome",
+   "capital": "Berlin",
    "x": 17,
-   "y": 39,
+   "y": 25,
    "seeds": []
   },
   {
-   "name": "Mercenaries",
-   "capital": "Palermo",
-   "x": 18,
-   "y": 44,
+   "name": "Horde",
+   "capital": "Minsk",
+   "x": 27,
+   "y": 23,
    "seeds": []
   }
  ],
@@ -98,6 +98,18 @@
   "...........................................",
   "...........................................",
   "...........................................",
+  ".................0000...1.11111............",
+  ".................000...1111111.............",
+  ".................00.....1111111............",
+  ".......................1111111.............",
+  ".................0..00111111111............",
+  ".................0000111111111.............",
+  ".................00000111111111............",
+  ".................0000111111111.............",
+  ".................00000111111111............",
+  ".................0000111111111.............",
+  ".................00000111111111............",
+  ".................0000111111111.............",
   "...........................................",
   "...........................................",
   "...........................................",
@@ -113,20 +125,8 @@
   "...........................................",
   "...........................................",
   "...........................................",
-  "................00000......................",
-  ".............000000000.....................",
-  ".............0000..00......................",
-  ".............0.000..00.....................",
-  "...............000..0......................",
-  "...............0000........................",
-  "..............0..000.......................",
-  "..............1...111......................",
-  "..............1....11......................",
-  "..............11....1......................",
-  "...................1.......................",
-  "..................11.......................",
-  ".................01........................",
-  ".............000...........................",
+  "...........................................",
+  "...........................................",
   "...........................................",
   "...........................................",
   "..........................................."
@@ -150,6 +150,18 @@
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx..............xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx..............xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx..............xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx..............xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx..............xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx..............xxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -165,20 +177,8 @@
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxx.....xxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx........xxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx........xxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx........xxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx........xxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx........xxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx........xxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxx.........xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -187,70 +187,193 @@
  "story_campaign": "coalition",
  "extras": [
   {
-   "nation": "Mercenaries",
-   "card": "Special Ops",
+   "nation": "Horde",
+   "card": "Tank",
    "count": 3,
    "at": {
-    "random": true
+    "border": "Coalition Army"
    }
   },
   {
-   "nation": "Mercenaries",
-   "card": "Drone",
-   "count": 2,
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Artilery",
+   "count": 1,
    "at": {
     "near": [
-     38.12,
-     13.36
+     52.23,
+     21.01
     ]
    }
   },
   {
-   "nation": "Mercenaries",
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Coalition Army",
    "card": "Infantry",
+   "count": 3,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
    "count": 2,
    "at": {
     "near": [
-     38.12,
-     13.36
+     52.52,
+     13.4
     ]
    },
-   "turn": 3
-  },
-  {
-   "nation": "Coalition Army",
-   "card": "Anti Aircraft",
-   "count": 2,
-   "at": {
-    "near": [
-     40.85,
-     14.27
-    ]
-   }
-  },
-  {
-   "nation": "Coalition Army",
-   "card": "Infantry",
-   "count": 2,
-   "at": {
-    "near": [
-     40.85,
-     14.27
-    ]
-   }
+   "turn": 4
   }
  ],
  "setup": {
-  "Mercenaries": {
-   "max_hp": 80
+  "Horde": {
+   "influence": 70,
+   "max_hp": 100
   }
  },
  "forces": {
-  "title": "Raiders",
+  "title": "Going East",
   "lines": [
-   "The Mercenary raiders are [Special Ops], who deal double damage to ground units, and [Drones] that half-dodge your Infantry's shots.",
-   "Your [Anti Aircraft] guns around Naples shred anything that flies. Let the Drones come to them.",
-   "The raiders have only [80 HP], but more boats arrive from Tunis on turn 3. Use Walls and Tanks against the Special Ops, not Infantry."
+   "Now it is their turn to be spread thin. Your [Artilery] outranges everything they have: soften one stretch of the front, then send the [Tanks] through it.",
+   "Units with enemies on two opposite sides are [flanked] and take more damage; on all six sides, much more. Go round, not at."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Liberate Warsaw and Vilnius",
+    "cities": [
+     {
+      "name": "Warsaw",
+      "hex": [
+       23,
+       25
+      ]
+     },
+     {
+      "name": "Vilnius",
+      "hex": [
+       26,
+       22
+      ]
+     }
+    ],
+    "id": "capture_"
+   },
+   {
+    "type": "break",
+    "text": "Break the Horde 4 times",
+    "nation": "Horde",
+    "n": 4,
+    "id": "backs"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Reach Warsaw quickly",
+    "cities": [
+     {
+      "name": "Warsaw",
+      "hex": [
+       23,
+       25
+      ]
+     }
+    ],
+    "id": "bonus_wawa",
+    "reward": {
+     "influence": 40
+    },
+    "by": 8
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "done": "bonus_wawa"
+    },
+    "radio": [
+     [
+      "brandt",
+      "Warsaw is ringing every bell it has. I can hear it down the telephone."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Coalition Army": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Horde": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": [
+   "Artilery"
   ]
  }
 }

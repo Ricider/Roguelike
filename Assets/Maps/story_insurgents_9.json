@@ -1,0 +1,364 @@
+{
+ "id": "story_insurgents_9",
+ "name": "Across the Channel",
+ "blurb": "The State Troops' garrisons in France are next.",
+ "grid_w": 43,
+ "grid_h": 50,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 60.0,
+ "lat_top": 71.0,
+ "lat_bot": 34.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss............",
+  "......................ssssssss.............",
+  ".....................sssssssssssss.........",
+  "...................sssssssssssssssss...ss..",
+  "...................sssssssssssssssssss..ss.",
+  "..................ssssssssssssssssssss..s.s",
+  "..................sssssssssssssss..ss.sssss",
+  ".................sssssss..sssssss....ssssss",
+  "................ssssssss..ssssssss.ssssssss",
+  "...............mmmmgjgg.jgggjggggjgggggjggj",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjj",
+  "............ggmjjmjmj..gjgjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj...gj..jjjjjjjjjjjjjj",
+  "............ggggjjjjj.....g.jjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjj",
+  "....gg..........gjjg.....jjjjjjjjjjjjjjjjjj",
+  "....ggg........g.gggg...j.jjjjjjjjjjjjgjjjg",
+  "....gg........gg.ggg...gjggjgjjjgjjjgggjgjj",
+  "....ggg.......gg.gg.....ggggggggggggggggggg",
+  "...gggg.......g.g......gggggggggggggggggggg",
+  "..gg..gg.......g.g..ggggggggggggggggggggggg",
+  ".ggg..gg.....gggggggggggggggggggggggggggggg",
+  "..gg.ggggg..ggggggggggggjgjjjjjjggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjgggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjgggggggggggg",
+  "....ggg..gggggggggggggggggggggggggggggggggg",
+  ".........gggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmmmgggggggggggggggg",
+  ".....ggggggggggggggggggggmmgggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmgggggggggggggggg",
+  ".......ggggggmmmmmmgggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.gg..gggggggg",
+  "........gggggmmmmmgggggggggggg..gg.gggggggg",
+  ".......ggggggmmmm..ggmmgggggg...m..gggggggg",
+  ".......ggggggg.ggg..mmmmggggg........ggmgmm",
+  "..ggggggggg.g..ggm..mmmggggg.........mmmmmm",
+  "..gggggmmmm....gggm...mgggggg.........mmmmm",
+  ".ggggggggg....g..mgg..mgmmmg...ggg....mmmmg",
+  "..gggggggg....g...ggg.ggmmmggggggggggmgmggm",
+  "..gggggg......g....gg.ggg..gggggggggmmmmggg",
+  "..ggggggg.....gg....g..gg..ggggggggggmmmggg",
+  ".ggggggg...........g...gg..gggggggggmgmgggg",
+  "..gggggg..........gg....gg..ggmmmmmgggggggg",
+  "..ggggg..........gg....gg...ggmmmmmgggggggg",
+  "....gg...ggggggg........g....gggggggggggggg",
+  ".....g..gggggggg..................dggggggmg",
+  "....ggggggggggggg.........g.....g.mdddggggm",
+  "...mmmmmmmgggggg..................ddddggggm"
+ ],
+ "nations": [
+  {
+   "name": "Insurgents",
+   "capital": "London",
+   "x": 8,
+   "y": 26,
+   "seeds": []
+  },
+  {
+   "name": "State Troops",
+   "capital": "Paris",
+   "x": 9,
+   "y": 29,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "....00.....................................",
+  "....000....................................",
+  "....00.....................................",
+  "....000....................................",
+  "...0000....................................",
+  "...0..00...................................",
+  "..00..00...................................",
+  "...0.00000.................................",
+  "..0..0000..................................",
+  ".....00000.................................",
+  "....000..11................................",
+  ".........01................................",
+  ".......1111................................",
+  ".....111111................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "..........................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 9,
+ "story_campaign": "insurgents",
+ "extras": [
+  {
+   "nation": "Insurgents",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     51.13,
+     1.31
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "near": [
+     51.13,
+     1.31
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Drone",
+   "count": 3,
+   "at": {
+    "near": [
+     51.51,
+     -0.13
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     51.13,
+     1.31
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     51.51,
+     -0.13
+    ]
+   },
+   "turn": 3
+  },
+  {
+   "nation": "State Troops",
+   "card": "Wall",
+   "count": 3,
+   "at": {
+    "near": [
+     50.95,
+     1.86
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Howitzer",
+   "count": 1,
+   "at": {
+    "near": [
+     48.86,
+     2.35
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     49.44,
+     1.1
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "State Troops": {
+   "max_hp": 110,
+   "influence": 30
+  },
+  "Insurgents": {
+   "influence": 60,
+   "max_hp": 150
+  }
+ },
+ "forces": {
+  "title": "Across the Channel",
+  "lines": [
+   "The Channel is between you. Ground troops cross it by [boat], slowly, and take more damage while they do.",
+   "Your [Artilery] and [Rocket Launchers] at Dover reach France from here. Their [Howitzer] in Paris answers the same way.",
+   "Soften the coast with guns, [fly] over the Walls with Drones and the [Fighter Jets] arriving in round 3, then land."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "conquer",
+    "text": "Take northern France from the State Troops",
+    "id": "conquer_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Calais quickly",
+    "cities": [
+     {
+      "name": "Calais",
+      "hex": [
+       9,
+       27
+      ]
+     }
+    ],
+    "id": "bonus_calais",
+    "reward": {
+     "influence": 40
+    },
+    "by": 10
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 1
+    },
+    "radio": [
+     [
+      "brandt",
+      "Two missiles, Commander Dara. The last of the Coalition's. Please aim them better than we did."
+     ]
+    ],
+    "do": [
+     {
+      "cards": {
+       "Missile": 2
+      }
+     }
+    ],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "State Troops",
+     "n": 1
+    },
+    "radio": [
+     [
+      "bekir",
+      "France too? Can nobody hold France? It is always France."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}

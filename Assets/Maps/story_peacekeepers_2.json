@@ -1,180 +1,222 @@
 {
  "id": "story_peacekeepers_2",
- "name": "Desert Mandate",
- "blurb": "The last Fundamentalists flee up the Nile into Sudan.",
- "grid_w": 50,
- "grid_h": 35,
+ "name": "The Last Boats From Shanghai",
+ "blurb": "The Horde is at the gates of Beijing. Get the archives out.",
+ "grid_w": 45,
+ "grid_h": 50,
  "wraps": false,
- "lon0": -18.0,
- "lon_span": 70.0,
- "lat_top": 26.0,
- "lat_bot": 0.0,
+ "lon0": 88.0,
+ "lon_span": 60.0,
+ "lat_top": 54.0,
+ "lat_bot": 4.0,
  "americas_split": false,
  "rows": [
-  "..dgddddddddddddddddddddddddddgdddgggg.ddddddddddd",
-  "..ddddgddddddddddddddddddddddddddgdgg..dddddddddd.",
-  "..ddddddddddddddddddddddddddddddgdgdgd..dddddddddd",
-  ".dgddddddddddddddddddddddddddddgdddggd..dddddddddd",
-  ".dgddddddddddddddddddddddddddddgddddgdd..ddddddddd",
-  "ddddgddddddddddddddddddddddddggdddddggg.dddddddddd",
-  ".ddddddddddddddddddddddddddddddddgdgggd..ddddddddd",
-  ".ggddddddddddddddddddddddddddgdddgdggdg..ddddddddd",
-  ".gddgddddddddddddddddddddddddddgdgddgddd..dddddddd",
-  ".ggdgddddddddddddddddddddddddgddgdgdggg...dddddddd",
-  ".ggdgddddddddddddddddddddddddddddgddggdg..dddddddd",
-  ".gddgddddddddddddddddddddgddgdddddgdgddg..ddddddgg",
-  ".dgggdddddgggddgddddgdddgdddgdddgdgggdddd..gdddddd",
-  "gdgddddgdddggdddgdgdgddgdgdddggggdddgdgdd..dgdgddg",
-  ".gddddggdddggddddggddddddgdggddddggdggddgg.gddgddd",
-  "gggggggggggggggggggggggggggggggggggggggggg.ggggg..",
-  ".gggggggggggggggggggggggggggggggggggggggggg.ggg...",
-  "ggggggggggggggggggggggggggggggggggggggggggggg.....",
-  ".ggggggggggggggggggggggggggggggggggggggggggg......",
-  ".ggggggggggggggggggggggggggggggggggggggggmg....gg.",
-  "..gggggggggggggggggggggggggggggggggggggmmggg..ggg.",
-  "..ggggggggggggggggggggggggggggggggggggmmmmggggggg.",
-  "...ggggggggggggggggggggggggggggggggggggmgmggggggg.",
-  "...gggggggggggggggggggggggggggggggggggmmmggggggg..",
-  "....gggggggggggggggggggggggggggggggggggmmmggggggg.",
-  "....ggggggggggggggggggggggggggggggggggmmmmgggggg..",
-  ".....ggggggggggggggggggggggggggggggggggmmmgggggg..",
-  ".....gggggggg...ggggggggggggggggggggggmmmmggggg...",
-  "......ggg..g.....ggggjjjjjjjgjjjjggggggmmmggggg...",
-  "...................gjjjgjgjjjgjjjjgggggmmggggg....",
-  "....................ggjjjjjgjjjjgjgggggmmmgggg....",
-  "...................jjjjjjjjjjjjgjjggggmmmmggg.....",
-  "....................gjjjjjjjjjjjjjgggggmmmggg.....",
-  "...................jgjjjjjjjjjjjggggggmmmmgg......",
-  "...................jgjjjjjjjjjjjjggggggmmmgg......"
+  "ggggggggggggggggggggggggggggggggggggggggg....",
+  "ggggggggggggggggggggggggggggggggggggggggg....",
+  "gggggggggggggggggggggggggggggggggggggggggg...",
+  "ggggggggggggggggggggggggggggggggggggggg.g....",
+  "ggggggggggggggggggggggggggggjjjgjjjgggg.gg...",
+  "gggggggggggggggggggggggggggjjjjjjjjgggg.g....",
+  "dddggdddddgdddggggddgggggggggjjjjjjggg..g....",
+  "dgddddddddddddddddddgggggggjjjjjjjjgg...g....",
+  "dddddddddddddddddgdggggggggggjjgjgjgg...g....",
+  "gddddddddddddddddgdggggggggggggggggg....g....",
+  "dggdddddddddddddddgdggggggggggggggg.....ggg..",
+  "dgdddddddddddddddgddgggggggggggg......ggg....",
+  "gdddddddddddddddddddggggggggggg........g.....",
+  "gdgdddddddddddddddgdgggg.ggggg........gg.....",
+  "gdddddddddddddddddgdggg..g..gg.........gg....",
+  "dgdgdddgdddgdgddddddgg.....ggm........g......",
+  "ddddggdgdgdgddgdgdggggg.gg...gm.......gg.....",
+  "gmmgmmgmggggggggggggggggg...ggg.....mmg......",
+  "mmmmmmmmgggggggggggggggg.....gg..gggmmg......",
+  "mmmmmmmgmggggggggggggggg....g...ggggg........",
+  "mmmmmmmmmgggggggggggggggg......gggg..........",
+  "mmmmmmmmmggggggggggggggg.......g.............",
+  "mmmmmmmmmggggggggggggggggg......g............",
+  "mmmmmmmmggggggggggggggggg....................",
+  "mmmmmmmmmmmmgggggggggggggg...................",
+  "gmgmmmmmmmmmggggggggggggg....................",
+  "mgmgmgmmmmmgggggggggggggg....................",
+  "ggggggmmmgmggggggggggggg.....................",
+  "gggggggggggggggggggggggg.....................",
+  "gggggggggggggggggggggg.gg....................",
+  "gggggggggggggggggggggg..g....................",
+  "gggggggggggggggggggg...g.....................",
+  "...gggggggggggg.gg......g....................",
+  "...gggggggggg...g.......g....................",
+  "....gjgjggggg...j.......j....................",
+  "....gggjjgggg..j........j....................",
+  ".....gjgjjjjjg..........jj...................",
+  "....ggjjgjgjjg..........j....................",
+  ".......ggjjjjjgj........g....................",
+  ".......ggjgjjjj.........j....................",
+  "........jjjjjjjj.........jj..................",
+  ".......jj.jjjjjj..........j..................",
+  "........j..jjjjj...........j.................",
+  ".......g...jjj...........jj..................",
+  "........j....j............j.j................",
+  ".......gj.................jj.................",
+  "........g................jjjj................",
+  "........gg...........j....jj.................",
+  ".........jj.........jjj......................",
+  ".....jjjjjj........jjj......................."
  ],
  "nations": [
   {
    "name": "Peace Keepers",
-   "capital": "Addis Ababa",
-   "x": 40,
-   "y": 22,
+   "capital": "Beijing",
+   "x": 21,
+   "y": 14,
    "seeds": []
   },
   {
-   "name": "Fundamentalists",
-   "capital": "Khartoum",
-   "x": 35,
+   "name": "Horde",
+   "capital": "Datong",
+   "x": 18,
    "y": 13,
    "seeds": []
   }
  ],
  "claims": [],
  "start_owner": [
-  "..................................................",
-  "..................................................",
-  "..................................................",
-  "..................................................",
-  "..................................................",
-  "............................11111111111.0000000000",
-  "............................11111111111..000000000",
-  "............................11111111111..000000000",
-  "............................111111111111..00000000",
-  "............................11111111111...00000000",
-  "............................111111111111..00000000",
-  "............................111111111111..00000000",
-  "............................1111111111110..0000000",
-  "............................1111111111110..0000000",
-  "............................11111111111100.0000000",
-  "............................11111111111100.00000..",
-  "............................111111111111000.000...",
-  "............................11111111111100000.....",
-  "............................1111111111110000......",
-  "............................000000000000000....00.",
-  "............................0000000000000000..000.",
-  "............................000000000000000000000.",
-  "............................000000000000000000000.",
-  "............................00000000000000000000..",
-  "............................000000000000000000000.",
-  "............................00000000000000000000..",
-  "............................00000000000000000000..",
-  "............................0000000000000000000...",
-  "............................0000000000000000000...",
-  "............................000000000000000000....",
-  "............................000000000000000000....",
-  "..................................................",
-  "..................................................",
-  "..................................................",
-  ".................................................."
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  "..............111111111111...................",
+  "...............11111111111...................",
+  "..............1111100000.0...................",
+  "...............11111000..0...................",
+  "..............11111000.......................",
+  "...............00000000.00...................",
+  "..............00000000000....................",
+  "...............000000000.....................",
+  "..............0000000000.....................",
+  "...............0000000000....................",
+  "..............0000000000.....................",
+  "...............00000000000...................",
+  "..............00000000000....................",
+  "...............00000000000...................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  "............................................."
  ],
  "void": [
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxx......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  ],
  "story_chapter": 2,
  "story_campaign": "peacekeepers",
  "extras": [
   {
-   "nation": "Fundamentalists",
-   "card": "Infantry",
-   "count": 4,
-   "at": {
-    "random": true
-   }
-  },
-  {
-   "nation": "Fundamentalists",
-   "card": "Barracks",
-   "count": 2,
-   "at": {
-    "random": true
-   }
-  },
-  {
-   "nation": "Fundamentalists",
-   "card": "Anti Aircraft",
-   "count": 2,
-   "at": {
-    "border": "Peace Keepers"
-   },
-   "turn": 3
-  },
-  {
    "nation": "Peace Keepers",
-   "card": "Fighter Jet",
+   "card": "Infantry",
    "count": 2,
    "at": {
     "near": [
-     9.03,
-     38.74
+     39.9,
+     116.4
     ]
+   },
+   "hp": 80,
+   "tag": "files",
+   "pace": 3
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "near": [
+     39.9,
+     116.4
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "Horde"
    }
   },
   {
@@ -183,31 +225,181 @@
    "count": 2,
    "at": {
     "near": [
-     9.03,
-     38.74
+     39.9,
+     116.4
     ]
    }
   },
   {
    "nation": "Peace Keepers",
+   "card": "Hospital",
+   "count": 1,
+   "at": {
+    "near": [
+     35.5,
+     117.0
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Artilery",
+   "count": 1,
+   "at": {
+    "near": [
+     31.3,
+     120.9
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
    "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
    "count": 2,
    "at": {
-    "border": "Fundamentalists"
+    "border": "Peace Keepers"
    }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "Peace Keepers"
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     40.08,
+     113.3
+    ]
+   },
+   "turn": 5
   }
  ],
  "setup": {
-  "Fundamentalists": {
-   "max_hp": 70
+  "Horde": {
+   "max_hp": 160,
+   "influence": 70
+  },
+  "Peace Keepers": {
+   "max_hp": 100
   }
  },
  "forces": {
-  "title": "Air Superiority, For Now",
+  "title": "Thirty Years of Reading",
   "lines": [
-   "You own the sky: [Fighter Jets] and [Drones] fly over the desert, and the Fundamentalists have nothing that can shoot them down.",
-   "Yet. Captured [Anti Aircraft] guns reach their border on [turn 3], and then your planes are in trouble.",
-   "Use the first two turns. They have only [70 HP]: smash their [Barracks] while you can."
+   "Two teams, marked in green, carry the files. Bring both to [Shanghai], within 2 hexes. Thirty years of paper is heavy: [3 hexes] a turn.",
+   "Everybody else is the rearguard. Units shoot the [closest] target: stay between the Horde and the files.",
+   "Voss brings up more armour in round 4. Do not still be in Beijing."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "reach",
+    "text": "Bring both teams with the files to Shanghai",
+    "tag": "files",
+    "city": {
+     "name": "Shanghai",
+     "hex": [
+      24,
+      22
+     ]
+    },
+    "n": 2,
+    "id": "reach_files"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "files",
+    "rule": "Lose neither team",
+    "text": "The archive burned by the roadside, and nobody ever found out who paid.",
+    "all": false
+   }
+  ],
+  "bonus": [
+   {
+    "type": "reach",
+    "text": "Get them aboard early",
+    "tag": "files",
+    "city": {
+     "name": "Shanghai",
+     "hex": [
+      24,
+      22
+     ]
+    },
+    "n": 2,
+    "id": "bonus_tide",
+    "reward": {
+     "influence": 30
+    },
+    "by": 5
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "voss",
+      "Why are they running away with paper? Is it money? It is not money? Then why are they RUNNING?"
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Peace Keepers": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Corporation",
+     "Fighter Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Horde": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Corporation",
+     "Fighter Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": [
+   "Anti Aircraft",
+   "Drone",
+   "Hospital"
   ]
  }
 }

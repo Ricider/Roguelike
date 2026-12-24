@@ -115,6 +115,7 @@ var aim: Dictionary = {} # hover help: {"from": hex, "to": hex, "ranged": bool} 
 var range_zones: Array = [] # [{"hexes": {Vector2i: true}, "ranged": bool or "color": Color}, ...]
 var range_targets: Array = [] # enemy card/flag hexes within those zones
 var group_marks: Array = [] # hexes of the selected units
+var mission_marks: Array = [] # story missions: [[hex, "goal" | "target" | "guard"], ...] (StoryMission.marks)
 var plan_marks: Array = [] # [[from hex, to hex], ...]: where a bulk move would send them
 const RANGE_MELEE := Color(1.0, 0.45, 0.35)  # same colours as the targeting arrow
 const RANGE_RANGED := Color(0.55, 0.85, 1.0)
@@ -2376,6 +2377,8 @@ func _draw_overlay() -> void:
 			for cp in _visible_copies(hovered, m, margin):
 				if (cp as Vector2).distance_to(gp) < s * 2.0:
 					_draw_card(ghost_card, cp as Vector2, s, Color(1, 1, 1, 0.55), 0, _player_nation)
+	if not mission_marks.is_empty():
+		_draw_mission_marks(m)
 	if not range_targets.is_empty():
 		_draw_range_targets(m)
 	if not aim.is_empty():
@@ -2454,6 +2457,24 @@ func _draw_range_targets(m: Array) -> void:
 					var corner := c + Vector2(sx, sy) * s * k
 					_ci.draw_line(corner, corner - Vector2(sx * s * 0.28, 0), Color(1.0, 0.3, 0.25, 0.95), 2.5)
 					_ci.draw_line(corner, corner - Vector2(0, sy * s * 0.28), Color(1.0, 0.3, 0.25, 0.95), 2.5)
+
+# Where the mission wants you: a bobbing arrowhead over each place or card that matters
+# (gold: go there or take it, red: destroy it, green: keep it safe).
+const MARK_COLORS := {"goal": Color(1.0, 0.85, 0.3), "target": Color(1.0, 0.35, 0.3), "guard": Color(0.45, 1.0, 0.55)}
+func _draw_mission_marks(m: Array) -> void:
+	var s: float = maxf(m[0], 5.0)
+	var bob := sin(_clock * 3.0) * s * 0.14
+	for mk in mission_marks:
+		var col: Color = MARK_COLORS.get(str(mk[1]), GOLD)
+		for cp in _visible_copies(mk[0] as Vector2i, m, s * 3.0):
+			var tip := (cp as Vector2) + Vector2(0, -s * 0.95 + bob)
+			var r := s * 0.42
+			var pts := PackedVector2Array([tip, tip + Vector2(-r, -r * 1.25), tip + Vector2(0, -r * 0.75), tip + Vector2(r, -r * 1.25)])
+			var edge := PackedVector2Array(pts)
+			edge.append(pts[0])
+			_ci.draw_colored_polygon(pts, col)
+			_ci.draw_polyline(edge, Color(0.05, 0.04, 0.08, 0.9), maxf(1.5, s * 0.07))
+			_ci.draw_arc(cp as Vector2, float(m[0]) * 0.92, 0.0, TAU, 24, Color(col, 0.55 + 0.25 * sin(_clock * 3.0)), maxf(1.5, s * 0.07))
 
 # A gold ring under each selected unit; for a planned bulk move, a dotted line to
 # the hex each one would reach and a hollow marker there.

@@ -1,0 +1,383 @@
+{
+ "id": "story_insurgents_7",
+ "name": "Jungle Cousins",
+ "blurb": "Another continent, another hill, the same blue helmets.",
+ "grid_w": 45,
+ "grid_h": 50,
+ "wraps": false,
+ "lon0": 88.0,
+ "lon_span": 60.0,
+ "lat_top": 54.0,
+ "lat_bot": 4.0,
+ "americas_split": false,
+ "rows": [
+  "ggggggggggggggggggggggggggggggggggggggggg....",
+  "ggggggggggggggggggggggggggggggggggggggggg....",
+  "gggggggggggggggggggggggggggggggggggggggggg...",
+  "ggggggggggggggggggggggggggggggggggggggg.g....",
+  "ggggggggggggggggggggggggggggjjjgjjjgggg.gg...",
+  "gggggggggggggggggggggggggggjjjjjjjjgggg.g....",
+  "dddggdddddgdddggggddgggggggggjjjjjjggg..g....",
+  "dgddddddddddddddddddgggggggjjjjjjjjgg...g....",
+  "dddddddddddddddddgdggggggggggjjgjgjgg...g....",
+  "gddddddddddddddddgdggggggggggggggggg....g....",
+  "dggdddddddddddddddgdggggggggggggggg.....ggg..",
+  "dgdddddddddddddddgddgggggggggggg......ggg....",
+  "gdddddddddddddddddddggggggggggg........g.....",
+  "gdgdddddddddddddddgdgggg.ggggg........gg.....",
+  "gdddddddddddddddddgdggg..g..gg.........gg....",
+  "dgdgdddgdddgdgddddddgg.....ggm........g......",
+  "ddddggdgdgdgddgdgdggggg.gg...gm.......gg.....",
+  "gmmgmmgmggggggggggggggggg...ggg.....mmg......",
+  "mmmmmmmmgggggggggggggggg.....gg..gggmmg......",
+  "mmmmmmmgmggggggggggggggg....g...ggggg........",
+  "mmmmmmmmmgggggggggggggggg......gggg..........",
+  "mmmmmmmmmggggggggggggggg.......g.............",
+  "mmmmmmmmmggggggggggggggggg......g............",
+  "mmmmmmmmggggggggggggggggg....................",
+  "mmmmmmmmmmmmgggggggggggggg...................",
+  "gmgmmmmmmmmmggggggggggggg....................",
+  "mgmgmgmmmmmgggggggggggggg....................",
+  "ggggggmmmgmggggggggggggg.....................",
+  "gggggggggggggggggggggggg.....................",
+  "gggggggggggggggggggggg.gg....................",
+  "gggggggggggggggggggggg..g....................",
+  "gggggggggggggggggggg...g.....................",
+  "...gggggggggggg.gg......g....................",
+  "...gggggggggg...g.......g....................",
+  "....gjgjggggg...j.......j....................",
+  "....gggjjgggg..j........j....................",
+  ".....gjgjjjjjg..........jj...................",
+  "....ggjjgjgjjg..........j....................",
+  ".......ggjjjjjgj........g....................",
+  ".......ggjgjjjj.........j....................",
+  "........jjjjjjjj.........jj..................",
+  ".......jj.jjjjjj..........j..................",
+  "........j..jjjjj...........j.................",
+  ".......g...jjj...........jj..................",
+  "........j....j............j.j................",
+  ".......gj.................jj.................",
+  "........g................jjjj................",
+  "........gg...........j....jj.................",
+  ".........jj.........jjj......................",
+  ".....jjjjjj........jjj......................."
+ ],
+ "nations": [
+  {
+   "name": "Insurgents",
+   "capital": "Hanoi",
+   "x": 13,
+   "y": 32,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Bangkok",
+   "x": 9,
+   "y": 40,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  "....1111110000000............................",
+  "....111111000000.............................",
+  "....11111100000.0............................",
+  "....111111000................................",
+  "....111111000...0............................",
+  "....111111000..0.............................",
+  ".....111111111...............................",
+  "....1111111111...............................",
+  ".......111111111.............................",
+  ".......11111111..............................",
+  "........11111111.............................",
+  ".......11.111111.............................",
+  "........1..11111.............................",
+  ".......1...111...............................",
+  "........1....1...............................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  "............................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx............xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxx.............xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 7,
+ "story_campaign": "insurgents",
+ "extras": [
+  {
+   "nation": "Peace Keepers",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     18.79,
+     98.98
+    ]
+   },
+   "hp": 15,
+   "tag": "post"
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     16.4,
+     107.4
+    ]
+   },
+   "hp": 15,
+   "tag": "post"
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     11.56,
+     104.92
+    ]
+   },
+   "hp": 15,
+   "tag": "post"
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "random": true
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 1,
+   "at": {
+    "near": [
+     13.9,
+     100.6
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     13.9,
+     100.6
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Special Ops",
+   "count": 3,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Factory",
+   "count": 2,
+   "at": {
+    "near": [
+     21.03,
+     105.7
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Anti Aircraft",
+   "count": 1,
+   "at": {
+    "near": [
+     21.03,
+     105.7
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "Insurgents": {
+   "max_hp": 150,
+   "influence": 100,
+   "money": 100
+  },
+  "Peace Keepers": {
+   "max_hp": 70,
+   "influence": 20
+  }
+ },
+ "forces": {
+  "title": "Listening Posts",
+  "lines": [
+   "The three posts are [Interceptors], marked in red. They blunt anything with [Range] or wings, so go in [on foot].",
+   "In the [forest], ground units take 2 less damage from aircraft. The whole country is forest.",
+   "Do not fight for the land. Hit a post, vanish, hit the next."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "destroy",
+    "text": "Destroy the three listening posts",
+    "tag": "post",
+    "id": "destroy_post"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 26,
+    "rule": "Finish within 26 rounds",
+    "text": "They found the radio, and Pip with it."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "intact",
+    "text": "Win without collapsing once",
+    "id": "bonus_intact_",
+    "reward": {
+     "influence": 40
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "lindqvist",
+      "Something's moving up by Chiang Mai. No, I can't see it. That's the point I'm making."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Insurgents": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

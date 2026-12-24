@@ -1,0 +1,429 @@
+{
+ "id": "story_coalition_5",
+ "name": "The Fourth Box",
+ "blurb": "Crow's Tunisian camp is holding something that hums.",
+ "grid_w": 72,
+ "grid_h": 40,
+ "wraps": false,
+ "lon0": -9.8,
+ "lon_span": 46.8,
+ "lat_top": 47.0,
+ "lat_bot": 29.5,
+ "americas_split": false,
+ "rows": [
+  "............gggggggjggggggmmmmmmmmgmmggggggggggggggggggggggggggggggggggg",
+  "............ggggjjjjgggggmmmmmmmmmmggggggggggggggggjgjjggggggg..ggggg...",
+  ".............ggggjjjjggggmmmmmmmmmmmmggggggggggggjjjjjjggggggg.....gg...",
+  ".............gggjjjjggggmmmmmmmmmm.mgggggggggggggjjjjgjggggg.....gggg...",
+  ".............ggggjjjjggggmmmmmmmmm..m.gggggggggggjjjjjjgggggg......gggg.",
+  "............gggggggjggggggmmgggmmm...ggggmmmmmggjjjjjjggggg.......m.....",
+  ".............gggggggggggmmgg..gmmg....mgmmmmmmmgggjjjjjgggg.............",
+  "..g.........gggggggggggggg....ggggm....mmmmmmmmgjjjjjgggggg.............",
+  ".gjjjjjjggggggggggggg..gg......gggmm....mmmmmmmggggggggggg..............",
+  "ggjjjjjjgggmmmmmmmm............gggmm.....mmmmmmggggggggggg..............",
+  ".ggggggggggggmmmmmgm........gg..ggmmm.......mmmgggmggmgggg..............",
+  ".ggggggggggggggggggg........g....gmmmm......mmmgggmmmmmggg.......gg.g...",
+  ".gggggggggggggggggg...............gggmgg.....mmggmmmmmmgggg.....ggggggg.",
+  ".gggggggggggggggg...........g.......ggggg...ggggmmmmmmgggggggggggggggggg",
+  "..gggggggggggggg............gg.......gggggg..ggggmgm...gg...gggggggggggg",
+  ".gggggggggggggg............ggg........gg..g..gggg..g...ggggggggggggggggg",
+  ".gggggggggggggg....g.g......gg.........gg....ggggg.....ggggggggggggggggg",
+  "gggggggggggggg.............gg..........gg.....gggg.....ggggggggggggggggg",
+  "ggggggggggggggg..g......................g......gggg.....gggggggggggggggg",
+  ".ggggggggggggg.........................g.......ggggg...ggggggggggggggggg",
+  ".ggggggggggggg....................gg.ggg........ggggg...gggggmmmmmmmmmmg",
+  ".gggggggggggg.....................gggg..........ggg.....ggggggmmmmmmmmmm",
+  ".ggggggggmmg.................gg.....ggg.........ggg......ggggmmmmmmmmmmm",
+  ".....ggg..g........ggggggggggggg.....g...........g......g..ggm.mmgmmmmmm",
+  "......g.........ggggggggggggggg...........................g.gg...gg...gg",
+  ".............gggggggggggggggggg.....g.................................gg",
+  "......g......ggggggggggggggggggg...................ggg.............g..md",
+  ".....gmmgggggmmgmmggggggggggggg......................g..........ggg...mg",
+  ".....mmmgmmmmgmggmggggggggggggg.......................................gg",
+  "....mmmmmmmmmmmgmmgggggggggggg.......................................ggd",
+  "...mmmmmmmmmmmmmmmgggggggggggggg.....................................ggg",
+  ".ggmgmmmmmmmmmmmmggggggggggggggg.....................................ggd",
+  ".gggmmmmmmmmmmmmmgggggggggggggggggggg...........gg...................ggd",
+  "ggmmmmmmmmmmmmmgmggggggggggggggggggggg........gggg..................gggd",
+  "dddgmmmmmmmmmmmmmmgdgddddgdggdgdggggggg.......gddgdgdg..............gggd",
+  "ddgmmgmmmmgggmgmmmddgdddddggdgggdgddgdd......ggdgddgddgd......g....gdggd",
+  "dddgmdmgmmmmmgmmmmdddggddgdddddddgdgdgddgd....ggddgdddgddgg.gggggdgdddgd",
+  "dggddgddgdgddgddgddgdddgdgdgddgddddgddggdgd..ggdggddddddddddggggggdddgdd",
+  "ddddgdddgdddddgdddgdddddgdddgdgdddddddddgdddddddddddddgdgddgdggggdgddgdd",
+  "ddddgddggdgdddddgdgddgdddddddddddddddddddddgdddddddgdddddgdggggg.gdddddg"
+ ],
+ "nations": [
+  {
+   "name": "Coalition Army",
+   "capital": "Palermo",
+   "x": 35,
+   "y": 20,
+   "seeds": [
+    {
+     "city": "Corsica",
+     "x": 28,
+     "y": 11
+    },
+    {
+     "city": "Malta",
+     "x": 36,
+     "y": 25
+    },
+    {
+     "city": "Crete",
+     "x": 53,
+     "y": 26
+    },
+    {
+     "city": "Rhodes",
+     "x": 58,
+     "y": 24
+    },
+    {
+     "city": "Cyprus",
+     "x": 65,
+     "y": 27
+    }
+   ]
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Tunis",
+   "x": 29,
+   "y": 23,
+   "seeds": [
+    {
+     "city": "Mallorca",
+     "x": 19,
+     "y": 16
+    },
+    {
+     "city": "Menorca",
+     "x": 21,
+     "y": 16
+    },
+    {
+     "city": "Ibiza",
+     "x": 17,
+     "y": 18
+    },
+    {
+     "city": "Sardinia",
+     "x": 29,
+     "y": 16
+    }
+   ]
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "........................................................................",
+  "....................................00000...............................",
+  ".....................................000000.............................",
+  "......................................00..0.............................",
+  ".......................................00...............................",
+  ".......................................00...............................",
+  "........................................0...............................",
+  ".......................................0................................",
+  "..................................00.000................................",
+  "..................................0000..................................",
+  ".............................11.....000.................................",
+  ".........................1111111.....0..................................",
+  "..........................11111.........................................",
+  ".........................111111.....1...................................",
+  "..........................111111........................................",
+  ".........................111111.........................................",
+  "..........................11111.........................................",
+  ".........................11111..........................................",
+  "..........................111111........................................",
+  ".........................1111111........................................",
+  "..........................11111111111...................................",
+  ".........................1111111111111..................................",
+  "..........................1111111111111.................................",
+  ".........................11111111111111.................................",
+  "..........................11111111111111................................",
+  ".........................11111111111111.................................",
+  "........................................................................",
+  "........................................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..................xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..............xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 5,
+ "story_campaign": "coalition",
+ "extras": [
+  {
+   "nation": "Mercenaries",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     36.7,
+     9.9
+    ]
+   },
+   "hp": 15,
+   "tag": "dump"
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     34.74,
+     10.5
+    ]
+   },
+   "hp": 15,
+   "tag": "dump"
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     33.2,
+     11.0
+    ]
+   },
+   "hp": 15,
+   "tag": "dump"
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "near": [
+     36.7,
+     9.9
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "random": true
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     34.74,
+     10.5
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Fighter Jet",
+   "count": 3,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Drone",
+   "count": 5,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Engineer",
+   "count": 1,
+   "at": {
+    "near": [
+     38.0,
+     13.36
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "Mercenaries": {
+   "max_hp": 70,
+   "money": 40
+  },
+  "Coalition Army": {
+   "influence": 130,
+   "max_hp": 140
+  }
+ },
+ "forces": {
+  "title": "Three Dumps",
+  "lines": [
+   "Crow's three supply dumps are marked in red. The box is in one of them. Destroy [all three], and Finch's people will sort through the pieces. Carefully.",
+   "[Fighter Jets] lose HP every turn they are more than 6 hexes from an [Airport]. An [Engineer] ashore in Tunisia lets you build one there.",
+   "Tunis has [Anti Aircraft] guns. Sfax does not."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "destroy",
+    "text": "Destroy the three supply dumps",
+    "tag": "dump",
+    "id": "destroy_dump"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 24,
+    "rule": "Finish within 24 rounds",
+    "text": "Crow moved the box by night. Nobody knows where."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break Crow's garrison",
+    "nation": "Mercenaries",
+    "n": 1,
+    "id": "bonus_break_mercenaries",
+    "reward": {
+     "influence": 30
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "crow",
+      "Field Marshal, please tell your pilots to be careful. No, truly. PLEASE tell your pilots to be careful."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Coalition Army": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   },
+   "Mercenaries": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   }
+  },
+  "unlocks": [
+   "Airport",
+   "Fighter Jet"
+  ]
+ }
+}

@@ -8,6 +8,10 @@ extends SceneTree
 #   SIM_TRACE=1 also prints each round of the first run (land, HP, units, Money, Bio, damage).
 #   SIM_SEED=n shifts the random seeds, for a different set of games.
 #
+# Mission objectives count (StoryMission). The stand-in for the player is the ordinary AI
+# plus a little purpose: convoys walk towards their goal, and half the army heads for the
+# nearest marked target. A person who reads the briefing should do a good deal better.
+#
 # Per run: WIN (turn), LOSS (turn), or STALL (turn limit) with each nation's share of
 # the land; "quiet" counts the rounds in which nobody damaged anybody (a stalemate sign).
 
@@ -42,6 +46,63 @@ func _init() -> void:
 	gs.free()
 	quit()
 
+func _bonus(w: MapWar) -> String:
+	if w.mission == null:
+		return ""
+	var b: Array = w.mission.bonus_score()
+	return " +%d/%d" % b
+
+# What the ordinary AI doesn't know: where this mission wants its units.
+func _steer(w: MapWar, n: String) -> void:
+	var m := w.mission
+	var convoy := {}
+	for o in m.objectives():
+		if str(o["type"]) == "reach" and not m.is_done(o):
+			for h in m.tagged(str(o["tag"])):
+				var k := MapCampaign.key_of((h as Vector2i).x, (h as Vector2i).y)
+				convoy[k] = true
+				_walk(w, n, k, StoryMission._hex(o["city"]["hex"]))
+	m.update()
+	var goals: Array = []
+	for mk in m.marks():
+		if str(mk[1]) in ["target", "goal"]:
+			goals.append(mk[0])
+	if goals.is_empty() or not convoy.is_empty():
+		return
+	var i := 0
+	for k in w.cards_of(n):
+		if not (w.units[k]["card"] is Unit):
+			continue
+		i += 1
+		if i % 2 == 0:
+			var from := MapWar.key_to_hex(k)
+			if w._closest_targets(n, from, w.flag_sites(), 4).is_empty():
+				w.move_group(n, [k], MapWar._nearest_of(goals, [from]))
+
+# One unit's turn along the shortest open road to `goal` (over land where it can).
+func _walk(w: MapWar, n: String, k: String, goal: Vector2i) -> void:
+	var dist := {goal: 0}
+	var queue: Array = [goal]
+	var head := 0
+	while head < queue.size():
+		var cur: Vector2i = queue[head]
+		head += 1
+		for nb in MapCampaign.wrapped_neighbors(cur):
+			var t := nb as Vector2i
+			if dist.has(t) or WorldMap.is_void(t.x, t.y) or w.is_deadlands(t) or not WorldMap.is_land(t.x, t.y):
+				continue
+			dist[t] = int(dist[cur]) + 1
+			queue.append(t)
+	var best := MapWar.key_to_hex(k)
+	var best_d := float(dist.get(best, 999))
+	for t in w.reachable(k).keys():
+		var d := float(dist.get(t, 999)) + (0.0 if w._nearest_enemy_unit(n, t) > 4 else 1.5)
+		if d < best_d:
+			best_d = d
+			best = t
+	if best != MapWar.key_to_hex(k):
+		w.move(n, k, best)
+
 func _play(gs, mid: String, max_turns: int, seed: int) -> Dictionary:
 	WorldMap.use_map(mid)
 	var faction := str(StoryText.campaign(WorldMap.STORY_CAMPAIGN).get("faction", "State Troops"))
@@ -58,8 +119,15 @@ func _play(gs, mid: String, max_turns: int, seed: int) -> Dictionary:
 			if not w.alive(n):
 				continue
 			w.begin_turn(n)
+			if c.has_won():
+				return {"won": true, "text": "WIN t%d%s" % [w.turn, _bonus(w)]}
+			if c.has_lost():
+				return {"won": false, "text": "LOSS t%d (%s)" % [w.turn, w.mission.fail_text if w.mission != null else "no land"]}
 			w.ai_shop(n)
+			w.ai_use_items(n)
 			w.ai_build(n)
+			if n == faction and w.mission != null:
+				_steer(w, n)
 			w.ai_move(n)
 			for k in w.attackers_of(n):
 				if w.units.has(k):
@@ -68,9 +136,9 @@ func _play(gs, mid: String, max_turns: int, seed: int) -> Dictionary:
 			w.resolve_collapses()
 			w.end_turn(n)
 			if c.has_won():
-				return {"won": true, "text": "WIN t%d" % w.turn}
+				return {"won": true, "text": "WIN t%d%s" % [w.turn, _bonus(w)]}
 			if c.has_lost():
-				return {"won": false, "text": "LOSS t%d" % w.turn}
+				return {"won": false, "text": "LOSS t%d (%s)" % [w.turn, w.mission.fail_text if w.mission != null else "no land"]}
 		if dealt == 0:
 			quiet += 1
 		if OS.get_environment("SIM_TRACE") == "1" and seed == 1000 + int(OS.get_environment("SIM_SEED")):

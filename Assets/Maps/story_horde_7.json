@@ -1,0 +1,466 @@
+{
+ "id": "story_horde_7",
+ "name": "A Chest of Gold",
+ "blurb": "Envoy Saran rides for Baghdad with a chest and a map.",
+ "grid_w": 54,
+ "grid_h": 55,
+ "wraps": false,
+ "lon0": 25.0,
+ "lon_span": 39.0,
+ "lat_top": 43.0,
+ "lat_bot": 12.0,
+ "americas_split": false,
+ "rows": [
+  "gggg..................mmmmmmmmgm......dddddddddddddddd",
+  "mggg...................mmmmmmmmg.....ddddddddddddddddd",
+  "mgggg.....gjjjj........mmmmmmmmmg.......dddddddddddddd",
+  "mggggggggjjjjjjjjjjj.gggmmmgmgmgg.......dddddddddddddg",
+  "..ggggggggggggggggggmmmmmmggggggggg...dddddddddddddddd",
+  ".ggggggggggggggggggggmmmmgggggggg.....gdgddddddddddddd",
+  ".gggggggggggggggggggmmmmmmgggggggg.....ddddddddddddddd",
+  "..ggggggggggggggggggmgmmmmggggggg......gdddddddddddddg",
+  "..gggggmmmmmmmgmmgggggggggggggggg.......gddddddddddddg",
+  "..ggggmmmmmmmmmmmgggggggggggggggg......gggdddddddddddg",
+  "...gggggmmmmmmmmmgggggggggggggggggj.....gdddddddggdggd",
+  ".....gg..ggg...gggggggggggggggggjjjmmmmmmggggggggggggg",
+  "...............mddddgggggggggmgggmgmmmmmmgdgdddddddddd",
+  "...........g..mdgdgdgggggggggggggmmmmmgmddgdgdgddgdgdg",
+  "..........gg...mdddddggggggggmmmmmmmmgmmdgdgddddddgddg",
+  "..............ggdddddddgggggggmmmmmmmmmmdddddgddddgddd",
+  "..............gggdddddgdgggggmmmmmmmmmgmdddddddddddddd",
+  ".............ggggddddddggggggmmmmmmmmmggdddddddddddddd",
+  "..............ggddddddddgggggmmmmmmmmmgddddddddddddddd",
+  ".............ggggdddddgggggggmmmmmmmmmgddddddddddddddd",
+  "ddd....gg....ggggddddgddgggggmgmmmmmmmmddddddddddddddd",
+  "ddgdddgggggdddgggdgddgdgggggggmmmmmmmmmmdddddddddddddd",
+  "ddgddddgggggdddddggdddddgdgddgmmmmmmmmmmgddddddddddddd",
+  "gdddgddggggddddgddddddddgdggdmmg...mmgmmdddddddddddddd",
+  "dgggddddggggggggddddgddddgdddmdm...gmmmgdddddddddddddd",
+  "gdgdddgggg.mgddggdddddddgddddddg...gddddgddddddddddddd",
+  "dddddddgggggm.gdgdddddddddddddddd...dddddddddddddddddd",
+  "ddgddgdgggg...dgddddddddddddddddd.....dddddddddddddddd",
+  "ddddddddgggg...ggdddddddddddddddddd....dddd.dddddddddd",
+  "ddggdgdggggg...gdddddddddddddddddd..........ddddddgddd",
+  "ddddddddggggg...ddddddddddddddddddddd........ggdgdddgd",
+  "ddgdgddgggggd...dddddddddddddddddddd.....dd......dggd.",
+  "ddddddddggggdd...dddddddddddddddddddd....ddg..........",
+  "dddddgdgggggdd...gdddddddddddddddddddddddddm..........",
+  "dddgddgdgggggdd....ddddddddddddddddddddddddmmmg.......",
+  "ddgddggddggggd.....ddddddddddddddddddddddddmmmg.......",
+  "dddgdddgdddgdgdd...ddddddddddddddddddddddddgdggg......",
+  "dggddgddgdggdgdd...dddddddddddddddddddddddddggg.......",
+  "ddddgddggddgddgdd..ddddddddddddddddddddddddddgg.......",
+  "ddddgddggdggdggd....dddddddddddddddddddddddggg........",
+  "ddggddgddddgddddg....ddddmmddddddddddddddddddg........",
+  "dggddggddddgdgddg....dddmmddddddddddddddddddd.........",
+  "gddddddddgggggddd.....dddmmdddddddddddddddddd.........",
+  "dggdgddggddgdggdgd....dddmddddddddddddddddd...........",
+  "dddddddddddgggdgddd....ddmmdddddddddddddddd...........",
+  "ddggdddgdddggddgddg....dmmgdgdddgdddddddd.............",
+  "dddddddggdggggdddddg....dmmddddddgdddddd..............",
+  "gddddddgggdggdgdddg.....mmmggddddddgg.................",
+  "dddgdgggggdgdgddgggd....dmmdggdddddddg................",
+  "ddgggddddddgddgdggdd....mmmdddggdgdg..................",
+  "ggggggggggggggggggggggg..mmggggggg....................",
+  "ggggggggggggggggggggggg..mmggggg......................",
+  "gggggggggggggggggggggggg.mmggg........................",
+  "gggggggggggggggggggggggg.gg...........................",
+  "gggggggggggggggggggggggggg..............g............."
+ ],
+ "nations": [
+  {
+   "name": "Horde",
+   "capital": "Mashhad",
+   "x": 47,
+   "y": 11,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Isfahan",
+   "x": 36,
+   "y": 18,
+   "seeds": [
+    {
+     "city": "Socotra",
+     "x": 40,
+     "y": 54
+    }
+   ]
+  },
+  {
+   "name": "Insurgents",
+   "capital": "Tabriz",
+   "x": 29,
+   "y": 8,
+   "seeds": [
+    {
+     "city": "Cyprus",
+     "x": 11,
+     "y": 14
+    }
+   ]
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  ".........................22222222.......11111000000...",
+  "........................222222222......111110000000...",
+  ".........................2222222222.....11111000000...",
+  "........................222222222211111111110000000...",
+  ".........................22222222221111111111000000...",
+  "........................111111111111111111110000000...",
+  ".........................11111111111111111111000000...",
+  "........................111111111111111111110000000...",
+  ".........................11111111111111111111000000...",
+  "........................111111111111111111110000000...",
+  ".........................11111111111111111111111111...",
+  "........................111111111111111111111111111...",
+  ".........................11111111111111111111111111...",
+  "........................111111111111111111111111111...",
+  ".........................11111111111111111111111111...",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................",
+  "......................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx...........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx..........................xxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 7,
+ "story_campaign": "horde",
+ "extras": [
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 1,
+   "at": {
+    "near": [
+     36.26,
+     59.62
+    ]
+   },
+   "hp": 45,
+   "tag": "envoy",
+   "pace": 3
+  },
+  {
+   "nation": "Horde",
+   "card": "Special Ops",
+   "count": 3,
+   "at": {
+    "near": [
+     36.26,
+     59.62
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Drone",
+   "count": 2,
+   "at": {
+    "near": [
+     36.26,
+     59.62
+    ]
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 1,
+   "at": {
+    "near": [
+     36.26,
+     59.62
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     35.69,
+     51.39
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     32.65,
+     51.67
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     34.31,
+     47.07
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Wall",
+   "count": 2,
+   "at": {
+    "near": [
+     35.69,
+     51.39
+    ]
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "near": [
+     38.08,
+     46.29
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "Horde": {
+   "max_hp": 100,
+   "influence": 20,
+   "money": 40
+  },
+  "Peace Keepers": {
+   "max_hp": 110
+  },
+  "Insurgents": {
+   "max_hp": 80
+  }
+ },
+ "forces": {
+  "title": "Three Riders",
+  "lines": [
+   "The [Infantry] marked in green is Envoy Saran with the chest. Bring them to the gold marker at [Baghdad]: within 2 hexes will do. The chest is heavy: [3 hexes] a turn. If they fall, so does the plan.",
+   "The Peace Keepers garrison [Tehran] in the north and [Isfahan] in the middle. The salt desert in between is empty, because it is a salt desert.",
+   "Scout with [Drones], clear the road with [Special Ops], and never let Saran be the [closest target]."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "reach",
+    "text": "Bring Envoy Saran to Baghdad",
+    "tag": "envoy",
+    "city": {
+     "name": "Baghdad",
+     "hex": [
+      26,
+      17
+     ]
+    },
+    "n": 1,
+    "id": "reach_envoy"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "envoy",
+    "rule": "Saran must live",
+    "text": "Envoy Saran was arrested, and the chest was entered into evidence.",
+    "all": false
+   }
+  ],
+  "bonus": [
+   {
+    "type": "reach",
+    "text": "Arrive before the news does",
+    "tag": "envoy",
+    "city": {
+     "name": "Baghdad",
+     "hex": [
+      26,
+      17
+     ]
+    },
+    "n": 1,
+    "id": "bonus_news",
+    "reward": {
+     "influence": 40
+    },
+    "by": 9
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "noor",
+      "Headquarters, this is Analyst Noor. Three riders crossed the border at Mashhad and the chest is slowing the horse down. That is not luggage. Can somebody stop them?"
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 6
+    },
+    "radio": [
+     [
+      "noor",
+      "They are ignoring every town. Who rides across Persia and ignores every town? I am opening a file."
+     ]
+    ],
+    "do": [
+     {
+      "extras": [
+       {
+        "nation": "Peace Keepers",
+        "card": "Infantry",
+        "count": 2,
+        "at": {
+         "near": [
+          34.31,
+          47.07
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Horde": {
+    "only": {
+     "Infantry": 5,
+     "Special Ops": 3,
+     "Drone": 3,
+     "Tank": 2,
+     "Engineer": 1,
+     "Artilery": 1,
+     "Barracks": 1
+    }
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Insurgents": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": [
+   "Bomber Jet"
+  ]
+ }
+}

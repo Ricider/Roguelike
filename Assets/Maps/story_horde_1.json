@@ -1,7 +1,7 @@
 {
  "id": "story_horde_1",
  "name": "Steppe Fire",
- "blurb": "The Horde rides south out of Mongolia.",
+ "blurb": "The Horde rides south, and finds a wall in the way.",
  "grid_w": 45,
  "grid_h": 50,
  "wraps": false,
@@ -72,50 +72,50 @@
   },
   {
    "name": "Peace Keepers",
-   "capital": "Beijing",
-   "x": 21,
-   "y": 14,
+   "capital": "Datong",
+   "x": 18,
+   "y": 13,
    "seeds": []
   }
  ],
  "claims": [],
  "start_owner": [
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000000..........",
-  "00000000000000000000000000000000.............",
-  "0000000000000000000000000000000..............",
-  ".......11111111111111111.1...................",
-  ".......1111111111111111..1...................",
-  ".......111111111111111.......................",
-  ".......1111111111111111.11...................",
-  ".......111111111111111111....................",
-  ".......11111111111111111.....................",
-  ".......11111111111111111.....................",
-  ".......111111111111111111....................",
-  ".......11111111111111111.....................",
-  ".......1111111111111111111...................",
-  ".......111111111111111111....................",
-  ".......1111111111111111111...................",
-  ".......111111111111111111....................",
-  ".......111111111111111111....................",
-  ".......11111111111111111.....................",
-  ".......11111111111111111.....................",
-  ".......111111111111111.11....................",
-  ".......111111111111111..1....................",
-  ".......1111111111111...1.....................",
-  ".......11111111.11......1....................",
-  ".......111111...1.......1....................",
-  ".......111111...1.......1....................",
-  ".......111111..1........1....................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".........000000000000000.....................",
+  "........0000000000000000.....................",
+  ".........000000000000000.....................",
+  "........0000000000000000.....................",
+  ".........000000000000000.....................",
+  "........0000000000000000.....................",
+  ".........000000000000000.....................",
+  "........0000000000000000.....................",
+  ".........111111111111111.....................",
+  "........1111111111111111.....................",
+  ".........11111111111111......................",
+  "........11111111111111.......................",
+  ".........11111111111111......................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
+  ".............................................",
   ".............................................",
   ".............................................",
   ".............................................",
@@ -132,42 +132,42 @@
   "............................................."
  ],
  "void": [
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "...................................xxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxx...................xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxx................xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxx................xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxx................xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxx................xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxx................xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxx................xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -189,26 +189,23 @@
   {
    "nation": "Horde",
    "card": "Infantry",
-   "count": 6,
+   "count": 5,
    "at": {
     "border": "Peace Keepers"
    }
   },
   {
    "nation": "Horde",
-   "card": "Drone",
-   "count": 2,
+   "card": "Tank",
+   "count": 1,
    "at": {
-    "near": [
-     47.92,
-     106.92
-    ]
+    "border": "Peace Keepers"
    }
   },
   {
    "nation": "Horde",
    "card": "Infantry",
-   "count": 4,
+   "count": 3,
    "at": {
     "border": "Peace Keepers"
    },
@@ -217,34 +214,127 @@
   {
    "nation": "Peace Keepers",
    "card": "Wall",
-   "count": 5,
+   "count": 6,
    "at": {
     "border": "Horde"
    }
   },
   {
    "nation": "Peace Keepers",
-   "card": "Artilery",
-   "count": 2,
+   "card": "Infantry",
+   "count": 3,
    "at": {
     "near": [
-     39.9,
-     116.4
+     40.08,
+     113.3
     ]
    }
   }
  ],
  "setup": {
   "Peace Keepers": {
-   "max_hp": 120
+   "max_hp": 80
   }
  },
  "forces": {
   "title": "The Great Wall",
   "lines": [
-   "The Peace Keepers have rebuilt the Great Wall: [Walls] along the whole border, [Artilery] behind them in Beijing, and [120 HP].",
-   "Your Infantry shoot the [closest target], and that will be a Wall. Hammering Walls wins nothing.",
-   "Fly over them instead. [Drones] cross anything and hit the guns behind. Then walk round the Wall's ends with the second wave on turn 3."
+   "The Peace Keepers have rebuilt it: [Walls] along the whole border. Your Infantry shoot the [closest target], and that will be a Wall. Hammering Walls wins nothing.",
+   "So choose what is closest. March your [Infantry] round the ends until something softer is nearer: a soldier, a building, or best of all their [flag]. Hits on a flag come straight off the nation's HP.",
+   "At 0 HP a nation [collapses] and gives you border land. Do that twice."
   ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "break",
+    "text": "Make the Peace Keepers collapse twice",
+    "nation": "Peace Keepers",
+    "n": 2,
+    "id": "break_peacekeepers"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break them once before the second wave tires",
+    "nation": "Peace Keepers",
+    "n": 1,
+    "id": "bonus_fast",
+    "reward": {
+     "influence": 30
+    },
+    "by": 6
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "voss",
+      "Second wave is here! Half of them are my cousins. Please return some."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "Peace Keepers",
+     "n": 1
+    },
+    "radio": [
+     [
+      "lindqvist",
+      "They're behind us. How are they behind us? It's a wall!"
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Horde": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": []
  }
 }

@@ -1,0 +1,412 @@
+{
+ "id": "story_coalition_7",
+ "name": "Ten Per Cent",
+ "blurb": "The Minister has hired an army, and Paris is his collateral.",
+ "grid_w": 43,
+ "grid_h": 50,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 60.0,
+ "lat_top": 71.0,
+ "lat_bot": 34.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss............",
+  "......................ssssssss.............",
+  ".....................sssssssssssss.........",
+  "...................sssssssssssssssss...ss..",
+  "...................sssssssssssssssssss..ss.",
+  "..................ssssssssssssssssssss..s.s",
+  "..................sssssssssssssss..ss.sssss",
+  ".................sssssss..sssssss....ssssss",
+  "................ssssssss..ssssssss.ssssssss",
+  "...............mmmmgjgg.jgggjggggjgggggjggj",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjj",
+  "............ggmjjmjmj..gjgjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj...gj..jjjjjjjjjjjjjj",
+  "............ggggjjjjj.....g.jjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjj",
+  "....gg..........gjjg.....jjjjjjjjjjjjjjjjjj",
+  "....ggg........g.gggg...j.jjjjjjjjjjjjgjjjg",
+  "....gg........gg.ggg...gjggjgjjjgjjjgggjgjj",
+  "....ggg.......gg.gg.....ggggggggggggggggggg",
+  "...gggg.......g.g......gggggggggggggggggggg",
+  "..gg..gg.......g.g..ggggggggggggggggggggggg",
+  ".ggg..gg.....gggggggggggggggggggggggggggggg",
+  "..gg.ggggg..ggggggggggggjgjjjjjjggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjgggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjgggggggggggg",
+  "....ggg..gggggggggggggggggggggggggggggggggg",
+  ".........gggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmmmgggggggggggggggg",
+  ".....ggggggggggggggggggggmmgggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmgggggggggggggggg",
+  ".......ggggggmmmmmmgggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.gg..gggggggg",
+  "........gggggmmmmmgggggggggggg..gg.gggggggg",
+  ".......ggggggmmmm..ggmmgggggg...m..gggggggg",
+  ".......ggggggg.ggg..mmmmggggg........ggmgmm",
+  "..ggggggggg.g..ggm..mmmggggg.........mmmmmm",
+  "..gggggmmmm....gggm...mgggggg.........mmmmm",
+  ".ggggggggg....g..mgg..mgmmmg...ggg....mmmmg",
+  "..gggggggg....g...ggg.ggmmmggggggggggmgmggm",
+  "..gggggg......g....gg.ggg..gggggggggmmmmggg",
+  "..ggggggg.....gg....g..gg..ggggggggggmmmggg",
+  ".ggggggg...........g...gg..gggggggggmgmgggg",
+  "..gggggg..........gg....gg..ggmmmmmgggggggg",
+  "..ggggg..........gg....gg...ggmmmmmgggggggg",
+  "....gg...ggggggg........g....gggggggggggggg",
+  ".....g..gggggggg..................dggggggmg",
+  "....ggggggggggggg.........g.....g.mdddggggm",
+  "...mmmmmmmgggggg..................ddddggggm"
+ ],
+ "nations": [
+  {
+   "name": "Coalition Army",
+   "capital": "Brussels",
+   "x": 11,
+   "y": 27,
+   "seeds": []
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Paris",
+   "x": 9,
+   "y": 29,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........0000............................",
+  ".........00000.............................",
+  ".........111000............................",
+  ".......1111000.............................",
+  ".....0001111000............................",
+  ".....0011110...............................",
+  ".......011110..............................",
+  ".......00000...............................",
+  "........0000000............................",
+  ".......0000000.............................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "..........................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx.......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx..........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx.........xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 7,
+ "story_campaign": "coalition",
+ "extras": [
+  {
+   "nation": "Mercenaries",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     48.86,
+     2.35
+    ]
+   },
+   "tag": "vault"
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     48.86,
+     2.35
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "near": [
+     48.86,
+     2.35
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     47.9,
+     1.91
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "near": [
+     50.85,
+     4.35
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     50.85,
+     4.35
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     45.76,
+     4.84
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Bomber Jet",
+   "count": 1,
+   "at": {
+    "near": [
+     50.85,
+     4.35
+    ]
+   },
+   "turn": 4
+  }
+ ],
+ "setup": {
+  "Mercenaries": {
+   "max_hp": 120,
+   "money": 150,
+   "influence": 80
+  }
+ },
+ "forces": {
+  "title": "The Vault",
+  "lines": [
+   "Moreau's Mercenaries are the best that stolen money can buy: [150 Money] in the bank, armour in Paris, guns at Orleans.",
+   "You are on both sides of him: Brussels in the north, Lyon in the south. Attack from two directions and he has to choose.",
+   "Take [Paris] before he has emptied it. Your [Howitzers] fire four shots a turn at 8 hexes."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take back Paris",
+    "cities": [
+     {
+      "name": "Paris",
+      "hex": [
+       9,
+       29
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 20,
+    "rule": "Finish within 20 rounds",
+    "text": "The Minister sailed from Rouen with the gold reserve."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "destroy",
+    "text": "Crack the vault (the Corporation in Paris)",
+    "tag": "vault",
+    "id": "bonus_destroy_vault",
+    "reward": {
+     "influence": 40
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "moreau",
+      "Commander! What does she pay you? I ask purely as an economist."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 8
+    },
+    "radio": [
+     [
+      "moreau",
+      "The Seine bridges are mined, naturally. I had a consultant."
+     ]
+    ],
+    "do": [
+     {
+      "strike": {
+       "by": "Mercenaries",
+       "card": "Missile",
+       "near": [
+        49.26,
+        4.03
+       ]
+      }
+     }
+    ],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Coalition Army": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Mercenaries": {
+    "ban": [
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": [
+   "Bomber Jet"
+  ]
+ }
+}

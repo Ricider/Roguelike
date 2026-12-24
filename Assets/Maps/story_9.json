@@ -1,0 +1,409 @@
+{
+ "id": "story_9",
+ "name": "The Fall of Brussels",
+ "blurb": "Finish the Coalition, from the Rhine to the sea.",
+ "grid_w": 43,
+ "grid_h": 50,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 60.0,
+ "lat_top": 71.0,
+ "lat_bot": 34.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss............",
+  "......................ssssssss.............",
+  ".....................sssssssssssss.........",
+  "...................sssssssssssssssss...ss..",
+  "...................sssssssssssssssssss..ss.",
+  "..................ssssssssssssssssssss..s.s",
+  "..................sssssssssssssss..ss.sssss",
+  ".................sssssss..sssssss....ssssss",
+  "................ssssssss..ssssssss.ssssssss",
+  "...............mmmmgjgg.jgggjggggjgggggjggj",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjj",
+  "............ggmjjmjmj..gjgjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj...gj..jjjjjjjjjjjjjj",
+  "............ggggjjjjj.....g.jjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjj",
+  "....gg..........gjjg.....jjjjjjjjjjjjjjjjjj",
+  "....ggg........g.gggg...j.jjjjjjjjjjjjgjjjg",
+  "....gg........gg.ggg...gjggjgjjjgjjjgggjgjj",
+  "....ggg.......gg.gg.....ggggggggggggggggggg",
+  "...gggg.......g.g......gggggggggggggggggggg",
+  "..gg..gg.......g.g..ggggggggggggggggggggggg",
+  ".ggg..gg.....gggggggggggggggggggggggggggggg",
+  "..gg.ggggg..ggggggggggggjgjjjjjjggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjgggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjgggggggggggg",
+  "....ggg..gggggggggggggggggggggggggggggggggg",
+  ".........gggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmmmgggggggggggggggg",
+  ".....ggggggggggggggggggggmmgggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmgggggggggggggggg",
+  ".......ggggggmmmmmmgggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.gg..gggggggg",
+  "........gggggmmmmmgggggggggggg..gg.gggggggg",
+  ".......ggggggmmmm..ggmmgggggg...m..gggggggg",
+  ".......ggggggg.ggg..mmmmggggg........ggmgmm",
+  "..ggggggggg.g..ggm..mmmggggg.........mmmmmm",
+  "..gggggmmmm....gggm...mgggggg.........mmmmm",
+  ".ggggggggg....g..mgg..mgmmmg...ggg....mmmmg",
+  "..gggggggg....g...ggg.ggmmmggggggggggmgmggm",
+  "..gggggg......g....gg.ggg..gggggggggmmmmggg",
+  "..ggggggg.....gg....g..gg..ggggggggggmmmggg",
+  ".ggggggg...........g...gg..gggggggggmgmgggg",
+  "..gggggg..........gg....gg..ggmmmmmgggggggg",
+  "..ggggg..........gg....gg...ggmmmmmgggggggg",
+  "....gg...ggggggg........g....gggggggggggggg",
+  ".....g..gggggggg..................dggggggmg",
+  "....ggggggggggggg.........g.....g.mdddggggm",
+  "...mmmmmmmgggggg..................ddddggggm"
+ ],
+ "nations": [
+  {
+   "name": "State Troops",
+   "capital": "Berlin",
+   "x": 17,
+   "y": 25,
+   "seeds": []
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Brussels",
+   "x": 11,
+   "y": 27,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...............0.0.........................",
+  ".............100000........................",
+  "............11100000.......................",
+  "...........11100000........................",
+  "...........111100000.......................",
+  ".........1111100000........................",
+  "..........1111100000.......................",
+  ".......111111100000........................",
+  ".....111111111100000.......................",
+  ".....1111111....000........................",
+  ".......111111...0000.......................",
+  ".......11111....000........................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "..........................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx..........xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx..............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx...............xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx.......xxxx...xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx........xxx....xxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx.......xxxx...xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 9,
+ "story_campaign": "state",
+ "extras": [
+  {
+   "nation": "Coalition Army",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     48.86,
+     2.35
+    ]
+   },
+   "id": "paris"
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "next_to": "paris"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Corporation",
+   "count": 1,
+   "at": {
+    "near": [
+     50.85,
+     4.35
+    ]
+   },
+   "id": "brux"
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Interceptor",
+   "count": 2,
+   "at": {
+    "next_to": "brux"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     48.86,
+     2.35
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Bomber Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     50.85,
+     4.35
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "near": [
+     48.86,
+     2.35
+    ]
+   },
+   "turn": 6
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Anti Aircraft",
+   "count": 3,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Special Ops",
+   "count": 3,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Factory",
+   "count": 2,
+   "at": {
+    "near": [
+     52.52,
+     13.4
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "State Troops": {
+   "influence": 130,
+   "max_hp": 260,
+   "money": 100
+  },
+  "Coalition Army": {
+   "max_hp": 80,
+   "influence": 50
+  }
+ },
+ "forces": {
+  "title": "The Rhine",
+  "lines": [
+   "Brandt fights from the air now: [Fighter Jets] already, [Bomber Jets] in round 4. Your [Anti Aircraft] guns deal triple damage to anything that flies. Keep them with the army, not behind it.",
+   "Your [Missiles] fly from a [Barracks], up to 6 hexes: enough to open a Wall or finish an Interceptor.",
+   "She will not run. Every collapse pushes her back towards the sea until there is no more land to fall back on."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "conquer",
+    "text": "Conquer the Coalition's last land",
+    "id": "conquer_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Brussels quickly",
+    "cities": [
+     {
+      "name": "Brussels",
+      "hex": [
+       11,
+       27
+      ]
+     }
+    ],
+    "id": "bonus_brussels",
+    "reward": {
+     "influence": 50
+    },
+    "by": 12
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "collapse": "Coalition Army",
+     "n": 1
+    },
+    "radio": [
+     [
+      "brandt",
+      "The bridges are down, all eleven. It will cost you a week to rebuild them. I needed a week."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "Coalition Army",
+     "n": 3
+    },
+    "radio": [
+     [
+      "moreau",
+      "Commander! Minister Moreau. I have always admired your people. If there is a position open in your trade ministry..."
+     ],
+     [
+      "brandt",
+      "Get off this channel, Lucien."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}

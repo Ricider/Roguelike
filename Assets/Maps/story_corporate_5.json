@@ -1,0 +1,360 @@
+{
+ "id": "story_corporate_5",
+ "name": "Hostile Contractors",
+ "blurb": "The Corporate Troops' own Mercenaries seize the Gulf Coast.",
+ "grid_w": 60,
+ "grid_h": 46,
+ "wraps": false,
+ "lon0": -170.0,
+ "lon_span": 120.0,
+ "lat_top": 72.0,
+ "lat_bot": 14.0,
+ "americas_split": false,
+ "rows": [
+  ".......................ss.sssssss..s.ss.sssssssss.........ss",
+  "...sssssssss.......ss..s..ssssssss..sss..ssssssssss......sss",
+  "..ssssssssssssssssssssssssssssssss..s.sss.ss...ssss........s",
+  "..ssssssssssssssssssssssssssssssssssssssssss..s.ssss......ss",
+  "..s.sssssssssssssssssssssssssssssssssssssss.....ssssss....ss",
+  ".ssssssssssssssssssssssssssssssssssssssssss..ssssss.s.....ss",
+  "....ggggmmgmmmgmmmmmmggggggggggggggggggg..ggg....gggg......s",
+  "..gggggmmmmmggmmmmmmggggggggggggggggggg..........gg........s",
+  "..ggggggmmmmmmgmmmmmmggggggggggggggggg........gggg..........",
+  "..gggggggg..ggmmmmmmmgggggggggggggggg.........gggg..........",
+  "....gggg........mmgmmggggggggggggggggg........ggggg.g.......",
+  ".....ggg..........ggggggggggggggggggggg.......gggggggg......",
+  "....gg.............ggggggggggggggggggjjjj......jjjjjjj......",
+  "..gg...............gggggmgmmmgggggjjjjjjjjj..jjjjjjjjggg....",
+  "..................g.ggggmmmmgmmmgggjjgjjjjjj.jjjjjjjjgggg...",
+  "....................ggggmggmmmmgggjjgjjjjjjj.jjjjjgjjjggg...",
+  ".....................ggggmmmmmmggggjjjjjjjjjjjjjjjjjjjggg...",
+  ".....................ggggmmmmmggggjjgjjjjjjjjjjjjjj.j..g....",
+  "......................jjgmmmmmmggggjgjgjjjgjgjgjjjjgj..ggg..",
+  "......................jjmmmmmmmggggggggggggggggggggg....gg..",
+  ".......................jmmmmmmggggggggggggggggggggggg.g.....",
+  "......................jjgmmmmmmgggggggggggggggggggg.gg......",
+  ".......................jgmmmmmmmgggggggggggggggggg..........",
+  "......................jggmmmmmggggggggggggggggggg...........",
+  ".......................gmgmmmmmmgggggggggggmmmggg...........",
+  "......................gggmmmmmmggggggggggggmmgg.............",
+  ".......................gggmmmmmggggggggggggmmmmg............",
+  ".......................gmmgmmmmgggggggggggggmgg.............",
+  "........................mmmmgmmmdggggggggggmmmm.............",
+  "........................ggdddddddggggggggggggg..............",
+  "..........................ddddddgdgggggggggggg..............",
+  "..........................dddddddggggggggggg................",
+  "...........................dddddddgggggggggg................",
+  "............................ddddgggggggg..gg................",
+  ".............................ddddgggg......gg...............",
+  "...........................g.ddmmgmg.......g................",
+  "..............................gmmmmg........g...............",
+  "............................g.gmmmmg........g...............",
+  "................................mmmm.........g..............",
+  "................................mmmg........gg..............",
+  "................................mmmm....gg....g.............",
+  "......g.........................mggg...gg.....g.g...........",
+  ".................................mgmggggg.....gggggg........",
+  "..................................ggggjgj...................",
+  "....................................g.ggj.j.................",
+  "......................................jjjjj................."
+ ],
+ "nations": [
+  {
+   "name": "Corporate Troops",
+   "capital": "Atlanta",
+   "x": 42,
+   "y": 30,
+   "seeds": []
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Houston",
+   "x": 36,
+   "y": 33,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  ".............................0000000000000000...............",
+  "..............................000000000000000...............",
+  ".............................0000000000000000...............",
+  "..............................000111111000000...............",
+  ".............................0000111111000000...............",
+  "..............................000111111000000...............",
+  ".............................001111111100000................",
+  "..............................00111111100000................",
+  ".............................00111111110..00................",
+  "...................................11.......................",
+  "..................................11........................",
+  "...................................1........................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................"
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx......xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx......xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx......xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 5,
+ "story_campaign": "corporate",
+ "extras": [
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     29.9,
+     -95.37
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     29.9,
+     -95.37
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     29.9,
+     -95.37
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Factory",
+   "count": 2,
+   "at": {
+    "near": [
+     33.75,
+     -84.39
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Wall",
+   "count": 2,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     33.75,
+     -84.39
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "near": [
+     33.75,
+     -84.39
+    ]
+   },
+   "turn": 3
+  }
+ ],
+ "setup": {
+  "Mercenaries": {
+   "max_hp": 70,
+   "money": 80
+  }
+ },
+ "forces": {
+  "title": "Hostile Contractors",
+  "lines": [
+   "The Mercenaries walked off with your own kit: [Tanks], [Artilery] and an [Interceptor] in Houston, and [80 Money] in the bank. Their first turns will hurt.",
+   "But nobody pays them any more. They have only [70 HP], and that Interceptor burns 6 Money every time it blocks.",
+   "Your two [Factories] pay out every turn. Hold behind your [Walls], let your [Howitzers] arrive in round 3, and outlast them."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "conquer",
+    "text": "Retake the Gulf Coast from the Mercenaries",
+    "id": "conquer_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Houston before they can pack",
+    "cities": [
+     {
+      "name": "Houston",
+      "hex": [
+       36,
+       33
+      ]
+     }
+    ],
+    "id": "bonus_houston",
+    "reward": {
+     "influence": 40
+    },
+    "by": 10
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 2
+    },
+    "radio": [
+     [
+      "crow",
+      "By the way, Director, the New Orleans garrison is mine as well. They voted. It was very moving."
+     ]
+    ],
+    "do": [
+     {
+      "defect": {
+       "from": "Corporate Troops",
+       "to": "Mercenaries",
+       "near": [
+        30.2,
+        -90.07
+       ],
+       "radius": 2
+      }
+     }
+    ],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "Mercenaries",
+     "n": 1
+    },
+    "radio": [
+     [
+      "penny",
+      "Captain, that skirmish cost us nine hundred and forty. Can we lose more cheaply?"
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Corporate Troops": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Mercenaries": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": [
+   "Airport",
+   "Fighter Jet"
+  ]
+ }
+}

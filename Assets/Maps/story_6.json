@@ -1,0 +1,388 @@
+{
+ "id": "story_6",
+ "name": "The Passes",
+ "blurb": "The Horde comes through the Caucasus, and it has brought something new.",
+ "grid_w": 53,
+ "grid_h": 38,
+ "wraps": false,
+ "lon0": 8.0,
+ "lon_span": 40.0,
+ "lat_top": 47.0,
+ "lat_bot": 27.0,
+ "americas_split": false,
+ "rows": [
+  "mmmmmmmggggggggggggggggggggggggggggggg..ggggggggggggg",
+  "mmmmmmggggggggggggggggggggggg...ggg....gggggggggggggg",
+  "mmmmmmmmggggggggggggggggggggg....ggg...gggggggggggggg",
+  "mmmmm..ggggggggggggggggggggg....ggggg.ggggggggggggggg",
+  "mmmmmm...ggmmgmmgggggggggggg......m....gggggggggggggg",
+  ".mmmgm...ggmmmmmggggggggggg.............ggggggggggggg",
+  "...gggm...gmmmmmmgggggggggg...............mgmmmmmgmmm",
+  "...gggm.....mmmmmggggggggg................mmmmmmmmmmg",
+  ".gggggmmm....mmmmggggggggg..................mmmmmmmmg",
+  "gg..ggmmm.....mmmgmmmmmggg.......ggg........mmmmmmmmg",
+  ".g....ggggg....ggggmmmmmgggg...ggggggg......mmmmgmmgg",
+  "g......ggggg..ggggmmmmmggg.ggggggggggggggmmmgmggggggg",
+  "gg.......ggggg.gggggg...ggggggggggggggggggmmmmmmggggg",
+  "gg.......gg....gggg.....gggggggggggggggggmmmmmggggggg",
+  "gg........gg....gggg....ggggggggggggggggggmmmmmmggggg",
+  "..........g.....gggg....gggggggggggggggggmmmmgmgggggg",
+  ".........gg......gggg...gggggmmgmmmmmmggggggggggggggg",
+  ".....gggg........gggg...gggggmmmmmmmmmggggggggggggggg",
+  ".gg....ggg........gg......gggmmmmmmmmmggggggggggggggg",
+  "ggg.....g.........g......ggggmmmmmmmggggggggggggggggg",
+  "gggg........................gg..ggg..mggggggggggggggg",
+  "ggg.............................g....gddddddgggggggmg",
+  "gggg.................ggg.........gg..mddddddgggggggmg",
+  "ggg.............................g...ggdddddddgggggmmm",
+  "ggg..................................gdddddddgggggmmm",
+  "ggg.................................gdddddddggggggmmm",
+  "ggggg...............................ggdddddddgggggmmm",
+  "gggggggg........ggg................ggddddddgdgggggmmm",
+  "gggddgdggg......gdgggd.............gggdddddddgggggmmm",
+  "gdggdgdgdd.....gdddggddgd....gd...gggdggggdddggggggmm",
+  "ddddddddddddd...ddddggddgddgddddggdddgdgggggdggdgdmmm",
+  "ddgdgdddgdddddgddddddddgddddddggdddgdddgdddddgddddgmm",
+  "dddddddddddgddddddddgddddddddggddgdddddddgdgdddgddgmm",
+  "dddddddddddddddgdgdddgdddddggdddgggdddddddddddddddmmm",
+  "dddddddddddddddddddddddddddggdgdggggdgdddgdddgdddgddd",
+  "ddddddddddddddddddddddddddgddgggdgddgddgddddddddddddd",
+  "ddddddddddddddddddddddgdddddddddggg.ddddddddddddddddd",
+  "dddddddddddddddddddddddgdgdgddgdd...ddddddddddddddddd"
+ ],
+ "nations": [
+  {
+   "name": "State Troops",
+   "capital": "Trabzon",
+   "x": 41,
+   "y": 11,
+   "seeds": []
+  },
+  {
+   "name": "Horde",
+   "capital": "Grozny",
+   "x": 49,
+   "y": 7,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  ".....................................1..1111111111111",
+  ".......................................11111111111111",
+  ".......................................11111111111111",
+  "......................................111111111111111",
+  ".......................................11111111111111",
+  "........................................1111111111111",
+  "..........................................11111111111",
+  "..........................................11111111111",
+  "............................................111111111",
+  "............................................000000000",
+  ".....................................0......000000000",
+  ".....................................0000000000000000",
+  ".....................................0000000000000000",
+  ".....................................0000000000000000",
+  ".....................................0000000000000000",
+  ".....................................0000000000000000",
+  ".....................................0000000000000000",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  "....................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 6,
+ "story_campaign": "state",
+ "extras": [
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     43.32,
+     45.7
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "near": [
+     43.32,
+     45.7
+    ]
+   },
+   "turn": 7
+  },
+  {
+   "nation": "State Troops",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Artilery",
+   "count": 3,
+   "at": {
+    "near": [
+     40.6,
+     43.1
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "near": [
+     40.6,
+     43.1
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     41.0,
+     39.72
+    ]
+   },
+   "turn": 5
+  }
+ ],
+ "setup": {
+  "Horde": {
+   "influence": 80,
+   "max_hp": 160
+  }
+ },
+ "forces": {
+  "title": "A Queue of Tanks",
+  "lines": [
+   "You are outnumbered about three to one. The ground is on your side: ground units on [Mountains] take 2 less from every ground hit, and nothing can be built up there, so the Horde cannot fortify behind you.",
+   "Your [Artilery] picks the closest enemy nation within 8 hexes and hits a random target. Keep it well back, near its [Barracks].",
+   "Give ground if you must, but hold [Trabzon] and [Kars]."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "survive",
+    "text": "Hold the passes for 9 rounds",
+    "n": 9,
+    "id": "survive_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "keep",
+    "cities": [
+     {
+      "name": "Trabzon",
+      "hex": [
+       41,
+       11
+      ]
+     },
+     {
+      "name": "Kars",
+      "hex": [
+       46,
+       12
+      ]
+     }
+    ],
+    "text": "The passes are lost, and the road to the Bosporus is open.",
+    "rule": "Do not lose Trabzon or Kars"
+   },
+   {
+    "type": "collapses",
+    "n": 4,
+    "text": "Your army has collapsed once too often.",
+    "rule": "Do not collapse 4 times"
+   }
+  ],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break the Horde once",
+    "nation": "Horde",
+    "n": 1,
+    "id": "bonus_break_horde",
+    "reward": {
+     "influence": 50
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "voss",
+      "You fight well. It is annoying. The Khan has sent me a present to speed things up. I am told to stand far away from it."
+     ],
+     [
+      "aydar",
+      "Commander, his units are pulling back from Tbilisi. All of them. Why would they do that?"
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 5
+    },
+    "radio": [
+     [
+      "aydar",
+      "Flash over Tbilisi! That was no artillery. Get everyone out of the ash: whoever stands in it burns a little every turn."
+     ],
+     [
+      "bekir",
+      "What was that? Major? What was THAT?"
+     ]
+    ],
+    "do": [
+     {
+      "strike": {
+       "by": "Horde",
+       "card": "Nuke",
+       "near": [
+        41.72,
+        44.79
+       ]
+      }
+     }
+    ],
+    "id": "e1"
+   },
+   {
+    "when": {
+     "turn": 8
+    },
+    "radio": [
+     [
+      "tufan",
+      "Column from Cairo's a day out, Commander. They're singing. It's awful. Hold on."
+     ]
+    ],
+    "do": [],
+    "id": "e2"
+   }
+  ],
+  "decks": {
+   "State Troops": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   },
+   "Horde": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

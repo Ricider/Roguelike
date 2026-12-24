@@ -1,0 +1,486 @@
+{
+ "id": "story_peacekeepers_4",
+ "name": "Islands of the Lost",
+ "blurb": "Gun-runners in the islands: three warehouses, a lot of water.",
+ "grid_w": 52,
+ "grid_h": 64,
+ "wraps": false,
+ "lon0": 92.0,
+ "lon_span": 63.0,
+ "lat_top": 24.0,
+ "lat_bot": -44.0,
+ "americas_split": false,
+ "rows": [
+  "ggggmmggggggggggggggg..g............................",
+  "ggggmggggggggggggg..................................",
+  "ggggmmgggmggg.gg....................................",
+  "ggggmggggmm...g.....................................",
+  ".ggjmmgjjmm...j.....................................",
+  ".gjjmjjjjmm............j............................",
+  "..jgmmjjjmmmj..........jj...........................",
+  "..g.mggjjmmjj.........jj............................",
+  ".....jjjjjjjjj.........g............................",
+  ".....gjjjjjjjj.........jj...........................",
+  "g....jjjjjjjjj..........j...........................",
+  ".....j..jjjjjj..........j...........................",
+  ".....j...jjjj............j..........................",
+  ".....j....j..........j...j..........................",
+  ".....jj..................j.j........................",
+  ".....gj.................j.jj........................",
+  ".......j............j..jjjjj........................",
+  "..j...gjj..........jjjj.............................",
+  "...jj..jgj........jjjj..............................",
+  "....jj.jj........jjj................................",
+  ".....jjjjg......jjjjjj..............................",
+  ".....jjj.....jjjjjjjjjjj..j..j......................",
+  "......mmjj....jjjjjjj...............................",
+  "......mjjg....jjjjjj..j.j.......jj..................",
+  ".......mjjjj...jjjjjjjjjjjjjjjjjjjj.jjj.............",
+  ".......jjgj.j...jjjj..jjj....jj..jjjjjjjg...........",
+  ".........jjj...........jj..........jjmmmmmmm........",
+  ".........jj...........j..............mmmmmmg...gg...",
+  "...........jjg........................mmjmmmmg.j...g",
+  "...........jjjjgj.....................ggggjjj.......",
+  ".................jjjggjjgjj.j..........gggj..g......",
+  "......................j..jgg.................gj.....",
+  "............................gg......................",
+  ".............................ggj.j.......j..........",
+  "...............................jjjjjg....g..........",
+  "...............................jjgjj....gj..........",
+  "...........................ggggggggg.....jjj........",
+  "..........................ggggggggggg...gjjj........",
+  ".........................gggggggggggggg.gjjj........",
+  "........................gggggggggggggggggjgg........",
+  "........................dddddgddddddddgddgggg.......",
+  ".....................dgdddddgddddgddddgddggggg......",
+  "....................ggddgdddddddddddddggdgggggg.....",
+  "..................gggdddgddddddddddddgdgdgggggg.....",
+  "..................gggdgdgddddddddddddddgdgggggggg...",
+  ".................gggggdddddddddddddddddddgggggggg...",
+  "..................gggdgdddddddddddddddddgggggggggg..",
+  ".................gggggdgdddddddddddddgddgggggggggg..",
+  "..................ggggddddddddddddddddgddgggggggggg.",
+  "..................ggggdddddddddddddddddddgggggmmgg..",
+  "...................ggdgddddgdddddddddddddggggggmmgg.",
+  "...................ggddddddggdddddgdgddddgggggmmgg..",
+  "...................gggddgdddddg..ddgggdgdggggggmmg..",
+  "...................gggggggg.......ggggggggggggmmm...",
+  "...................ggggg.g..........gggggggggggmm...",
+  "...................gg.................ggggggggmm....",
+  ".......................................gggggggmm....",
+  ".......................................ggggggggg....",
+  "........................................gggggg......",
+  "....................................................",
+  "....................................................",
+  "...........................................jjg......",
+  "............................................jg......",
+  "............................................j......."
+ ],
+ "nations": [
+  {
+   "name": "Peace Keepers",
+   "capital": "Kuching",
+   "x": 15,
+   "y": 21,
+   "seeds": [
+    {
+     "city": "Taiwan",
+     "x": 23,
+     "y": 0
+    },
+    {
+     "city": "Hainan",
+     "x": 14,
+     "y": 4
+    },
+    {
+     "city": "Palawan",
+     "x": 21,
+     "y": 13
+    },
+    {
+     "city": "Andamans",
+     "x": 0,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Balikpapan",
+   "x": 19,
+   "y": 23,
+   "seeds": [
+    {
+     "city": "Halmahera",
+     "x": 29,
+     "y": 21
+    },
+    {
+     "city": "Tasmania",
+     "x": 45,
+     "y": 62
+    },
+    {
+     "city": "Bougainville",
+     "x": 51,
+     "y": 28
+    },
+    {
+     "city": "New Britain",
+     "x": 47,
+     "y": 27
+    }
+   ]
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "........................1.11........................",
+  "....................1..11111........................",
+  "...................1111.............................",
+  "..................0111..............................",
+  ".................001................................",
+  "................000111..............................",
+  ".............00000011111..1.........................",
+  "..............0000011...............................",
+  "..............000001..1.1...........................",
+  "...............1111111111111........................",
+  "............1...1111..111...........................",
+  ".......................11...........................",
+  "......................1.............................",
+  ".............1......................................",
+  "............11111...................................",
+  ".................1111111111.........................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "....................................................",
+  "...................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxx................xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxx...............xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 4,
+ "story_campaign": "peacekeepers",
+ "extras": [
+  {
+   "nation": "Mercenaries",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     -1.0,
+     116.5
+    ]
+   },
+   "hp": 15,
+   "tag": "store"
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     -4.5,
+     119.8
+    ]
+   },
+   "hp": 15,
+   "tag": "store"
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Factory",
+   "count": 1,
+   "at": {
+    "near": [
+     7.2,
+     125.4
+    ]
+   },
+   "hp": 15,
+   "tag": "store"
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "random": true
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 1,
+   "at": {
+    "near": [
+     -1.0,
+     116.5
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Anti Aircraft",
+   "count": 1,
+   "at": {
+    "near": [
+     -4.5,
+     119.8
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     1.5,
+     110.8
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Drone",
+   "count": 4,
+   "at": {
+    "near": [
+     1.5,
+     110.8
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "near": [
+     1.5,
+     110.8
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     1.5,
+     110.8
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Engineer",
+   "count": 1,
+   "at": {
+    "near": [
+     1.5,
+     110.8
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "Mercenaries": {
+   "max_hp": 60,
+   "money": 20,
+   "influence": 10
+  },
+  "Peace Keepers": {
+   "influence": 130,
+   "max_hp": 170
+  }
+ },
+ "forces": {
+  "title": "Four Umbrellas",
+  "lines": [
+   "Three [Factories], marked in red: one on this island at [Balikpapan], one across the strait at [Makassar], one far to the north-east at [Davao].",
+   "[Drones] fly 6 hexes a turn over anything. [Fighter Jets] hit harder, but need an [Airport] within 6 hexes: an [Engineer] who has crossed the water can build the next one.",
+   "Ground units cross by [boat]. Take your time planning, and none at all crossing."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "destroy",
+    "text": "Destroy the three warehouses",
+    "tag": "store",
+    "id": "destroy_store"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 30,
+    "rule": "Finish within 30 rounds",
+    "text": "The warehouses were empty, and so was the trail."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "destroy",
+    "text": "Finish before the monsoon",
+    "tag": "store",
+    "id": "bonus_monsoon",
+    "reward": {
+     "influence": 50
+    },
+    "by": 15
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 4
+    },
+    "radio": [
+     [
+      "penny",
+      "Penny Ledger, Mercenaries, island branch. Could you sign for the damage? It's for our insurance."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Peace Keepers": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   },
+   "Mercenaries": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   }
+  },
+  "unlocks": [
+   "Airport",
+   "Fighter Jet"
+  ]
+ }
+}

@@ -1,157 +1,175 @@
 {
  "id": "story_corporate_2",
- "name": "The Cold Rush",
- "blurb": "Oil under the tundra, and the Horde already camped on it.",
- "grid_w": 57,
- "grid_h": 40,
+ "name": "The Canal Clause",
+ "blurb": "All of Mexico, down to the last lock gate.",
+ "grid_w": 60,
+ "grid_h": 46,
  "wraps": false,
- "lon0": 145.0,
- "lon_span": 75.0,
+ "lon0": -170.0,
+ "lon_span": 120.0,
  "lat_top": 72.0,
- "lat_bot": 50.0,
+ "lat_bot": 14.0,
  "americas_split": false,
  "rows": [
-  "ssss.....................................................",
-  "sssss....................sss...............ss............",
-  "sssssssssss..............s...............sssssss.........",
-  "sssssssssss.............s..............sssssssssssssss...",
-  "ssssssssssssssssss.ssssss..............ssssssssssssssssss",
-  "ssssssssssssssssss.sssssss............sssssssssssssssssss",
-  "ssssssssssssssssssssssssssss.........ssssssssssssssssssss",
-  "sssssssssssssssssssssssssssss........ssssssssssssssssssss",
-  "ssssssssssssssssssssssssssssss.........ssssssssssssssssss",
-  "sssssssssssssssssssssssssssssssss......ssssssssssssssssss",
-  "gggggggggggggggggmgmmmmmmmmmmmmmggg..gg.ggggggggggggggggg",
-  "ggggggggggggggggggmmmmmmmg.mmmmgg.ggggggggggggggggggggggg",
-  "gggggggggggggggggmmmmmmmmmm..mmm....ggggggggggggggggggggg",
-  "gggggggggggggggggmgmgmmgm.....mg.....gggggggggggggggggggm",
-  "gggggggggggggggggggmmmmmm.......g........gggggggggggggggg",
-  "ggggggggggggggggggggggggg.......gg.....ggjjjggmmmmmmmmjjm",
-  "gggggggggggggggggggggggggg............ggggjjjjmmmmmmmmjjg",
-  "gggggggggggggggggggggggg.g...........ggggjjjjjjmmmmmmmjgm",
-  "ggggggggggggggggggggggg..............ggggggjjjjmmmmmmmmjg",
-  "gggggggg...g..ggggggg................ggggjjjjjmjjmmmmmjgm",
-  "gggggggg...g.ggggggg.................gggggjjjjjjjjj.jjgjg",
-  "ggggggg.....ggggg.g.................g.gggjjjjjj.jj...jjgm",
-  "ggggjjj.....jj..........................ggjjjjj.jj......g",
-  "....jjj....jj...........................ggjjjj...........",
-  "...........jg.............................j.jjg..........",
-  ".........jjjg..............................gg............",
-  ".........mmjjj.............................ggggg.........",
-  "........jjmjj.............................gg.............",
-  "........jmmmjg............................g..............",
-  ".......jjmmm............................gg...............",
-  "........jmmmg..........................gg................",
-  ".......ggmmm..........................g..................",
-  "........gmmm.............................................",
-  "........gmm..............................................",
-  "........ggm..............................................",
-  "........gm...............................................",
-  "........gg...............................................",
-  "........g................................................",
-  ".........................................................",
-  "........................................................."
+  ".......................ss.sssssss..s.ss.sssssssss.........ss",
+  "...sssssssss.......ss..s..ssssssss..sss..ssssssssss......sss",
+  "..ssssssssssssssssssssssssssssssss..s.sss.ss...ssss........s",
+  "..ssssssssssssssssssssssssssssssssssssssssss..s.ssss......ss",
+  "..s.sssssssssssssssssssssssssssssssssssssss.....ssssss....ss",
+  ".ssssssssssssssssssssssssssssssssssssssssss..ssssss.s.....ss",
+  "....ggggmmgmmmgmmmmmmggggggggggggggggggg..ggg....gggg......s",
+  "..gggggmmmmmggmmmmmmggggggggggggggggggg..........gg........s",
+  "..ggggggmmmmmmgmmmmmmggggggggggggggggg........gggg..........",
+  "..gggggggg..ggmmmmmmmgggggggggggggggg.........gggg..........",
+  "....gggg........mmgmmggggggggggggggggg........ggggg.g.......",
+  ".....ggg..........ggggggggggggggggggggg.......gggggggg......",
+  "....gg.............ggggggggggggggggggjjjj......jjjjjjj......",
+  "..gg...............gggggmgmmmgggggjjjjjjjjj..jjjjjjjjggg....",
+  "..................g.ggggmmmmgmmmgggjjgjjjjjj.jjjjjjjjgggg...",
+  "....................ggggmggmmmmgggjjgjjjjjjj.jjjjjgjjjggg...",
+  ".....................ggggmmmmmmggggjjjjjjjjjjjjjjjjjjjggg...",
+  ".....................ggggmmmmmggggjjgjjjjjjjjjjjjjj.j..g....",
+  "......................jjgmmmmmmggggjgjgjjjgjgjgjjjjgj..ggg..",
+  "......................jjmmmmmmmggggggggggggggggggggg....gg..",
+  ".......................jmmmmmmggggggggggggggggggggggg.g.....",
+  "......................jjgmmmmmmgggggggggggggggggggg.gg......",
+  ".......................jgmmmmmmmgggggggggggggggggg..........",
+  "......................jggmmmmmggggggggggggggggggg...........",
+  ".......................gmgmmmmmmgggggggggggmmmggg...........",
+  "......................gggmmmmmmggggggggggggmmgg.............",
+  ".......................gggmmmmmggggggggggggmmmmg............",
+  ".......................gmmgmmmmgggggggggggggmgg.............",
+  "........................mmmmgmmmdggggggggggmmmm.............",
+  "........................ggdddddddggggggggggggg..............",
+  "..........................ddddddgdgggggggggggg..............",
+  "..........................dddddddggggggggggg................",
+  "...........................dddddddgggggggggg................",
+  "............................ddddgggggggg..gg................",
+  ".............................ddddgggg......gg...............",
+  "...........................g.ddmmgmg.......g................",
+  "..............................gmmmmg........g...............",
+  "............................g.gmmmmg........g...............",
+  "................................mmmm.........g..............",
+  "................................mmmg........gg..............",
+  "................................mmmm....gg....g.............",
+  "......g.........................mggg...gg.....g.g...........",
+  ".................................mgmggggg.....gggggg........",
+  "..................................ggggjgj...................",
+  "....................................g.ggj.j.................",
+  "......................................jjjjj................."
  ],
  "nations": [
   {
    "name": "Corporate Troops",
-   "capital": "Anchorage",
-   "x": 48,
-   "y": 19,
+   "capital": "Monterrey",
+   "x": 34,
+   "y": 36,
    "seeds": []
   },
   {
-   "name": "Horde",
-   "capital": "Nome",
-   "x": 37,
-   "y": 13,
+   "name": "Peace Keepers",
+   "capital": "Mexico City",
+   "x": 34,
+   "y": 41,
    "seeds": []
   }
  ],
  "claims": [],
  "start_owner": [
-  ".........................................................",
-  "...........................................10............",
-  ".........................................1110000.........",
-  ".......................................111110000000000...",
-  ".......................................111110000000000000",
-  "......................................1111110000000000000",
-  ".....................................11111110000000000000",
-  ".....................................11111110000000000000",
-  ".......................................111110000000000000",
-  ".......................................111110000000000000",
-  "..................................1..11.11110000000000000",
-  "..................................11111111110000000000000",
-  "....................................111111110000000000000",
-  ".....................................11111110000000000000",
-  ".........................................1110000000000000",
-  ".......................................111110000000000000",
-  "......................................1111110000000000000",
-  ".....................................11111110000000000000",
-  ".....................................11111110000000000000",
-  ".....................................11111110000000000000",
-  ".....................................11111110000000.00000",
-  "....................................1.111111000.00...0000",
-  "........................................1111000.00......0",
-  "........................................111100...........",
-  "..........................................1.000..........",
-  "...........................................10............",
-  "...........................................10000.........",
-  "..........................................11.............",
-  "..........................................1..............",
-  "........................................11...............",
-  ".......................................11................",
-  "......................................1..................",
-  ".........................................................",
-  ".........................................................",
-  ".........................................................",
-  ".........................................................",
-  ".........................................................",
-  ".........................................................",
-  ".........................................................",
-  "........................................................."
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  ".............................00000000111....................",
+  "..............................0000000.......................",
+  ".............................0000000........................",
+  "..............................000000........................",
+  "..............................000000........................",
+  "................................1111........................",
+  "................................1111........................",
+  "................................1111....11..................",
+  "................................1111...11...................",
+  ".................................11111111...................",
+  "..................................1111111...................",
+  "....................................1.111...................",
+  "......................................1111.................."
  ],
  "void": [
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.......................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx............xxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............xxxxxxxxxxxxxxxxxx"
  ],
  "story_chapter": 2,
  "story_campaign": "corporate",
@@ -159,66 +177,176 @@
   {
    "nation": "Corporate Troops",
    "card": "Drone",
-   "count": 3,
-   "at": {
-    "near": [
-     61.22,
-     -149.9
-    ]
-   }
-  },
-  {
-   "nation": "Corporate Troops",
-   "card": "Fighter Jet",
-   "count": 1,
-   "at": {
-    "near": [
-     61.22,
-     -149.9
-    ]
-   }
-  },
-  {
-   "nation": "Corporate Troops",
-   "card": "Special Ops",
-   "count": 2,
-   "at": {
-    "near": [
-     61.22,
-     -149.9
-    ]
-   },
-   "turn": 3
-  },
-  {
-   "nation": "Horde",
-   "card": "Infantry",
    "count": 4,
    "at": {
-    "random": true,
-    "terrain": "mountain"
+    "border": "Peace Keepers"
    }
   },
   {
-   "nation": "Horde",
-   "card": "Anti Aircraft",
+   "nation": "Corporate Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Factory",
    "count": 2,
+   "at": {
+    "near": [
+     25.67,
+     -100.31
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 5,
    "at": {
     "border": "Corporate Troops"
    }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     19.43,
+     -99.13
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "near": [
+     19.43,
+     -99.13
+    ]
+   },
+   "turn": 3
   }
  ],
  "setup": {
-  "Horde": {
-   "max_hp": 80
+  "Corporate Troops": {
+   "influence": 130,
+   "max_hp": 110
+  },
+  "Peace Keepers": {
+   "max_hp": 70,
+   "influence": 30
   }
  },
  "forces": {
-  "title": "Flak Over the Tundra",
+  "title": "The Bid",
   "lines": [
-   "Your strike force flies: [Drones] and a [Fighter Jet] can cross anything and take half damage from troops without Range.",
-   "But the Horde brought [Anti Aircraft] guns: triple damage to flying units, and no dodging. Fly into them and you will lose your air force on turn one.",
-   "The outpost is small ([80 HP]). Use your planes on the Infantry dug into the mountains, and let the [Special Ops] team landing on turn 3 deal with the flak."
+   "The Peace Keepers have brought [Artilery] to Mexico City: 8 hexes of reach. Get close quickly, or stay out of range entirely. The middle is the worst of both.",
+   "Every hex you take pays [2.5 Influence]. A war that pays for itself is the only kind the board approves."
   ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Mexico City, Veracruz and Oaxaca",
+    "cities": [
+     {
+      "name": "Mexico City",
+      "hex": [
+       34,
+       41
+      ]
+     },
+     {
+      "name": "Veracruz",
+      "hex": [
+       36,
+       42
+      ]
+     },
+     {
+      "name": "Oaxaca",
+      "hex": [
+       36,
+       43
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Mexico City ahead of schedule",
+    "cities": [
+     {
+      "name": "Mexico City",
+      "hex": [
+       34,
+       41
+      ]
+     }
+    ],
+    "id": "bonus_mex",
+    "reward": {
+     "influence": 40
+    },
+    "by": 8
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "done": "bonus_mex"
+    },
+    "radio": [
+     [
+      "herald",
+      "Mexico City acquired ahead of schedule. I have moved your parking space four places closer to the door."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Corporate Troops": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": []
  }
 }

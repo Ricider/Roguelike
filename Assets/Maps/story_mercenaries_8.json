@@ -1,0 +1,376 @@
+{
+ "id": "story_mercenaries_8",
+ "name": "Desert Recruiting",
+ "blurb": "Fundamentalist stragglers have dug into the Libyan desert.",
+ "grid_w": 46,
+ "grid_h": 64,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 64.0,
+ "lat_top": 71.0,
+ "lat_bot": 24.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss...............",
+  "......................ssssssss................",
+  ".....................sssssssssssss............",
+  "....................ssssssssssssssss...ss....s",
+  "...................sssssssssssssssssss..ss.sss",
+  "..................ssssssssssssssssssss..s.ssss",
+  "..................sssssssssssssss..ss.ssssssss",
+  ".................sssssss..sssssss....sssssssss",
+  "................ssssssss..ssssssss.sssssssssss",
+  "...............ssssssss.ssssssssssssssssssssss",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjjjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjjjjj",
+  "............ggmmjmjmj..gjgjjjjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj..jgjj.jjjjjjjjjjjjjjjjj",
+  "............ggggjjjjj.......jjjjjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjjjjj",
+  "....gg.......g..gjjg.....jjjjjjjjjjjjjjjjjjjjj",
+  "....ggg..........gggg...g.jjjjjjjjjjjjgjjjgjjj",
+  "....gg........gg.ggg...gjggjgjjjjjjjgggjgjjgjj",
+  "....ggg.......gg.gg.....gggggggggggggggggggggg",
+  "....ggg.......g.g......ggggggggggggggggggggggg",
+  "..ggg.gg.......g....gggggggggggggggggggggggggg",
+  ".ggg..gg.....ggggggggggggggggggggggggggggggggg",
+  "..gg.gggg...ggggggggggggjgjjjjjjgggggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjggggggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjggggggggggggggg",
+  ".....ggggggggggggggggggggggggggggggggggggggggg",
+  ".........ggggggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmgmggggggggggggggggggg",
+  ".....ggggggggggggggggggggmmggggggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmggggggggggggggggggg",
+  ".......ggggggmmmmmmggggggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.ggg.ggggggggggg",
+  "........gggggmmmmmgggggggggggg..gg..gggggggggg",
+  ".......ggggggmmmm..ggmmgggggg...gg.ggggggggggg",
+  ".......gggggggmmmm..mmmmggggg.......gggggggggg",
+  "..ggg.ggggggg..ggm..mmmggggg.........mmmmmmggg",
+  "..gggggmmmm....gggm..mmmggggg.........mmmmmggg",
+  ".ggggggggg....g.gmm...mgmmmg....gg....mmmmgggd",
+  "..gggggggg....g...ggg.ggmmmgg..ggggg..gmmgmggg",
+  "..ggggggg.....g....gg.ggm..g.ggggggggmmmgggggg",
+  "..ggggggg......g....g..gg...gggggggggmmmgggggg",
+  ".ggggggg......g....g...gg..ggggggggggmmggggggg",
+  "..gggggg...........g....gg..ggmggggmgggggggggg",
+  "..gggggg.........gg....gg...ggmmmmmggggggggggg",
+  "....ggg.....ggggg..g....g...ggmmmgmmgggggggggg",
+  "........gggggggg...............g..gggggggggggg",
+  "....gg.gggggggggg.........g.......mdddggggmgmm",
+  "...gmmmmmmgggggg..................ddddggggmmmm",
+  "...mmmmmmmgggggg..................gddddgggmmmm",
+  "..mmmmmmmmggggggg................ggdddgggmmmmm",
+  "..ggmmmmmmggggggggg....gg.........ggdddggggmmm",
+  ".dgmmmmmmmdggdgdgdd...gdgd.......gddddgggmmmmm",
+  ".gdddddddgddgdgddgggg..gdddgdddggddgddddgdmmmm",
+  ".ddddgddddddgdddggdggdddddddggddddgdgddggmmmmm",
+  ".dddddgddggdddgddddddddddddgddddgddggdddddg..g",
+  "dddddddddddddddddddddddddddddggggggdddddddd..d",
+  "dddddddddddddddddddddddddddddgdgg.dddddddddd..",
+  "gddddddddddddddddddddddddgddgdgg..dddddddddd..",
+  "dgdddddddddddddddddddddddddddddgg..dddddddddd.",
+  "dddddddddddddddddddddddddddgddddg.gdddddddddd.",
+  "dddddddddddddddddddddddddddgddddgd.ddddddddddd",
+  "dddddddddddddddddddddddddddddgddgd.dddddddddd."
+ ],
+ "nations": [
+  {
+   "name": "Mercenaries",
+   "capital": "Tripoli",
+   "x": 18,
+   "y": 52,
+   "seeds": []
+  },
+  {
+   "name": "Fundamentalists",
+   "capital": "Sabha",
+   "x": 18,
+   "y": 59,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "..............................................",
+  "...............00.............................",
+  "................000....00.....................",
+  "...............0000...0000....................",
+  "................00000..0000...................",
+  "...............00000000000....................",
+  "................00000000000...................",
+  "...............00000000000....................",
+  "................11111111111...................",
+  "...............11111111111....................",
+  "................11111111111...................",
+  "...............11111111111....................",
+  "................11111111111...................",
+  "...............11111111111...................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 8,
+ "story_campaign": "mercenaries",
+ "extras": [
+  {
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "random": true
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Wall",
+   "count": 2,
+   "at": {
+    "near": [
+     27.04,
+     14.43
+    ]
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Artilery",
+   "count": 1,
+   "at": {
+    "near": [
+     27.04,
+     14.43
+    ]
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "random": true
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "random": true
+   },
+   "turn": 5
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Howitzer",
+   "count": 1,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  }
+ ],
+ "setup": {
+  "Fundamentalists": {
+   "max_hp": 70
+  }
+ },
+ "forces": {
+  "title": "Interviews",
+  "lines": [
+   "The stragglers are [scattered] across the dunes, and more keep wandering in: in round 3 and round 5.",
+   "Your [Rocket Launchers] and [Howitzer] fire four shots a turn at random targets of the nearest enemy: perfect for picking off scattered Infantry.",
+   "They have only [70 HP]. Finish it before they regroup."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "conquer",
+    "text": "Clear the Fezzan",
+    "id": "conquer_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Take Sabha quickly",
+    "cities": [
+     {
+      "name": "Sabha",
+      "hex": [
+       18,
+       59
+      ]
+     }
+    ],
+    "id": "bonus_sabha",
+    "reward": {
+     "influence": 40
+    },
+    "by": 9
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "collapse": "Fundamentalists",
+     "n": 1
+    },
+    "radio": [
+     [
+      "mirel",
+      "Stop shooting, Captain. There are nine hundred of us and forty tins of soup. What exactly are you after?"
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Mercenaries": {
+    "ban": [
+     "Nuke"
+    ]
+   },
+   "Fundamentalists": {
+    "ban": [
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

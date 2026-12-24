@@ -1,0 +1,312 @@
+{
+ "id": "story_fundamentalists_4",
+ "name": "The Road to Damascus",
+ "blurb": "The Peace Keepers stand between the Flame and the sea.",
+ "grid_w": 53,
+ "grid_h": 38,
+ "wraps": false,
+ "lon0": 8.0,
+ "lon_span": 40.0,
+ "lat_top": 47.0,
+ "lat_bot": 27.0,
+ "americas_split": false,
+ "rows": [
+  "mmmmmmmggggggggggggggggggggggggggggggg..ggggggggggggg",
+  "mmmmmmggggggggggggggggggggggg...ggg....gggggggggggggg",
+  "mmmmmmmmggggggggggggggggggggg....ggg...gggggggggggggg",
+  "mmmmm..ggggggggggggggggggggg....ggggg.ggggggggggggggg",
+  "mmmmmm...ggmmgmmgggggggggggg......m....gggggggggggggg",
+  ".mmmgm...ggmmmmmggggggggggg.............ggggggggggggg",
+  "...gggm...gmmmmmmgggggggggg...............mgmmmmmgmmm",
+  "...gggm.....mmmmmggggggggg................mmmmmmmmmmg",
+  ".gggggmmm....mmmmggggggggg..................mmmmmmmmg",
+  "gg..ggmmm.....mmmgmmmmmggg.......ggg........mmmmmmmmg",
+  ".g....ggggg....ggggmmmmmgggg...ggggggg......mmmmgmmgg",
+  "g......ggggg..ggggmmmmmggg.ggggggggggggggmmmgmggggggg",
+  "gg.......ggggg.gggggg...ggggggggggggggggggmmmmmmggggg",
+  "gg.......gg....gggg.....gggggggggggggggggmmmmmggggggg",
+  "gg........gg....gggg....ggggggggggggggggggmmmmmmggggg",
+  "..........g.....gggg....gggggggggggggggggmmmmgmgggggg",
+  ".........gg......gggg...gggggmmgmmmmmmggggggggggggggg",
+  ".....gggg........gggg...gggggmmmmmmmmmggggggggggggggg",
+  ".gg....ggg........gg......gggmmmmmmmmmggggggggggggggg",
+  "ggg.....g.........g......ggggmmmmmmmggggggggggggggggg",
+  "gggg........................gg..ggg..mggggggggggggggg",
+  "ggg.............................g....gddddddgggggggmg",
+  "gggg.................ggg.........gg..mddddddgggggggmg",
+  "ggg.............................g...ggdddddddgggggmmm",
+  "ggg..................................gdddddddgggggmmm",
+  "ggg.................................gdddddddggggggmmm",
+  "ggggg...............................ggdddddddgggggmmm",
+  "gggggggg........ggg................ggddddddgdgggggmmm",
+  "gggddgdggg......gdgggd.............gggdddddddgggggmmm",
+  "gdggdgdgdd.....gdddggddgd....gd...gggdggggdddggggggmm",
+  "ddddddddddddd...ddddggddgddgddddggdddgdgggggdggdgdmmm",
+  "ddgdgdddgdddddgddddddddgddddddggdddgdddgdddddgddddgmm",
+  "dddddddddddgddddddddgddddddddggddgdddddddgdgdddgddgmm",
+  "dddddddddddddddgdgdddgdddddggdddgggdddddddddddddddmmm",
+  "dddddddddddddddddddddddddddggdgdggggdgdddgdddgdddgddd",
+  "ddddddddddddddddddddddddddgddgggdgddgddgddddddddddddd",
+  "ddddddddddddddddddddddgdddddddddggg.ddddddddddddddddd",
+  "dddddddddddddddddddddddgdgdgddgdd...ddddddddddddddddd"
+ ],
+ "nations": [
+  {
+   "name": "Fundamentalists",
+   "capital": "Baghdad",
+   "x": 47,
+   "y": 25,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Damascus",
+   "x": 36,
+   "y": 25,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  "..................................1111111000000000000",
+  ".....................................1111100000000000",
+  ".....................................1111000000000000",
+  ".....................................1111100000000000",
+  "....................................11111000000000000",
+  ".....................................1111100000000000",
+  "....................................11111000000000000",
+  "....................................11111100000000000",
+  "...................................111111000000000000",
+  "...................................111111100000000000",
+  "..................................1111111000000000000",
+  "...................................111111100000000000",
+  "..................................1111111000000000000",
+  "...................................111111100000000000",
+  "..................................1111111000000000000",
+  "...................................000000000000000000",
+  "..................................0000000000000000000",
+  ".....................................................",
+  "....................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 4,
+ "story_campaign": "fundamentalists",
+ "extras": [
+  {
+   "nation": "Peace Keepers",
+   "card": "Interceptor",
+   "count": 2,
+   "at": {
+    "near": [
+     33.51,
+     36.29
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     33.51,
+     36.29
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Wall",
+   "count": 2,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Anti Aircraft",
+   "count": 3,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Hospital",
+   "count": 1,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "near": [
+     33.31,
+     44.37
+    ]
+   },
+   "turn": 3
+  }
+ ],
+ "setup": {
+  "Peace Keepers": {
+   "influence": 80,
+   "max_hp": 90
+  }
+ },
+ "forces": {
+  "title": "Guns Against Wings",
+  "lines": [
+   "The Peace Keepers fight from the air: [Fighter Jets] over Damascus, and [Interceptors] that blunt hits from Range or wings.",
+   "You fight on the ground. Your [Anti Aircraft] guns deal triple damage to their jets, and your [Infantry] have no Range, so the Interceptors can't stop them.",
+   "The Khan's [Rocket Launchers] arrive in round 3, but they do have Range, so aim them away from the Interceptors."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Damascus and Aleppo",
+    "cities": [
+     {
+      "name": "Damascus",
+      "hex": [
+       36,
+       25
+      ]
+     },
+     {
+      "name": "Aleppo",
+      "hex": [
+       38,
+       20
+      ]
+     }
+    ],
+    "id": "capture_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break the Peace Keepers 5 times",
+    "nation": "Peace Keepers",
+    "n": 5,
+    "id": "bonus_break_peacekeepers",
+    "reward": {
+     "influence": 40
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "saran",
+      "Your fireworks have arrived. Please do keep the crates. We re-use them."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Fundamentalists": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Fighter Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   },
+   "Peace Keepers": {
+    "ban": [
+     "Airport",
+     "Bomber Jet",
+     "Fighter Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

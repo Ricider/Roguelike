@@ -70,6 +70,7 @@ var bounties: Dictionary = {}
 # [[nation, card name, hex], ...] that landed in the latest begin_turn, for the map screen.
 var pending: Array = []
 var last_arrivals: Array = []
+var mission: StoryMission = null # what a story mission asks for (null on ordinary maps)
 var last_upkeep: Dictionary = {} # {"money", "bio"} paid in the latest begin_turn
 var last_attrition: Array = [] # [[hex, crashed], ...] Fighter Jets out of Airport range in the latest begin_turn
 # Each nation's latest turn of income, line by line, for the round report:
@@ -96,12 +97,18 @@ func setup(c: MapCampaign, make_player: Callable, human: Player) -> void:
 		p.MapCards.clear()
 		players[nm] = p
 		_add_starting_items(p, nm)
+		var deck_rule := StoryMission.deck_rule(nm) # the tech a story mission allows
+		StoryMission.apply_deck(p, deck_rule)
 		deck_weights[nm] = starting_deck_weights(p)
+		for banned in deck_rule.get("ban", []):
+			(deck_weights[nm] as Dictionary).erase(str(banned))
 		# Starting cards on the 4x10 board move onto the map around the capital.
 		var start_cards: Array = p.get_all_board_cards()
 		for row in p.Board:
 			for sq in row.Squares:
 				sq.clear()
+		if bool(deck_rule.get("bare", false)):
+			start_cards.clear() # only what the mission itself puts on the map
 		# buildings first, so units can be summoned near them (deploy zones)
 		start_cards.sort_custom(func(a, b): return (a is Building) and not (b is Building))
 		for card in start_cards:
@@ -123,6 +130,7 @@ func setup(c: MapCampaign, make_player: Callable, human: Player) -> void:
 		else:
 			now.append(r)
 	place_extras(now)
+	mission = StoryMission.create(self)
 
 # One-use weapons some nations start the war with, shuffled into their draw piles
 # (map war only: the legacy card battles never see them). They also make the
@@ -233,8 +241,16 @@ func place_extras(rules: Array) -> Array:
 				break
 			p.apply_hitpoints_modifier(card)
 			card.set_meta("map_max_hp", maxi(card_hp(card), 1))
+			if rule.has("tag"):
+				card.set_meta("tag", str(rule["tag"])) # a mission target, or somebody to protect
+			if rule.has("pace"):
+				card.set_meta("pace", int(rule["pace"])) # a convoy: at most this many hexes a turn
 			if rule.has("hp"):
-				var hp := clampi(int(rule["hp"]), 1, card_hp(card))
+				var hp := maxi(int(rule["hp"]), 1)
+				if rule.has("tag"): # what a mission is about can be tougher (or weaker) than usual
+					card.set_meta("map_max_hp", hp)
+				else:
+					hp = mini(hp, card_hp(card))
 				if card is Unit:
 					(card as Unit).HitPoints = hp
 				elif card is Building:
@@ -714,6 +730,8 @@ func begin_turn(nation: String) -> void:
 	restock_shop(nation)
 	last_arrivals = arrive_reinforcements(nation) # before the refill: they can move at once
 	refill_moves(nation)
+	if mission != null and nation == campaign.player_nation:
+		mission.update()
 
 # ------------------------------------------------------------------- movement
 # Units can move each turn; buildings (walls included) and flags never move.
@@ -759,6 +777,8 @@ func _at_sea(t: Vector2i) -> bool:
 func turn_allowance(k: String) -> int:
 	var card: Card = units[k]["card"]
 	var full := move_allowance(str(units[k]["owner"]), card)
+	if card.has_meta("pace"):
+		full = mini(full, int(card.get_meta("pace")))
 	if full > 0 and card is Unit and not (card as Unit).Flying and _at_sea(key_to_hex(k)):
 		return maxi(full - SEA_PENALTY, 1)
 	return full
@@ -2638,6 +2658,8 @@ func resolve_collapses() -> Array:
 	var events: Array = pending_collapses.duplicate()
 	pending_collapses.clear()
 	events.append_array(_collapse_all())
+	if mission != null:
+		mission.update()
 	return events
 
 func _collapse_all() -> Array:
@@ -2703,10 +2725,27 @@ func _collapse_all() -> Array:
 		var lp: Player = players[loser]
 		lp.HitPoints = lp.MaxHitPoints
 		ledger[loser] = {}
+		if mission != null:
+			mission.note_collapse(loser, winner)
 		events.append({"loser": loser, "winner": winner, "tiles": moved, "eliminated": not alive(loser), "influence": gained,
 			"multiplier": mult, "doubled": mult > 1, "flag_moved": flag_moved, "flag": campaign.capital_site(loser) if alive(loser) else Vector2i(-1, -1),
 			"lost": lost, "max_hp": lp.MaxHitPoints})
 	return events
+
+# A Missile or Nuke that is part of a mission's story (no launch site, no Interceptors,
+# no flag damage): hits every card in its blast and scars the land.
+func scripted_strike(by: String, item_name: String, t: Vector2i) -> void:
+	var item: Item = Nuke.new() if item_name == "Nuke" else Missile.new()
+	for h in hexes_within(t, item.BlastRadius):
+		var k := MapCampaign.key_of((h as Vector2i).x, (h as Vector2i).y)
+		if units.has(k):
+			_damage_card(k, item.damage_at(hex_distance(h, t), false))
+	if item is Nuke:
+		for h in hexes_within(t, 1):
+			var hk := MapCampaign.key_of((h as Vector2i).x, (h as Vector2i).y)
+			scars[hk] = "deadlands" if str(scars.get(hk, "")) in ["wasteland", "deadlands"] else "wasteland"
+	_reap(by)
+	pending_collapses.append_array(_collapse_all())
 
 # --------------------------------------------------------------- save/load
 func to_data() -> Dictionary:
@@ -2721,6 +2760,11 @@ func to_data() -> Dictionary:
 	for k in units.keys():
 		var info: Dictionary = units[k]
 		us.append({"key": k, "name": (info["card"] as Card).card_name, "owner": info["owner"], "hp": card_hp(info["card"])})
+		if (info["card"] as Card).has_meta("tag"):
+			us[-1]["tag"] = str((info["card"] as Card).get_meta("tag"))
+			us[-1]["max"] = int((info["card"] as Card).get_meta("map_max_hp", 0))
+			if (info["card"] as Card).has_meta("pace"):
+				us[-1]["pace"] = int((info["card"] as Card).get_meta("pace"))
 	var sh: Dictionary = {}
 	for nm in shops.keys():
 		var shop: Dictionary = shops[nm]
@@ -2731,7 +2775,7 @@ func to_data() -> Dictionary:
 		for m2 in shop["mods"]:
 			shop_mods.append((m2 as Modifier).modifier_name)
 		sh[nm] = {"cards": card_names, "mods": shop_mods, "remove_used": shop["remove_used"]}
-	return {"turn": turn, "nations": nat, "units": us, "weights": deck_weights.duplicate(true), "shops": sh,
+	return {"mission": mission.to_data() if mission != null else {}, "turn": turn, "nations": nat, "units": us, "weights": deck_weights.duplicate(true), "shops": sh,
 		"pending": pending.duplicate(true), "scars": scars.duplicate()}
 
 # Rebuild from saved data; decks come fresh from the factory (make_player).
@@ -2776,6 +2820,12 @@ static func from_data(d: Dictionary, c: MapCampaign, make_player: Callable, huma
 			(card as Unit).HitPoints = int(ud.get("hp", 1))
 		elif card is Building:
 			(card as Building).HitPoints = int(ud.get("hp", 1))
+		if ud.has("tag"):
+			card.set_meta("tag", str(ud["tag"]))
+			if int(ud.get("max", 0)) > 0:
+				card.set_meta("map_max_hp", int(ud["max"]))
+			if ud.has("pace"):
+				card.set_meta("pace", int(ud["pace"]))
 		w._put(owner, card, key_to_hex(str(ud["key"])))
 	# shop odds come from the deck each nation started the campaign with
 	var wd = d.get("weights", {})
@@ -2808,4 +2858,8 @@ static func from_data(d: Dictionary, c: MapCampaign, make_player: Callable, huma
 					if (mm as Modifier).modifier_name == str(mn):
 						mods.append(mm)
 			w.shops[nm] = {"cards": cards, "mods": mods, "remove_used": bool(entry.get("remove_used", false))}
+	if w.mission != null:
+		w.mission.radio.clear()
+		w.mission.news.clear()
+		w.mission.load_data(d.get("mission", {}))
 	return w

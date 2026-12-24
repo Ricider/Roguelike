@@ -383,9 +383,16 @@ func story_progress(cid: String = "state") -> Dictionary:
 	var done: Array = []
 	for c in p.get("completed", []):
 		done.append(int(c))
-	return {"unlocked": clampi(int(p.get("unlocked", 1)), 1, maxi(StoryText.count(cid), 1)), "completed": done}
+	# (winning the last mission there was opens the ones added after it since)
+	var unlocked := int(p.get("unlocked", 1))
+	for n in done:
+		unlocked = maxi(unlocked, int(n) + 1)
+	var bonus: Dictionary = {} # mission -> [bonus objectives met, how many there are]
+	for k in (p.get("bonus", {}) as Dictionary).keys():
+		bonus[int(str(k))] = p["bonus"][k]
+	return {"unlocked": clampi(unlocked, 1, maxi(StoryText.count(cid), 1)), "completed": done, "bonus": bonus}
 
-func story_complete(cid: String, n: int) -> void:
+func story_complete(cid: String, n: int, bonus: Array = []) -> void:
 	var all := story_progress_all()
 	var p := story_progress(cid)
 	var done: Array = p["completed"]
@@ -393,6 +400,10 @@ func story_complete(cid: String, n: int) -> void:
 		done.append(n)
 	p["completed"] = done
 	p["unlocked"] = clampi(maxi(int(p["unlocked"]), n + 1), 1, StoryText.count(cid))
+	if bonus.size() == 2 and int(bonus[1]) > 0:
+		var best: Array = p["bonus"].get(n, [0, 0])
+		if int(bonus[0]) >= int(best[0]):
+			p["bonus"][n] = [int(bonus[0]), int(bonus[1])]
 	all[cid] = p
 	var f := FileAccess.open(STORY_PATH, FileAccess.WRITE)
 	if f != null:

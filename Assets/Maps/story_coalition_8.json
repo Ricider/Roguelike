@@ -1,0 +1,504 @@
+{
+ "id": "story_coalition_8",
+ "name": "Iron Rain",
+ "blurb": "No tanks, no trenches. Just Finch, the Arctic and three rocket sites.",
+ "grid_w": 42,
+ "grid_h": 68,
+ "wraps": false,
+ "lon0": 4.0,
+ "lon_span": 28.0,
+ "lat_top": 71.5,
+ "lat_bot": 53.0,
+ "americas_split": false,
+ "rows": [
+  "..........................................",
+  "................................s.........",
+  "...............................sss.sss....",
+  "...........................ssssssssssss...",
+  "..........................s.ssssssssssss..",
+  ".....................ss.s.ssssssssssss....",
+  "......................ssssssssssssssssssss",
+  "...................sssssssssssssssssssssss",
+  "....................ssssssssssssssssssssss",
+  "...................sssssssssssssssssssssss",
+  "................ssssssssssssssssssssssssss",
+  "...............ss.s.ssssssssssssssssssssss",
+  "..............s..sssssssssssssssssssssssss",
+  "................ssssssssssssssssssssssssss",
+  ".................sssssssssssssssssssssssss",
+  "...............ggmmmmmmmggggggjjjjjjggjjjj",
+  "...............ggmmmmmmmgggggjjgjjjjjjgjgj",
+  "..............gggmmmmmmggggggjgjjjjjgjggjj",
+  "..............mmmjjgjjjggggggjjjjjjjjjgjjg",
+  ".............gmgggjjgjgggggggjjjjjjjjjjjgj",
+  "............gmmmgjjjjgjggggggggjjjjjjjjjjg",
+  "............gmmmjjjjjjjgggg....jjjjjjjjjjj",
+  "............gmmmmgjjjjjgggg.....jjjjjjjjgj",
+  "...........ggmmjjjjjjjjggg.....jjjjjjjjjjg",
+  "...........gggmmmjjjjjjggg.....jjjjjjjjjgj",
+  "...........ggmmmjjjjjjjggg....jjjjjjjjjjgj",
+  "..........gggmmmjjjjjjgggg....ggjjjjjjjjjj",
+  ".........ggggmmjjjjjjgjgg...gjjjjjjjjjjjjg",
+  "........gjjjjgmmjjjjjjjjg...gjjjjjjjjjjjgj",
+  "......ggjjgjjmmjjjjjjjj....jjgjjjjjjjjjjgg",
+  "......gggjjjjgmjjjjjjjj...ggjjjjjjjjjjjjjj",
+  "....gmmmgjjjjjjjjjjjj....gggjjgjjjjjjjjjjj",
+  "....mmmmmjjjjjjjjjjjj.....gjjggjjjjjjjjjjj",
+  "...gmmmmjjjjjjjjjjjj.....gjggjjjjjjjjjjjjj",
+  "..ggmmmmggjjjjjjjjjj......gggjgjjgjjjjjjjj",
+  ".gggmmmmjjgjjjjjjjjj......ggjgjjjgjjgjjjjj",
+  "..ggmmmmmjjjjjjjjjjj......gjgjjjjgjgjjjjjj",
+  ".gggmmmmgjgjjjjjjjj.......ggjjgjjjjgjjjjjj",
+  ".ggggmmmgjjjjjjjjjjj......gggjgjjjjjjjjjjj",
+  ".ggggmmggjgjjjjjjjjj.....ggjjjgjjjjjjjjjjj",
+  "..ggmmmmmjjjjjjjjjjjj......jjgjjjj..jjjjjj",
+  "..ggmmmmjjjjjjjjjjjjj..g...jgjjj.....jjjjj",
+  "..ggmmmmmggjjjjjjjjjjj................jjjj",
+  "..gggggggjjjjjjjjjjjjj.............jjjjjjj",
+  "..gggggggjjjjjjjjjjjjj........jggjgjjjjjjj",
+  "..ggggggj.jjjjjjjjjjj........jjjgjjjjjjjjj",
+  "..gggggg...jjjjjjjjgj......jjjjjjjjjjjjjjj",
+  "..ggggg...jggjjjjjg........ggjjjjjjjjjjjjj",
+  "...gggg....jjjjjjjg........j...jjjjjjjjjjj",
+  "....g......jjjjjjgj...........jgjjjjjjjjjj",
+  "............gjjjjjg...........jgjjjjjjjjjj",
+  "........g..ggjjjjjg..g....jg..jjjjjjjjjjjj",
+  "........gg..gjjjjjj..g....gjj.gjjjjjjjjjjj",
+  "......ggg...gjjjjj.......gjgjgjgjjjjjjjjjj",
+  "......gggg...jjjjjg......gggjjjgjjjjjjjjgj",
+  "......gggg..ggjjgg.......ggjggjjgjgjjjjggj",
+  "......gggg...ggg.g.......gggjjjjjjjggjjjjg",
+  "......ggg..gggg..........ggggggggggggggggg",
+  "......gggg.ggggg.........ggggggggggggggggg",
+  "......gggggg.............ggggggggggggggggg",
+  ".......g.g.gg...g.........gggggggggggggggg",
+  "......gg..gg.......gg..ggggggggggggggggggg",
+  ".......gg.....g....ggg.ggggggggggggggggggg",
+  ".......ggg.ggg...ggggggggggggggggggggggggg",
+  ".......gggggggggggggggggjjjjjjjjjggggggggg",
+  "....ggggggggggggggggggggjjjjjjjjjggggggggg",
+  "...ggggggggggggggggggggggjjjjjjjjggjggjjjj",
+  ".gggggggggggggggggggggggggjggjgjjgjjjjjjjg"
+ ],
+ "nations": [
+  {
+   "name": "Coalition Army",
+   "capital": "Rovaniemi",
+   "x": 32,
+   "y": 18,
+   "seeds": [
+    {
+     "city": "Gotland",
+     "x": 21,
+     "y": 51
+    },
+    {
+     "city": "Aland",
+     "x": 23,
+     "y": 41
+    },
+    {
+     "city": "Bornholm",
+     "x": 16,
+     "y": 60
+    },
+    {
+     "city": "Lofoten",
+     "x": 14,
+     "y": 12
+    }
+   ]
+  },
+  {
+   "name": "Horde",
+   "capital": "Kola",
+   "x": 40,
+   "y": 10,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "..........................................",
+  "................................1.........",
+  "...............................111.111....",
+  "...........................111111111111...",
+  "..........................1.111111111111..",
+  "..........................111111111111....",
+  ".........................11111111111111111",
+  ".........................11111111111111111",
+  ".........................11111111111111111",
+  ".........................11111111111111111",
+  ".........................11111111111111111",
+  ".........................11111111111111111",
+  ".........................00000000000111111",
+  ".........................00000000000111111",
+  ".........................00000000000111111",
+  ".........................00000000000111111",
+  ".........................00000000000111111",
+  ".........................00000000000111111",
+  ".........................00000000000111111",
+  ".........................00000000000111111",
+  ".........................00000000000111111",
+  ".........................00....00000111111",
+  ".........................00.....0000111111",
+  ".........................0.....00000111111",
+  ".........................0.....00000111111",
+  ".........................0....000000111111",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  "..........................................",
+  ".........................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxx.................",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 8,
+ "story_campaign": "coalition",
+ "extras": [
+  {
+   "nation": "Horde",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "near": [
+     69.6,
+     28.5
+    ]
+   },
+   "hp": 20,
+   "id": "r1",
+   "tag": "rockets"
+  },
+  {
+   "nation": "Horde",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "near": [
+     68.8,
+     31.0
+    ]
+   },
+   "hp": 20,
+   "id": "r2",
+   "tag": "rockets"
+  },
+  {
+   "nation": "Horde",
+   "card": "Barracks",
+   "count": 1,
+   "at": {
+    "near": [
+     66.8,
+     31.2
+    ]
+   },
+   "hp": 20,
+   "id": "r3",
+   "tag": "rockets"
+  },
+  {
+   "nation": "Horde",
+   "card": "Anti Aircraft",
+   "count": 1,
+   "at": {
+    "next_to": "r1"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "next_to": "r2"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "next_to": "r3"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     68.8,
+     31.0
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Airport",
+   "count": 1,
+   "at": {
+    "near": [
+     68.2,
+     26.5
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Airport",
+   "count": 1,
+   "at": {
+    "near": [
+     66.6,
+     27.8
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Fighter Jet",
+   "count": 3,
+   "at": {
+    "near": [
+     68.2,
+     26.5
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Bomber Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     66.6,
+     27.8
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Drone",
+   "count": 3,
+   "at": {
+    "near": [
+     68.0,
+     27.5
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Hospital",
+   "count": 1,
+   "at": {
+    "near": [
+     66.5,
+     25.73
+    ]
+   }
+  }
+ ],
+ "setup": {
+  "Coalition Army": {
+   "max_hp": 150,
+   "bio": 80,
+   "money": 160,
+   "influence": 80
+  },
+  "Horde": {
+   "max_hp": 100
+  }
+ },
+ "forces": {
+  "title": "Eleven Aircraft",
+  "lines": [
+   "Your deck is [aircraft only]: Fighter Jets, Bomber Jets, Drones, and three [Missiles] to fire from an Airport at up to 12 hexes.",
+   "One [Anti Aircraft] gun guards the west site, two guard Kola. They deal triple damage to anything that flies. Kill the guns first, from as far off as you can. A Missile does it nicely.",
+   "Jets splash the target's neighbours, and must stay within 6 hexes of an [Airport]. Move an [Engineer] up and build another one."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "destroy",
+    "text": "Destroy the three rocket sites",
+    "tag": "rockets",
+    "id": "destroy_rockets"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 22,
+    "rule": "Finish within 22 rounds",
+    "text": "The rockets flew."
+   },
+   {
+    "type": "collapses",
+    "n": 4,
+    "text": "The air wing is spent.",
+    "rule": "Do not collapse 4 times"
+   }
+  ],
+  "bonus": [
+   {
+    "type": "destroy",
+    "text": "Finish before the armour arrives",
+    "tag": "rockets",
+    "id": "bonus_clean",
+    "reward": {
+     "influence": 50
+    },
+    "by": 9
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 5
+    },
+    "radio": [
+     [
+      "finch",
+      "Tanks on the coast road, sir. They're looking up at us. One of them's waving. Oh, no. That's a gun."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Coalition Army": {
+    "bare": true,
+    "only": {
+     "Fighter Jet": 5,
+     "Bomber Jet": 3,
+     "Drone": 6,
+     "Airport": 2,
+     "Missile": 3,
+     "Engineer": 2,
+     "Barracks": 1,
+     "Interceptor": 1,
+     "Factory": 1,
+     "Housing": 2
+    }
+   },
+   "Horde": {
+    "ban": [
+     "Nuke"
+    ]
+   }
+  },
+  "unlocks": [
+   "Missile"
+  ]
+ }
+}

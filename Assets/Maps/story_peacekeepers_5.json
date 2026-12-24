@@ -1,0 +1,341 @@
+{
+ "id": "story_peacekeepers_5",
+ "name": "Desert Mandate",
+ "blurb": "The last Fundamentalists flee up the Nile into Sudan.",
+ "grid_w": 50,
+ "grid_h": 35,
+ "wraps": false,
+ "lon0": -18.0,
+ "lon_span": 70.0,
+ "lat_top": 26.0,
+ "lat_bot": 0.0,
+ "americas_split": false,
+ "rows": [
+  "..dgddddddddddddddddddddddddddgdddgggg.ddddddddddd",
+  "..ddddgddddddddddddddddddddddddddgdgg..dddddddddd.",
+  "..ddddddddddddddddddddddddddddddgdgdgd..dddddddddd",
+  ".dgddddddddddddddddddddddddddddgdddggd..dddddddddd",
+  ".dgddddddddddddddddddddddddddddgddddgdd..ddddddddd",
+  "ddddgddddddddddddddddddddddddggdddddggg.dddddddddd",
+  ".ddddddddddddddddddddddddddddddddgdgggd..ddddddddd",
+  ".ggddddddddddddddddddddddddddgdddgdggdg..ddddddddd",
+  ".gddgddddddddddddddddddddddddddgdgddgddd..dddddddd",
+  ".ggdgddddddddddddddddddddddddgddgdgdggg...dddddddd",
+  ".ggdgddddddddddddddddddddddddddddgddggdg..dddddddd",
+  ".gddgddddddddddddddddddddgddgdddddgdgddg..ddddddgg",
+  ".dgggdddddgggddgddddgdddgdddgdddgdgggdddd..gdddddd",
+  "gdgddddgdddggdddgdgdgddgdgdddggggdddgdgdd..dgdgddg",
+  ".gddddggdddggddddggddddddgdggddddggdggddgg.gddgddd",
+  "gggggggggggggggggggggggggggggggggggggggggg.ggggg..",
+  ".gggggggggggggggggggggggggggggggggggggggggg.ggg...",
+  "ggggggggggggggggggggggggggggggggggggggggggggg.....",
+  ".ggggggggggggggggggggggggggggggggggggggggggg......",
+  ".ggggggggggggggggggggggggggggggggggggggggmg....gg.",
+  "..gggggggggggggggggggggggggggggggggggggmmggg..ggg.",
+  "..ggggggggggggggggggggggggggggggggggggmmmmggggggg.",
+  "...ggggggggggggggggggggggggggggggggggggmgmggggggg.",
+  "...gggggggggggggggggggggggggggggggggggmmmggggggg..",
+  "....gggggggggggggggggggggggggggggggggggmmmggggggg.",
+  "....ggggggggggggggggggggggggggggggggggmmmmgggggg..",
+  ".....ggggggggggggggggggggggggggggggggggmmmgggggg..",
+  ".....gggggggg...ggggggggggggggggggggggmmmmggggg...",
+  "......ggg..g.....ggggjjjjjjjgjjjjggggggmmmggggg...",
+  "...................gjjjgjgjjjgjjjjgggggmmggggg....",
+  "....................ggjjjjjgjjjjgjgggggmmmgggg....",
+  "...................jjjjjjjjjjjjgjjggggmmmmggg.....",
+  "....................gjjjjjjjjjjjjjgggggmmmggg.....",
+  "...................jgjjjjjjjjjjjggggggmmmmgg......",
+  "...................jgjjjjjjjjjjjjggggggmmmgg......"
+ ],
+ "nations": [
+  {
+   "name": "Peace Keepers",
+   "capital": "Addis Ababa",
+   "x": 40,
+   "y": 22,
+   "seeds": []
+  },
+  {
+   "name": "Fundamentalists",
+   "capital": "Khartoum",
+   "x": 35,
+   "y": 13,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  ".............................1111111111..0000.....",
+  "..............................1111111111..000.....",
+  ".............................1111111111...000.....",
+  "..............................1111111111..000.....",
+  ".............................11111111111..000.....",
+  "..............................11111111110..00.....",
+  ".............................111111111110..00.....",
+  "..............................111111111100.00.....",
+  ".............................1111111111100.00.....",
+  "..............................1111111111000.0.....",
+  ".............................1111111111100000.....",
+  "..............................11111111110000......",
+  ".............................00000000000000.......",
+  "..............................00000000000000......",
+  ".............................0000000000000000.....",
+  "..............................000000000000000.....",
+  ".............................0000000000000000.....",
+  "..............................000000000000000.....",
+  ".............................0000000000000000.....",
+  "..............................000000000000000.....",
+  ".............................0000000000000000.....",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  ".................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...............xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxx................xxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 5,
+ "story_campaign": "peacekeepers",
+ "extras": [
+  {
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "random": true
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Barracks",
+   "count": 2,
+   "at": {
+    "random": true
+   }
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "border": "Peace Keepers"
+   },
+   "turn": 3
+  },
+  {
+   "nation": "Fundamentalists",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "near": [
+     15.5,
+     32.56
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     9.03,
+     38.74
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Drone",
+   "count": 2,
+   "at": {
+    "near": [
+     9.03,
+     38.74
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 5,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Artilery",
+   "count": 2,
+   "at": {
+    "border": "Fundamentalists"
+   }
+  }
+ ],
+ "setup": {
+  "Fundamentalists": {
+   "max_hp": 65,
+   "influence": 20
+  },
+  "Peace Keepers": {
+   "max_hp": 150,
+   "influence": 120
+  }
+ },
+ "forces": {
+  "title": "Air Superiority, For Now",
+  "lines": [
+   "You own the sky: [Fighter Jets] and [Drones] fly over the desert, and the Fundamentalists have nothing that can shoot them down.",
+   "Yet. Captured [Anti Aircraft] guns reach their border in [round 3], and then your aircraft are in trouble.",
+   "Use the first two turns. They have only [65 HP]: smash their [Barracks] while you can, then take [Khartoum]."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "capture",
+    "text": "Take Khartoum",
+    "cities": [
+     {
+      "name": "Khartoum",
+      "hex": [
+       35,
+       13
+      ]
+     }
+    ],
+    "id": "capture_"
+   },
+   {
+    "type": "break",
+    "text": "Break the Fundamentalists 4 times",
+    "nation": "Fundamentalists",
+    "n": 4,
+    "id": "mandate"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "capture",
+    "text": "Reach the white wall in time",
+    "cities": [
+     {
+      "name": "Khartoum",
+      "hex": [
+       35,
+       13
+      ]
+     }
+    ],
+    "id": "bonus_wall",
+    "reward": {
+     "influence": 50
+    },
+    "by": 12
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "done": "bonus_wall"
+    },
+    "radio": [
+     [
+      "noor",
+      "The street on the postcard! Tell everyone to walk. Not drive. WALK."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "Fundamentalists",
+     "n": 1
+    },
+    "radio": [
+     [
+      "mirel",
+      "Blue helmets. If I send the children across to you, will you feed them? Then hold your fire on the north bank for one hour."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Peace Keepers": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   },
+   "Fundamentalists": {
+    "ban": [
+     "Bomber Jet",
+     "Howitzer",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher"
+    ]
+   }
+  },
+  "unlocks": []
+ }
+}

@@ -1,7 +1,7 @@
 {
  "id": "story_fundamentalists_2",
- "name": "The Road to Damascus",
- "blurb": "The Peace Keepers stand between the Fundamentalists and the sea.",
+ "name": "Between the Rivers",
+ "blurb": "The Insurgents hold the northern hills, with a great deal of somebody's money.",
  "grid_w": 53,
  "grid_h": 38,
  "wraps": false,
@@ -59,10 +59,10 @@
    "seeds": []
   },
   {
-   "name": "Peace Keepers",
-   "capital": "Damascus",
-   "x": 36,
-   "y": 25,
+   "name": "Insurgents",
+   "capital": "Erbil",
+   "x": 47,
+   "y": 20,
    "seeds": []
   }
  ],
@@ -86,26 +86,26 @@
   ".....................................................",
   ".....................................................",
   ".....................................................",
+  "........................................0000111111111",
+  "........................................0001111111111",
+  "........................................0000111111111",
+  "........................................0001111111111",
+  "........................................0000111111111",
+  "........................................0000000000000",
+  "........................................0000000000000",
+  "........................................0000000000000",
+  "........................................0000000000000",
+  "........................................0000000000000",
+  "........................................0000000000000",
+  "........................................0000000000000",
+  "........................................0000000000000",
+  "........................................0000000000000",
+  "........................................0000000000000",
   ".....................................................",
-  "..................................1111111000000000000",
-  ".....................................1111100000000000",
-  ".....................................1111000000000000",
-  ".....................................1111100000000000",
-  "....................................11111000000000000",
-  ".....................................1111100000000000",
-  "....................................11111000000000000",
-  "....................................11111100000000000",
-  "...................................111111000000000000",
-  "...................................111111100000000000",
-  "..................................1111111000000000000",
-  "...................................111111100000000000",
-  "..................................1111111000000000000",
-  "...................................111111100000000000",
-  "..................................1111111000000000000",
-  "...................................000000000000000000",
-  "..................................0000000000000000000",
-  "....................................00000000000000000",
-  "....................................00000000000000000"
+  ".....................................................",
+  ".....................................................",
+  ".....................................................",
+  "....................................................."
  ],
  "void": [
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
@@ -126,54 +126,65 @@
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.............",
   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..................."
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  ],
  "story_chapter": 2,
  "story_campaign": "fundamentalists",
  "extras": [
   {
-   "nation": "Peace Keepers",
-   "card": "Interceptor",
-   "count": 2,
+   "nation": "Fundamentalists",
+   "card": "Infantry",
+   "count": 6,
    "at": {
-    "near": [
-     33.51,
-     36.29
-    ]
+    "border": "Insurgents"
    }
   },
   {
-   "nation": "Peace Keepers",
-   "card": "Fighter Jet",
+   "nation": "Fundamentalists",
+   "card": "Barracks",
    "count": 2,
    "at": {
-    "near": [
-     33.51,
-     36.29
-    ]
+    "border": "Insurgents"
    }
   },
   {
-   "nation": "Peace Keepers",
+   "nation": "Fundamentalists",
+   "card": "Tank",
+   "count": 1,
+   "at": {
+    "border": "Insurgents"
+   }
+  },
+  {
+   "nation": "Insurgents",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "random": true,
+    "terrain": "mountain"
+   }
+  },
+  {
+   "nation": "Insurgents",
    "card": "Wall",
    "count": 2,
    "at": {
@@ -181,45 +192,104 @@
    }
   },
   {
-   "nation": "Fundamentalists",
-   "card": "Anti Aircraft",
-   "count": 3,
-   "at": {
-    "border": "Peace Keepers"
-   }
-  },
-  {
-   "nation": "Fundamentalists",
-   "card": "Infantry",
-   "count": 4,
-   "at": {
-    "border": "Peace Keepers"
-   }
-  },
-  {
-   "nation": "Fundamentalists",
-   "card": "Rocket Launcher",
-   "count": 2,
+   "nation": "Insurgents",
+   "card": "Tank",
+   "count": 1,
    "at": {
     "near": [
-     33.31,
-     44.37
+     36.19,
+     44.01
     ]
    },
-   "turn": 3
+   "turn": 4
   }
  ],
  "setup": {
-  "Peace Keepers": {
-   "influence": 100
+  "Insurgents": {
+   "max_hp": 80
   }
  },
  "forces": {
-  "title": "Guns Against Wings",
+  "title": "The Flood",
   "lines": [
-   "The Peace Keepers fight from the air: [Fighter Jets] over Damascus, and [Interceptors] that blunt hits from Range or wings.",
-   "You fight on the ground. Your [Anti Aircraft] guns deal triple damage to their jets, and your [Infantry] have no Range, so the Interceptors can't stop them.",
-   "Your [Rocket Launchers] arrive on turn 3, but they have Range, so aim them away from the Interceptors."
+   "You have [numbers]: a crowd of Infantry on the border, with [Barracks] behind them.",
+   "The Insurgents have [the hills]: Infantry on mountains take 2 less damage from every ground hit, and [Walls] soak up your first volleys.",
+   "Weight of fire beats cover. Pile shots onto one dug-in fighter at a time. They have only [80 HP]."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "conquer",
+    "text": "Drive the Insurgents out of Mesopotamia",
+    "id": "conquer_"
+   }
+  ],
+  "fail": [],
+  "bonus": [
+   {
+    "type": "intact",
+    "text": "Win without collapsing once",
+    "id": "bonus_intact_",
+    "reward": {
+     "influence": 30
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "collapse": "Insurgents",
+     "n": 1
+    },
+    "radio": [
+     [
+      "baran",
+      "Every time, Commander Dara. Every time we find a nice hill, somebody wants it."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   }
+  ],
+  "decks": {
+   "Fundamentalists": {
+    "ban": [
+     "Airport",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Insurgents": {
+    "ban": [
+     "Airport",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": [
+   "Anti Aircraft"
   ]
  }
 }

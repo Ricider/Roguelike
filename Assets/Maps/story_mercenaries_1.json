@@ -1,229 +1,175 @@
 {
  "id": "story_mercenaries_1",
- "name": "Landing at Benghazi",
- "blurb": "Thrown out of Egypt, the Mercenaries need a new home. Libya will do.",
- "grid_w": 46,
- "grid_h": 64,
+ "name": "Final Notice",
+ "blurb": "The company has paid you in coupons. Collect what you are owed.",
+ "grid_w": 60,
+ "grid_h": 46,
  "wraps": false,
- "lon0": -12.0,
- "lon_span": 64.0,
- "lat_top": 71.0,
- "lat_bot": 24.0,
+ "lon0": -170.0,
+ "lon_span": 120.0,
+ "lat_top": 72.0,
+ "lat_bot": 14.0,
  "americas_split": false,
  "rows": [
-  "..........................sssss...............",
-  "......................ssssssss................",
-  ".....................sssssssssssss............",
-  "....................ssssssssssssssss...ss....s",
-  "...................sssssssssssssssssss..ss.sss",
-  "..................ssssssssssssssssssss..s.ssss",
-  "..................sssssssssssssss..ss.ssssssss",
-  ".................sssssss..sssssss....sssssssss",
-  "................ssssssss..ssssssss.sssssssssss",
-  "...............ssssssss.ssssssssssssssssssssss",
-  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjjjjj",
-  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjjjjj",
-  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjjjjj",
-  "............ggmmjmjmj..gjgjjjjjjjjjjjjjjjjjjjj",
-  "............ggggjjjjjj..jgjj.jjjjjjjjjjjjjjjjj",
-  "............ggggjjjjj.......jjjjjjjjjjjjjjjjjj",
-  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjjjjj",
-  "....gg.......g..gjjg.....jjjjjjjjjjjjjjjjjjjjj",
-  "....ggg..........gggg...g.jjjjjjjjjjjjgjjjgjjj",
-  "....gg........gg.ggg...gjggjgjjjjjjjgggjgjjgjj",
-  "....ggg.......gg.gg.....gggggggggggggggggggggg",
-  "....ggg.......g.g......ggggggggggggggggggggggg",
-  "..ggg.gg.......g....gggggggggggggggggggggggggg",
-  ".ggg..gg.....ggggggggggggggggggggggggggggggggg",
-  "..gg.gggg...ggggggggggggjgjjjjjjgggggggggggggg",
-  ".gg..gggg..ggggggggggggggjjjjjjggggggggggggggg",
-  ".....ggggg.gggggggggggggggjjjjjggggggggggggggg",
-  ".....ggggggggggggggggggggggggggggggggggggggggg",
-  ".........ggggggggggggggggggggggggggggggggggggg",
-  ".......gggggggggggggggggmgmggggggggggggggggggg",
-  ".....ggggggggggggggggggggmmggggggggggggggggggg",
-  ".....gggggggmmgmmgggggggmmmggggggggggggggggggg",
-  ".......ggggggmmmmmmggggggggggggggggggggggggggg",
-  ".......gggggmmmmmggggggggggggg.ggg.ggggggggggg",
-  "........gggggmmmmmgggggggggggg..gg..gggggggggg",
-  ".......ggggggmmmm..ggmmgggggg...gg.ggggggggggg",
-  ".......gggggggmmmm..mmmmggggg.......gggggggggg",
-  "..ggg.ggggggg..ggm..mmmggggg.........mmmmmmggg",
-  "..gggggmmmm....gggm..mmmggggg.........mmmmmggg",
-  ".ggggggggg....g.gmm...mgmmmg....gg....mmmmgggd",
-  "..gggggggg....g...ggg.ggmmmgg..ggggg..gmmgmggg",
-  "..ggggggg.....g....gg.ggm..g.ggggggggmmmgggggg",
-  "..ggggggg......g....g..gg...gggggggggmmmgggggg",
-  ".ggggggg......g....g...gg..ggggggggggmmggggggg",
-  "..gggggg...........g....gg..ggmggggmgggggggggg",
-  "..gggggg.........gg....gg...ggmmmmmggggggggggg",
-  "....ggg.....ggggg..g....g...ggmmmgmmgggggggggg",
-  "........gggggggg...............g..gggggggggggg",
-  "....gg.gggggggggg.........g.......mdddggggmgmm",
-  "...gmmmmmmgggggg..................ddddggggmmmm",
-  "...mmmmmmmgggggg..................gddddgggmmmm",
-  "..mmmmmmmmggggggg................ggdddgggmmmmm",
-  "..ggmmmmmmggggggggg....gg.........ggdddggggmmm",
-  ".dgmmmmmmmdggdgdgdd...gdgd.......gddddgggmmmmm",
-  ".gdddddddgddgdgddgggg..gdddgdddggddgddddgdmmmm",
-  ".ddddgddddddgdddggdggdddddddggddddgdgddggmmmmm",
-  ".dddddgddggdddgddddddddddddgddddgddggdddddg..g",
-  "dddddddddddddddddddddddddddddggggggdddddddd..d",
-  "dddddddddddddddddddddddddddddgdgg.dddddddddd..",
-  "gddddddddddddddddddddddddgddgdgg..dddddddddd..",
-  "dgdddddddddddddddddddddddddddddgg..dddddddddd.",
-  "dddddddddddddddddddddddddddgddddg.gdddddddddd.",
-  "dddddddddddddddddddddddddddgddddgd.ddddddddddd",
-  "dddddddddddddddddddddddddddddgddgd.dddddddddd."
+  ".......................ss.sssssss..s.ss.sssssssss.........ss",
+  "...sssssssss.......ss..s..ssssssss..sss..ssssssssss......sss",
+  "..ssssssssssssssssssssssssssssssss..s.sss.ss...ssss........s",
+  "..ssssssssssssssssssssssssssssssssssssssssss..s.ssss......ss",
+  "..s.sssssssssssssssssssssssssssssssssssssss.....ssssss....ss",
+  ".ssssssssssssssssssssssssssssssssssssssssss..ssssss.s.....ss",
+  "....ggggmmgmmmgmmmmmmggggggggggggggggggg..ggg....gggg......s",
+  "..gggggmmmmmggmmmmmmggggggggggggggggggg..........gg........s",
+  "..ggggggmmmmmmgmmmmmmggggggggggggggggg........gggg..........",
+  "..gggggggg..ggmmmmmmmgggggggggggggggg.........gggg..........",
+  "....gggg........mmgmmggggggggggggggggg........ggggg.g.......",
+  ".....ggg..........ggggggggggggggggggggg.......gggggggg......",
+  "....gg.............ggggggggggggggggggjjjj......jjjjjjj......",
+  "..gg...............gggggmgmmmgggggjjjjjjjjj..jjjjjjjjggg....",
+  "..................g.ggggmmmmgmmmgggjjgjjjjjj.jjjjjjjjgggg...",
+  "....................ggggmggmmmmgggjjgjjjjjjj.jjjjjgjjjggg...",
+  ".....................ggggmmmmmmggggjjjjjjjjjjjjjjjjjjjggg...",
+  ".....................ggggmmmmmggggjjgjjjjjjjjjjjjjj.j..g....",
+  "......................jjgmmmmmmggggjgjgjjjgjgjgjjjjgj..ggg..",
+  "......................jjmmmmmmmggggggggggggggggggggg....gg..",
+  ".......................jmmmmmmggggggggggggggggggggggg.g.....",
+  "......................jjgmmmmmmgggggggggggggggggggg.gg......",
+  ".......................jgmmmmmmmgggggggggggggggggg..........",
+  "......................jggmmmmmggggggggggggggggggg...........",
+  ".......................gmgmmmmmmgggggggggggmmmggg...........",
+  "......................gggmmmmmmggggggggggggmmgg.............",
+  ".......................gggmmmmmggggggggggggmmmmg............",
+  ".......................gmmgmmmmgggggggggggggmgg.............",
+  "........................mmmmgmmmdggggggggggmmmm.............",
+  "........................ggdddddddggggggggggggg..............",
+  "..........................ddddddgdgggggggggggg..............",
+  "..........................dddddddggggggggggg................",
+  "...........................dddddddgggggggggg................",
+  "............................ddddgggggggg..gg................",
+  ".............................ddddgggg......gg...............",
+  "...........................g.ddmmgmg.......g................",
+  "..............................gmmmmg........g...............",
+  "............................g.gmmmmg........g...............",
+  "................................mmmm.........g..............",
+  "................................mmmg........gg..............",
+  "................................mmmm....gg....g.............",
+  "......g.........................mggg...gg.....g.g...........",
+  ".................................mgmggggg.....gggggg........",
+  "..................................ggggjgj...................",
+  "....................................g.ggj.j.................",
+  "......................................jjjjj................."
  ],
  "nations": [
   {
    "name": "Mercenaries",
-   "capital": "Benghazi",
-   "x": 22,
-   "y": 53,
+   "capital": "Houston",
+   "x": 36,
+   "y": 33,
    "seeds": []
   },
   {
-   "name": "Peace Keepers",
-   "capital": "Tripoli",
-   "x": 18,
-   "y": 52,
+   "name": "Corporate Troops",
+   "capital": "Atlanta",
+   "x": 42,
+   "y": 30,
    "seeds": []
   }
  ],
  "claims": [],
  "start_owner": [
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "..............................................",
-  "...............11.............................",
-  "................111....00.....................",
-  "...............1111...0000....................",
-  "................11111..0000...................",
-  "...............11111110000....................",
-  "................11111100000...................",
-  "...............11111110000....................",
-  "................11111100000...................",
-  "...............11111110000....................",
-  "................11111100000...................",
-  "...............11111110000....................",
-  "................11111100000...................",
-  "...............11111110000...................."
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "................................11111111111.................",
+  "................................11111111111.................",
+  "................................11111111111.................",
+  "................................11100001111.................",
+  "................................11100001111.................",
+  "................................11100001..1.................",
+  "................................11100.......................",
+  "................................1110........................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................",
+  "............................................................"
  ],
  "void": [
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxx",
-  "xxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxxxxx"
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  ],
  "story_chapter": 1,
  "story_campaign": "mercenaries",
@@ -234,68 +180,181 @@
    "count": 2,
    "at": {
     "near": [
-     32.12,
-     20.07
+     29.9,
+     -95.37
     ]
    }
   },
   {
    "nation": "Mercenaries",
    "card": "Infantry",
-   "count": 2,
-   "at": {
-    "near": [
-     32.12,
-     20.07
-    ]
-   }
-  },
-  {
-   "nation": "Peace Keepers",
-   "card": "Infantry",
    "count": 4,
    "at": {
-    "random": true
+    "border": "Corporate Troops"
    }
   },
   {
-   "nation": "Peace Keepers",
-   "card": "Housing",
-   "count": 2,
+   "nation": "Mercenaries",
+   "card": "Barracks",
+   "count": 1,
    "at": {
     "near": [
-     32.89,
-     13.19
+     29.9,
+     -95.37
     ]
    }
   },
   {
-   "nation": "Peace Keepers",
-   "card": "Artilery",
+   "nation": "Corporate Troops",
+   "card": "Factory",
+   "count": 2,
+   "at": {
+    "random_in": [
+     [
+      29.0,
+      36.0,
+      -92.0,
+      -88.0
+     ]
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Tank",
    "count": 2,
    "at": {
     "near": [
-     32.89,
-     13.19
+     33.75,
+     -84.39
     ]
    },
-   "turn": 4
+   "turn": 5
   }
  ],
  "setup": {
-  "Mercenaries": {
-   "influence": 100
+  "Corporate Troops": {
+   "max_hp": 55,
+   "influence": 20
   },
-  "Peace Keepers": {
-   "max_hp": 120
+  "Mercenaries": {
+   "influence": 10,
+   "max_hp": 130,
+   "money": 80
   }
  },
  "forces": {
-  "title": "The War Chest",
+  "title": "What You Are Owed",
   "lines": [
-   "You landed with little land but a fat [war chest]: [100 Influence] to spend in the Shop from turn one.",
-   "The Peace Keepers hold the rest of Libya with [120 HP] and Infantry scattered across the desert. [Artilery] reaches Tripoli on turn 4.",
-   "Buy hard, hit fast. Every hex you take pays more Influence."
+   "This is not about land, it's about [Influence]: have [80] in hand and you can go home. Well. You can go.",
+   "Every hex you take when an enemy [collapses] pays 2.5 Influence. Destroying an enemy [building] pays a third of its price, so go for those Factories.",
+   "Anything you spend in the [Shop] is money you have to earn again. Spend it only if it earns more."
   ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "bank",
+    "text": "Collect 80 Influence",
+    "n": 80,
+    "id": "bank_"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 22,
+    "rule": "Finish within 22 rounds",
+    "text": "The company sent somebody competent."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "bank",
+    "text": "Collect it before payday",
+    "n": 80,
+    "id": "bonus_payday",
+    "reward": {
+     "influence": 30
+    },
+    "by": 10
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 2
+    },
+    "radio": [
+     [
+      "strand",
+      "Captain, I have reviewed your file. You were employee of the month in March. I am having the plaque melted."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "collapse": "Corporate Troops",
+     "n": 1
+    },
+    "radio": [
+     [
+      "penny",
+      "That's the holiday pay covered. Now for the dental."
+     ]
+    ],
+    "do": [],
+    "id": "e1"
+   }
+  ],
+  "decks": {
+   "Mercenaries": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   },
+   "Corporate Troops": {
+    "ban": [
+     "Airport",
+     "Anti Aircraft",
+     "Artilery",
+     "Bomber Jet",
+     "Corporation",
+     "Drone",
+     "Fighter Jet",
+     "Hospital",
+     "Howitzer",
+     "Interceptor",
+     "Missile",
+     "Nuke",
+     "Rocket Launcher",
+     "Special Ops"
+    ]
+   }
+  },
+  "unlocks": []
  }
 }

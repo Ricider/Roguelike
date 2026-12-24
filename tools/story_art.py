@@ -13,7 +13,11 @@ card sprites so the story screens match the rest of the art:
   epilogue                   - fireworks over the last flag standing (and the soup)
   defeat                     - a fallen flag in the rain
 
-    python3 tools/story_art.py            # writes Assets/Story/*.png + build/previews/story.png
+Every other mission picture is put together by compose() from a short spec: COMPOSED
+below, or the "art" of a mission in tools/story/.
+
+    python3 -B tools/story_art.py                      # everything (slow)
+    python3 -B tools/story_art.py ch1 "horde_m*"       # some of them; writes Assets/Story/*.png + build/previews/story.png
 """
 import math
 import os
@@ -628,6 +632,77 @@ COMPOSED = {
                          "hero": PK, "foes": [CO, HO, IN], "foe_flag_y": 70},
 }
 
+# ------------------------------------------------ the missions of tools/story/
+# A mission without a picture of its own above has "art": (biome, foe flags, foe units,
+# hero units, options), and gets a scene put together from its biome.
+DAWN = ((70, 80, 140), (255, 200, 150))
+SKIES = {"DUSK": DUSK, "NIGHT": NIGHT, "DAY": DAY, "STORM": STORM, "DAWN": DAWN}
+SAND = ((190, 150, 90), (176, 136, 80))
+BIOMES = {
+    "desert": {"sky": ((250, 196, 110), (232, 128, 70)), "sun": (250, 48, 18), "ridges": [(128, 10, 0.022, (208, 140, 84), 3), (140, 7, 0.04, (196, 150, 90), 8)],
+               "ground": (150,) + SAND, "foe_col": (70, 40, 36), "prop_y": 148, "palm_x": (120, 172, 306)},
+    "sea": {"sky": DAY, "sun": (250, 34, 13), "sea": 118, "ground": (156, (206, 184, 130), (190, 168, 112)), "hero_y": 112, "foe_flag_y": 84, "foe_y": 126,
+            "prop_y": 156, "palm_x": (146, 176, 300), "foe_col": (40, 40, 60)},
+    "mountain": {"sky": ((70, 80, 120), (220, 200, 200)), "ridges": [(92, 32, 0.03, (124, 120, 144), 5), (116, 22, 0.05, (92, 88, 110), 2), (138, 9, 0.06, (72, 66, 78), 9)],
+                 "ground": (152, (88, 78, 70), (102, 90, 80)), "foe_col": (44, 38, 48), "prop_y": 150},
+    "snow": {"sky": NIGHT, "stars": 100, "ridges": [(128, 12, 0.025, (176, 188, 216), 4), (140, 6, 0.04, (204, 214, 234), 7)],
+             "ground": (150, (222, 230, 244), (198, 208, 228)), "foe_col": (36, 30, 46), "weather": "snow", "prop_y": 148},
+    "jungle": {"sky": ((70, 110, 110), (190, 214, 180)), "ridges": [(108, 18, 0.03, (70, 110, 90), 6)], "props": ["jungle"], "jungle_y": 116,
+               "ground": (152, (44, 74, 42), (54, 88, 50)), "foe_col": (24, 40, 30), "prop_y": 146},
+    "city": {"sky": ((60, 50, 80), (220, 150, 110)), "skyline": (150, (44, 36, 56), (255, 206, 120), 21, 1.1), "ground": (156, (58, 52, 60), (70, 62, 70)),
+             "foe_col": (28, 20, 32), "foe_flag_y": 74, "foe_y": 126, "prop_y": 152},
+    "night": {"sky": NIGHT, "stars": 130, "moon": (268, 32, 11), "ridges": [(126, 14, 0.028, (34, 38, 70), 3), (140, 8, 0.05, (26, 28, 52), 6)],
+              "ground": (150, (40, 40, 58), (48, 48, 68)), "foe_col": (14, 12, 26), "prop_y": 148, "palm_x": (140, 172, 300)},
+    "harbor": {"sky": DUSK, "sun": (120, 104, 16), "sea": 128, "skyline": (130, (56, 46, 70), (255, 206, 120), 31, 0.7), "ground": (156, (74, 66, 70), (86, 78, 80)),
+               "hero_y": 112, "foe_flag_y": 70, "foe_y": 126, "foe_col": (34, 26, 40), "prop_y": 154},
+    "factory": {"sky": ((90, 60, 70), (230, 150, 90)), "props": ["factories"], "ground": (150, (66, 62, 62), (78, 72, 70)), "foe_col": (34, 24, 28), "foe_flag_y": 64, "prop_y": 150},
+    "steppe": {"sky": ((90, 130, 180), (240, 220, 170)), "sun": (60, 60, 14), "ridges": [(124, 7, 0.018, (170, 160, 96), 2), (138, 5, 0.03, (156, 140, 74), 5)],
+               "ground": (148, (168, 148, 76), (152, 132, 64)), "foe_col": (70, 56, 40), "prop_y": 146},
+}
+
+
+def scene_for(faction, art, seed):
+    """The compose() spec of a mission's "art"."""
+    biome, foes, foe_units, hero_units, opts = art
+    c = dict(BIOMES[biome])
+    c.update(hero=faction, foes=foes, foe_units=foe_units, hero_units=hero_units)
+    c["ridges"] = [(y, amp, freq, col, sd + seed * 11) for (y, amp, freq, col, sd) in c.get("ridges", [])]
+    if "skyline" in c:
+        y, col, lit, sd, tall = c["skyline"]
+        c["skyline"] = (y, col, lit, sd + seed * 7, tall)
+    o = dict(opts)
+    if "sky" in o:
+        name = o.pop("sky")
+        c["sky"] = SKIES[name]
+        if name == "NIGHT":
+            c.pop("sun", None)
+            c.update(stars=120, moon=(270, 30, 10))
+        elif name in ("DUSK", "DAWN"):
+            c.pop("stars", None)
+            c.pop("moon", None)
+            c["sun"] = (150 + (seed * 37) % 110, 104, 17)
+    if o.pop("skyline", False):
+        c["skyline"] = (146, (26, 24, 46), (255, 206, 120), 5 + seed * 7, 0.6)
+    if o.pop("domes", False):
+        c.update(domes=140, dome_col=(96, 62, 70))
+    if "boat" in o:
+        c["boat_flag"] = o.pop("boat")
+    props = list(c.get("props", [])) + [p for p in o.pop("props", []) if p not in c.get("props", [])]
+    c["props"] = props
+    c.update(o)
+    if "boats" in props and c.get("sea") is None:
+        c["sea"] = 126
+    return c
+
+
+sys.path.insert(0, os.path.join(R.ROOT, "tools"))
+from story import CAMPAIGNS  # noqa: E402
+
+for _cid, _camp in CAMPAIGNS.items():
+    for _i, _m in enumerate(_camp["missions"]):
+        if "art" in _m:
+            COMPOSED["%s_m%d" % (_cid, _i + 1)] = scene_for(_camp["faction"], _m["art"], _i + 1)
+
 SCENES = {"ch1": ch1, "ch2": ch2, "ch3": ch3, "ch4": ch4, "ch5": ch5, "epilogue": epilogue, "defeat": defeat}
 for _name, _spec in COMPOSED.items():
     SCENES[_name] = (lambda sp: (lambda: compose(sp)))(_spec)
@@ -636,10 +711,13 @@ for _cid, _faction in (("corporate", CO), ("horde", HO), ("coalition", CA), ("fu
     SCENES["defeat_" + _cid] = (lambda f: (lambda: defeat_of(f)))(_faction)
 
 
-def main():
+def main(only):
+    """only: names to draw (or prefixes ending in "*"); nothing = everything"""
     os.makedirs(OUT, exist_ok=True)
     shots = []
     for name, fn in SCENES.items():
+        if only and not any(name == o or (o.endswith("*") and name.startswith(o[:-1])) for o in only):
+            continue
         g = fn()
         g.save(os.path.join(OUT, name + ".png"), 4)
         shots.append(g)
@@ -650,4 +728,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

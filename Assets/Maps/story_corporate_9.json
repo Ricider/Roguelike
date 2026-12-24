@@ -1,0 +1,370 @@
+{
+ "id": "story_corporate_9",
+ "name": "Cold Storage",
+ "blurb": "The Khan bought three warheads. The board has decided it was a rental.",
+ "grid_w": 57,
+ "grid_h": 40,
+ "wraps": false,
+ "lon0": 145.0,
+ "lon_span": 75.0,
+ "lat_top": 72.0,
+ "lat_bot": 50.0,
+ "americas_split": false,
+ "rows": [
+  "ssss.....................................................",
+  "sssss....................sss...............ss............",
+  "sssssssssss..............s...............sssssss.........",
+  "sssssssssss.............s..............sssssssssssssss...",
+  "ssssssssssssssssss.ssssss..............ssssssssssssssssss",
+  "ssssssssssssssssss.sssssss............sssssssssssssssssss",
+  "ssssssssssssssssssssssssssss.........ssssssssssssssssssss",
+  "sssssssssssssssssssssssssssss........ssssssssssssssssssss",
+  "ssssssssssssssssssssssssssssss.........ssssssssssssssssss",
+  "sssssssssssssssssssssssssssssssss......ssssssssssssssssss",
+  "gggggggggggggggggmgmmmmmmmmmmmmmggg..gg.ggggggggggggggggg",
+  "ggggggggggggggggggmmmmmmmg.mmmmgg.ggggggggggggggggggggggg",
+  "gggggggggggggggggmmmmmmmmmm..mmm....ggggggggggggggggggggg",
+  "gggggggggggggggggmgmgmmgm.....mg.....gggggggggggggggggggm",
+  "gggggggggggggggggggmmmmmm.......g........gggggggggggggggg",
+  "ggggggggggggggggggggggggg.......gg.....ggjjjggmmmmmmmmjjm",
+  "gggggggggggggggggggggggggg............ggggjjjjmmmmmmmmjjg",
+  "gggggggggggggggggggggggg.g...........ggggjjjjjjmmmmmmmjgm",
+  "ggggggggggggggggggggggg..............ggggggjjjjmmmmmmmmjg",
+  "gggggggg...g..ggggggg................ggggjjjjjmjjmmmmmjgm",
+  "gggggggg...g.ggggggg.................gggggjjjjjjjjj.jjgjg",
+  "ggggggg.....ggggg.g.................g.gggjjjjjj.jj...jjgm",
+  "ggggjjj.....jj..........................ggjjjjj.jj......g",
+  "....jjj....jj...........................ggjjjj...........",
+  "...........jg.............................j.jjg..........",
+  ".........jjjg..............................gg............",
+  ".........mmjjj.............................ggggg.........",
+  "........jjmjj.............................gg.............",
+  "........jmmmjg............................g..............",
+  ".......jjmmm............................gg...............",
+  "........jmmmg..........................gg................",
+  ".......ggmmm..........................g..................",
+  "........gmmm.............................................",
+  "........gmm..............................................",
+  "........ggm..............................................",
+  "........gm...............................................",
+  "........gg...............................................",
+  "........g................................................",
+  ".........................................................",
+  "........................................................."
+ ],
+ "nations": [
+  {
+   "name": "Corporate Troops",
+   "capital": "Provideniya",
+   "x": 31,
+   "y": 13,
+   "seeds": []
+  },
+  {
+   "name": "Horde",
+   "capital": "Magadan",
+   "x": 4,
+   "y": 22,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "1111.....................................................",
+  "11111....................111.............................",
+  "11111111111..............1...............................",
+  "11111111111.............1................................",
+  "111111111111111111.111111................................",
+  "111111111111111111.1111111...............................",
+  "1111111111111111111111110000.............................",
+  "11111111111111111111111000000............................",
+  "111111111111111111111111000000...........................",
+  "111111111111111111111110000000000........................",
+  "11111111111111111111111100000000000......................",
+  "11111111111111111111111000.000000........................",
+  "111111111111111111111111000..000.........................",
+  "1111111111111111111111100.....00.........................",
+  "1111111111111111111111110.......0........................",
+  "1111111111111111111111100.......00.......................",
+  "11111111111111111111111111...............................",
+  "111111111111111111111111.1...............................",
+  "11111111111111111111111..................................",
+  "11111111...1..1111111....................................",
+  "11111111...1.1111111.....................................",
+  "1111111.....11111.1......................................",
+  "1111111.....11...........................................",
+  "....111....11............................................",
+  "...........11............................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  ".........................................................",
+  "........................................................."
+ ],
+ "void": [
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "..................................xxxxxxxxxxxxxxxxxxxxxxx",
+  "...................................xxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 9,
+ "story_campaign": "corporate",
+ "extras": [
+  {
+   "nation": "Horde",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     66.5,
+     164.0
+    ]
+   },
+   "hp": 40,
+   "id": "s1",
+   "tag": "silo"
+  },
+  {
+   "nation": "Horde",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     62.0,
+     156.5
+    ]
+   },
+   "hp": 40,
+   "id": "s2",
+   "tag": "silo"
+  },
+  {
+   "nation": "Horde",
+   "card": "Anti Aircraft",
+   "count": 2,
+   "at": {
+    "next_to": "s1"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 2,
+   "at": {
+    "next_to": "s2"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "border": "Corporate Troops"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Wall",
+   "count": 2,
+   "at": {
+    "next_to": "s1"
+   }
+  },
+  {
+   "nation": "Horde",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "near": [
+     59.8,
+     150.8
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Fighter Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     64.6,
+     -173.4
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Rocket Launcher",
+   "count": 2,
+   "at": {
+    "border": "Horde"
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Drone",
+   "count": 2,
+   "at": {
+    "near": [
+     64.6,
+     -173.4
+    ]
+   }
+  },
+  {
+   "nation": "Corporate Troops",
+   "card": "Bomber Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     64.6,
+     -173.4
+    ]
+   },
+   "turn": 3
+  }
+ ],
+ "setup": {
+  "Corporate Troops": {
+   "influence": 120,
+   "max_hp": 110
+  },
+  "Horde": {
+   "max_hp": 120
+  }
+ },
+ "forces": {
+  "title": "Two Silos",
+  "lines": [
+   "The silos are guarded as [Interceptors], marked in red: they block most of every shot with [Range] or wings at anything within 3 hexes, themselves included. Go in [on the ground], or empty the Horde's Money first.",
+   "[Anti Aircraft] stands beside the first silo. Tanks before planes.",
+   "Voss is driving up from Magadan with armour in round 5. Be gone before he is annoyed."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "destroy",
+    "text": "Destroy both missile silos",
+    "tag": "silo",
+    "id": "destroy_silo"
+   }
+  ],
+  "fail": [
+   {
+    "type": "turns",
+    "n": 20,
+    "rule": "Finish within 20 rounds",
+    "text": "Marshal Voss arrived with half the Horde, and the landing was over."
+   }
+  ],
+  "bonus": [
+   {
+    "type": "intact",
+    "text": "Get out without collapsing once",
+    "id": "bonus_intact_",
+    "reward": {
+     "influence": 40
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 6
+    },
+    "radio": [
+     [
+      "voss",
+      "Thieves in my snow! You sold us the thing, and now you want it back? In my village we would have a word for that. Several words."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 9
+    },
+    "radio": [
+     [
+      "herald",
+      "Launch detected. I am sorry, Commander. It is one of ours."
+     ]
+    ],
+    "do": [
+     {
+      "strike": {
+       "by": "Horde",
+       "card": "Nuke",
+       "near": [
+        64.73,
+        177.0
+       ]
+      }
+     }
+    ],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": [
+   "Nuke"
+  ]
+ }
+}

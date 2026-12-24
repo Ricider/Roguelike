@@ -1,0 +1,386 @@
+{
+ "id": "story_mercenaries_10",
+ "name": "Severance Pay",
+ "blurb": "Somewhere warm, with a sea view. It is only four thousand kilometres.",
+ "grid_w": 50,
+ "grid_h": 35,
+ "wraps": false,
+ "lon0": -18.0,
+ "lon_span": 70.0,
+ "lat_top": 26.0,
+ "lat_bot": 0.0,
+ "americas_split": false,
+ "rows": [
+  "..dgddddddddddddddddddddddddddgdddgggg.ddddddddddd",
+  "..ddddgddddddddddddddddddddddddddgdgg..dddddddddd.",
+  "..ddddddddddddddddddddddddddddddgdgdgd..dddddddddd",
+  ".dgddddddddddddddddddddddddddddgdddggd..dddddddddd",
+  ".dgddddddddddddddddddddddddddddgddddgdd..ddddddddd",
+  "ddddgddddddddddddddddddddddddggdddddggg.dddddddddd",
+  ".ddddddddddddddddddddddddddddddddgdgggd..ddddddddd",
+  ".ggddddddddddddddddddddddddddgdddgdggdg..ddddddddd",
+  ".gddgddddddddddddddddddddddddddgdgddgddd..dddddddd",
+  ".ggdgddddddddddddddddddddddddgddgdgdggg...dddddddd",
+  ".ggdgddddddddddddddddddddddddddddgddggdg..dddddddd",
+  ".gddgddddddddddddddddddddgddgdddddgdgddg..ddddddgg",
+  ".dgggdddddgggddgddddgdddgdddgdddgdgggdddd..gdddddd",
+  "gdgddddgdddggdddgdgdgddgdgdddggggdddgdgdd..dgdgddg",
+  ".gddddggdddggddddggddddddgdggddddggdggddgg.gddgddd",
+  "gggggggggggggggggggggggggggggggggggggggggg.ggggg..",
+  ".gggggggggggggggggggggggggggggggggggggggggg.ggg...",
+  "ggggggggggggggggggggggggggggggggggggggggggggg.....",
+  ".ggggggggggggggggggggggggggggggggggggggggggg......",
+  ".ggggggggggggggggggggggggggggggggggggggggmg....gg.",
+  "..gggggggggggggggggggggggggggggggggggggmmggg..ggg.",
+  "..ggggggggggggggggggggggggggggggggggggmmmmggggggg.",
+  "...ggggggggggggggggggggggggggggggggggggmgmggggggg.",
+  "...gggggggggggggggggggggggggggggggggggmmmggggggg..",
+  "....gggggggggggggggggggggggggggggggggggmmmggggggg.",
+  "....ggggggggggggggggggggggggggggggggggmmmmgggggg..",
+  ".....ggggggggggggggggggggggggggggggggggmmmgggggg..",
+  ".....gggggggg...ggggggggggggggggggggggmmmmggggg...",
+  "......ggg..g.....ggggjjjjjjjgjjjjggggggmmmggggg...",
+  "...................gjjjgjgjjjgjjjjgggggmmggggg....",
+  "....................ggjjjjjgjjjjgjgggggmmmgggg....",
+  "...................jjjjjjjjjjjjgjjggggmmmmggg.....",
+  "....................gjjjjjjjjjjjjjgggggmmmggg.....",
+  "...................jgjjjjjjjjjjjggggggmmmmgg......",
+  "...................jgjjjjjjjjjjjjggggggmmmgg......"
+ ],
+ "nations": [
+  {
+   "name": "Mercenaries",
+   "capital": "Agadez",
+   "x": 18,
+   "y": 12,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Bamako",
+   "x": 6,
+   "y": 17,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  ".111111111111100000000............................",
+  ".111111111111110000000............................",
+  "1111111111111100000000............................",
+  ".111111111111110000000............................",
+  ".111111111111100000000............................",
+  ".111111111111110000000............................",
+  ".111111111111100000000............................",
+  ".111111111111110000000............................",
+  ".111111111111100000000............................",
+  ".111111111111110000000............................",
+  "1111111111111100000000............................",
+  ".111111111111110000000............................",
+  "1111111111111100000000............................",
+  ".111111111111110000000............................",
+  "1111111111111100000000............................",
+  ".111111111111111111111............................",
+  ".111111111111111111111............................",
+  "..11111111111111111111............................",
+  "..11111111111111111111............................",
+  "...1111111111111111111............................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  "..................................................",
+  ".................................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "......................xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 10,
+ "story_campaign": "mercenaries",
+ "extras": [
+  {
+   "nation": "Mercenaries",
+   "card": "Infantry",
+   "count": 1,
+   "at": {
+    "near": [
+     16.97,
+     7.99
+    ]
+   },
+   "hp": 50,
+   "tag": "crew",
+   "pace": 3
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Special Ops",
+   "count": 1,
+   "at": {
+    "near": [
+     16.97,
+     7.99
+    ]
+   },
+   "hp": 50,
+   "tag": "crew",
+   "pace": 3
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 1,
+   "at": {
+    "near": [
+     16.97,
+     7.99
+    ]
+   },
+   "hp": 50,
+   "tag": "crew",
+   "pace": 3
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Howitzer",
+   "count": 1,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Fighter Jet",
+   "count": 1,
+   "at": {
+    "near": [
+     16.97,
+     7.99
+    ]
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Peace Keepers"
+   }
+  },
+  {
+   "nation": "Mercenaries",
+   "card": "Anti Aircraft",
+   "count": 1,
+   "at": {
+    "near": [
+     16.97,
+     7.99
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     13.51,
+     2.11
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     12.64,
+     -8.0
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Wall",
+   "count": 3,
+   "at": {
+    "border": "Mercenaries"
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Drone",
+   "count": 2,
+   "at": {
+    "near": [
+     16.77,
+     -3.0
+    ]
+   }
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     12.64,
+     -8.0
+    ]
+   },
+   "turn": 5
+  },
+  {
+   "nation": "Peace Keepers",
+   "card": "Fighter Jet",
+   "count": 1,
+   "at": {
+    "near": [
+     12.64,
+     -8.0
+    ]
+   },
+   "turn": 7
+  }
+ ],
+ "setup": {
+  "Mercenaries": {
+   "max_hp": 130,
+   "influence": 60,
+   "money": 60
+  },
+  "Peace Keepers": {
+   "max_hp": 140,
+   "influence": 80
+  }
+ },
+ "forces": {
+  "title": "The Veranda",
+  "lines": [
+   "Crow, Penny and Tusk are marked in green. Bring all three to [Dakar], within 2 hexes. It is a long way at [3 hexes] a turn, and [nobody gets left behind].",
+   "You have no home to defend any more, so do not defend it. Move everything together, all the way west.",
+   "The river road through Bamako is guarded. The desert road through Timbuktu is longer, and mostly just [Drones]."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "reach",
+    "text": "Bring Crow, Penny and Tusk to Dakar",
+    "tag": "crew",
+    "city": {
+     "name": "Dakar",
+     "hex": [
+      0,
+      15
+     ]
+    },
+    "n": 3,
+    "id": "reach_crew"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "crew",
+    "rule": "Nobody gets left behind",
+    "text": "There is an empty chair on the veranda.",
+    "all": false
+   }
+  ],
+  "bonus": [
+   {
+    "type": "break",
+    "text": "Break the Peace Keepers twice on the way",
+    "nation": "Peace Keepers",
+    "n": 2,
+    "id": "bonus_break_peacekeepers",
+    "reward": {
+     "influence": 50
+    }
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 5
+    },
+    "radio": [
+     [
+      "noor",
+      "Captain Crow, this is Analyst Noor. I got your postcard. We found the box in Khartoum. I am not able to thank you officially."
+     ],
+     [
+      "noor",
+      "Unofficially, the Bamako drones are being serviced for the next few days. Drive safely."
+     ]
+    ],
+    "do": [
+     {
+      "give": {
+       "Peace Keepers": {
+        "influence": -40,
+        "money": -60
+       }
+      }
+     }
+    ],
+    "id": "e0"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}

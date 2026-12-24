@@ -1,0 +1,437 @@
+{
+ "id": "story_coalition_10",
+ "name": "The Last Train to Calais",
+ "blurb": "Europe is lost. Two columns can still be saved.",
+ "grid_w": 43,
+ "grid_h": 50,
+ "wraps": false,
+ "lon0": -12.0,
+ "lon_span": 60.0,
+ "lat_top": 71.0,
+ "lat_bot": 34.0,
+ "americas_split": false,
+ "rows": [
+  "..........................sssss............",
+  "......................ssssssss.............",
+  ".....................sssssssssssss.........",
+  "...................sssssssssssssssss...ss..",
+  "...................sssssssssssssssssss..ss.",
+  "..................ssssssssssssssssssss..s.s",
+  "..................sssssssssssssss..ss.sssss",
+  ".................sssssss..sssssss....ssssss",
+  "................ssssssss..ssssssss.ssssssss",
+  "...............mmmmgjgg.jgggjggggjgggggjggj",
+  "..............mmmmmmjj..gjjjjjjjjgjjjgjgjjj",
+  "............ggmmmmmmj..gjgjjgjjjjjjjjjjjjjj",
+  "............ggggmmmmj...gjjjgjjjjjjjjjjjjjj",
+  "............ggmjjmjmj..gjgjjjjjjjjjjjjjjjjj",
+  "............ggggjjjjjj...gj..jjjjjjjjjjjjjj",
+  "............ggggjjjjj.....g.jjjjjjjjjjjjjjj",
+  ".............gg.gjjgj....jjgjjjjjjjjjjjjjjj",
+  "....gg..........gjjg.....jjjjjjjjjjjjjjjjjj",
+  "....ggg........g.gggg...j.jjjjjjjjjjjjgjjjg",
+  "....gg........gg.ggg...gjggjgjjjgjjjgggjgjj",
+  "....ggg.......gg.gg.....ggggggggggggggggggg",
+  "...gggg.......g.g......gggggggggggggggggggg",
+  "..gg..gg.......g.g..ggggggggggggggggggggggg",
+  ".ggg..gg.....gggggggggggggggggggggggggggggg",
+  "..gg.ggggg..ggggggggggggjgjjjjjjggggggggggg",
+  ".gg..gggg..ggggggggggggggjjjjjjgggggggggggg",
+  ".....ggggg.gggggggggggggggjjjjjgggggggggggg",
+  "....ggg..gggggggggggggggggggggggggggggggggg",
+  ".........gggggggggggggggggggggggggggggggggg",
+  ".......gggggggggggggggggmmmgggggggggggggggg",
+  ".....ggggggggggggggggggggmmgggggggggggggggg",
+  ".....gggggggmmgmmgggggggmmmgggggggggggggggg",
+  ".......ggggggmmmmmmgggggggggggggggggggggggg",
+  ".......gggggmmmmmggggggggggggg.gg..gggggggg",
+  "........gggggmmmmmgggggggggggg..gg.gggggggg",
+  ".......ggggggmmmm..ggmmgggggg...m..gggggggg",
+  ".......ggggggg.ggg..mmmmggggg........ggmgmm",
+  "..ggggggggg.g..ggm..mmmggggg.........mmmmmm",
+  "..gggggmmmm....gggm...mgggggg.........mmmmm",
+  ".ggggggggg....g..mgg..mgmmmg...ggg....mmmmg",
+  "..gggggggg....g...ggg.ggmmmggggggggggmgmggm",
+  "..gggggg......g....gg.ggg..gggggggggmmmmggg",
+  "..ggggggg.....gg....g..gg..ggggggggggmmmggg",
+  ".ggggggg...........g...gg..gggggggggmgmgggg",
+  "..gggggg..........gg....gg..ggmmmmmgggggggg",
+  "..ggggg..........gg....gg...ggmmmmmgggggggg",
+  "....gg...ggggggg........g....gggggggggggggg",
+  ".....g..gggggggg..................dggggggmg",
+  "....ggggggggggggg.........g.....g.mdddggggm",
+  "...mmmmmmmgggggg..................ddddggggm"
+ ],
+ "nations": [
+  {
+   "name": "Coalition Army",
+   "capital": "Paris",
+   "x": 9,
+   "y": 29,
+   "seeds": []
+  },
+  {
+   "name": "State Troops",
+   "capital": "Cologne",
+   "x": 13,
+   "y": 26,
+   "seeds": []
+  }
+ ],
+ "claims": [],
+ "start_owner": [
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........1111............................",
+  "...........1011............................",
+  ".........001111............................",
+  ".........000011............................",
+  ".......00000111............................",
+  ".......00000011............................",
+  ".......00000...............................",
+  ".......000000..............................",
+  ".......00000...............................",
+  "........0000000............................",
+  ".......00000000............................",
+  ".......0000000.............................",
+  ".......0000.0..............................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "...........................................",
+  "..........................................."
+ ],
+ "void": [
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx......xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx......xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx.....xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "story_chapter": 10,
+ "story_campaign": "coalition",
+ "extras": [
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 1,
+   "at": {
+    "near": [
+     43.6,
+     4.6
+    ]
+   },
+   "hp": 45,
+   "tag": "column",
+   "pace": 2
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 1,
+   "at": {
+    "near": [
+     45.6,
+     3.8
+    ]
+   },
+   "hp": 45,
+   "tag": "column",
+   "pace": 2
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Bomber Jet",
+   "count": 2,
+   "at": {
+    "near": [
+     48.86,
+     2.35
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Tank",
+   "count": 2,
+   "at": {
+    "near": [
+     49.26,
+     4.03
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Infantry",
+   "count": 3,
+   "at": {
+    "near": [
+     49.26,
+     4.03
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Wall",
+   "count": 4,
+   "at": {
+    "border": "State Troops"
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Special Ops",
+   "count": 2,
+   "at": {
+    "near": [
+     45.76,
+     4.84
+    ]
+   }
+  },
+  {
+   "nation": "Coalition Army",
+   "card": "Interceptor",
+   "count": 1,
+   "at": {
+    "near": [
+     50.95,
+     1.86
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Infantry",
+   "count": 4,
+   "at": {
+    "border": "Coalition Army"
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Special Ops",
+   "count": 1,
+   "at": {
+    "near": [
+     50.85,
+     4.35
+    ]
+   }
+  },
+  {
+   "nation": "State Troops",
+   "card": "Tank",
+   "count": 3,
+   "at": {
+    "near": [
+     50.85,
+     4.35
+    ]
+   },
+   "turn": 4
+  },
+  {
+   "nation": "State Troops",
+   "card": "Howitzer",
+   "count": 2,
+   "at": {
+    "near": [
+     50.94,
+     6.96
+    ]
+   },
+   "turn": 6
+  }
+ ],
+ "setup": {
+  "State Troops": {
+   "max_hp": 220,
+   "influence": 100
+  },
+  "Coalition Army": {
+   "max_hp": 130,
+   "influence": 60,
+   "bio": 60,
+   "money": 80
+  }
+ },
+ "forces": {
+  "title": "Two Columns",
+  "lines": [
+   "The two columns are the [Infantry] marked in green: one at [Lyon], close to the front, one at Marseille, with a long way to go. They walk [2 hexes] a turn. Bring both within 2 hexes of [Calais].",
+   "Everything else you have is there to be shot at instead of them. That includes the Tanks. That includes, Finch says, the bombers.",
+   "The State Troops hold Brussels already, and their armour comes from there in round 4. Do not walk the coast road late."
+  ]
+ },
+ "mission": {
+  "objectives": [
+   {
+    "type": "reach",
+    "text": "Bring both columns to Calais",
+    "tag": "column",
+    "city": {
+     "name": "Calais",
+     "hex": [
+      9,
+      27
+     ]
+    },
+    "n": 2,
+    "id": "reach_column"
+   }
+  ],
+  "fail": [
+   {
+    "type": "protect",
+    "tag": "column",
+    "rule": "Lose neither column",
+    "text": "The boats at Calais waited until dawn, and sailed half empty.",
+    "all": false
+   }
+  ],
+  "bonus": [
+   {
+    "type": "reach",
+    "text": "Get both aboard before the armour closes in",
+    "tag": "column",
+    "city": {
+     "name": "Calais",
+     "hex": [
+      9,
+      27
+     ]
+    },
+    "n": 2,
+    "id": "bonus_fast",
+    "reward": {
+     "influence": 50
+    },
+    "by": 8
+   }
+  ],
+  "events": [
+   {
+    "when": {
+     "turn": 3
+    },
+    "radio": [
+     [
+      "finch",
+      "I can see the column from up here, sir. They're singing. The children, I mean. The general staff look awful."
+     ]
+    ],
+    "do": [],
+    "id": "e0"
+   },
+   {
+    "when": {
+     "turn": 6
+    },
+    "radio": [
+     [
+      "bekir",
+      "Field Marshal? The Major says there are children on that road. I have told the guns to have a long lunch. Do not tell anyone. I have a reputation now."
+     ]
+    ],
+    "do": [
+     {
+      "give": {
+       "State Troops": {
+        "money": -60
+       }
+      }
+     }
+    ],
+    "id": "e1"
+   }
+  ],
+  "decks": {},
+  "unlocks": []
+ }
+}
