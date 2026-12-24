@@ -132,7 +132,7 @@ func show_card(card: Card, info: Dictionary, anchor: Rect2, below: bool = false)
 		_stat(stats, "res://Assets/UI/heart.png", ("%d/%d" % [hp, hp_max]) if hp_max != hp else str(hp), hp_col, 22)
 	if card is Item:
 		var it := card as Item
-		_stat(stats, "res://Assets/UI/sword.png", ("%d to every enemy within %d hex%s" % [it.Damage, it.BlastRadius, "" if it.BlastRadius == 1 else "es"]) if it.Falloff <= 0 else ("%d at the hit, %d at %d hexes" % [it.Damage, it.damage_at(it.BlastRadius), it.BlastRadius]), Color.WHITE, 22)
+		_stat(stats, "res://Assets/UI/sword.png", ("%d to every card within %d hex%s" % [it.Damage, it.BlastRadius, "" if it.BlastRadius == 1 else "es"]) if it.Falloff <= 0 else ("%d at the hit, %d at %d hexes" % [it.Damage, it.damage_at(it.BlastRadius), it.BlastRadius]), Color.WHITE, 22)
 	elif card is Unit:
 		var dmg: int = int(info.get("dmg", (card as Unit).Damage))
 		var dmg_base: int = int(info.get("dmg_base", (card as Unit).Damage))
@@ -182,7 +182,8 @@ func show_card(card: Card, info: Dictionary, anchor: Rect2, below: bool = false)
 		_traits.visible = true
 	elif card is Item:
 		_trait_box("[One use]", "Fired, not placed: from one of your %s, at any hex in range, for its MoneyCost. Then it is gone (to the graveyard)." % (card as Item).launcher_text())
-		_trait_box("[Interceptable]", "An enemy Interceptor within %d hexes of the target shoots it down to half damage (costing that Interceptor 2 HP and its owner 6 Money). Your own cards in the blast are spared." % MapWar.INTERCEPTOR_RANGE)
+		_trait_box("[Interceptable]", "An enemy Interceptor within %d hexes of the target shoots it down to half damage (costing that Interceptor 2 HP and its owner 6 Money)." % MapWar.INTERCEPTOR_RANGE)
+		_trait_box("[Friendly fire]", "Your own units and buildings in the blast take the same damage as the enemy's. Only your flag is spared.")
 		_traits.visible = true
 	_click_through(_card_panel)
 	_click_through(_traits)

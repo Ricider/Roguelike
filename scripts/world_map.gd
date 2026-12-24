@@ -355,7 +355,14 @@ func _build_ui() -> void:
 	_hover_bar.text = "Pick a card below, then click a glowing hex. Click a unit to move it; drag a box (or Shift+click) to pick several. Scroll to zoom, right-drag to pan, H returns home."
 	_hover_bar.add_theme_font_size_override("font_size", 16)
 	_hover_bar.add_theme_color_override("font_color", Color(0.85, 0.86, 0.92))
+	# Always two lines tall and never wider than the map: were it to grow with its text,
+	# the map would shift under the mouse, onto another hex with another text, and jitter.
+	_hover_bar.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hover_bar.max_lines_visible = 2
+	_hover_bar.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_hover_bar.clip_text = true
 	map_col.add_child(_hover_bar)
+	_hover_bar.custom_minimum_size.y = ceilf(_hover_bar.get_line_height() * 2.0 + _hover_bar.get_theme_constant("line_spacing"))
 	var hand_panel := PanelContainer.new()
 	hand_panel.custom_minimum_size = Vector2(0, 118)
 	map_col.add_child(hand_panel)
@@ -914,7 +921,7 @@ func _engineer_notes(owner: String, t: Vector2i) -> Array:
 	if hurt > 0:
 		notes.append("[color=#7dff9a]Next turn: repairs %d building%s by up to %d HP.[/color]" % [hurt, "" if hurt == 1 else "s", MapWar.ENGINEER_REPAIR])
 	var loot := _engineer_loot_text(owner, t)
-	notes.append("[color=#ffd966]Next turn: %s.[/color]" % loot if loot != "" else "[color=#c8b89a]Not next to an enemy flag or a building that makes cards: nothing to steal.[/color]")
+	notes.append("[color=#ffd966]Next turn: %s.[/color]" % loot if loot != "" else "[color=#c8b89a]Not next to an enemy flag or building: nothing to steal.[/color]")
 	return notes
 
 # "steals a card from State Troops: Infantry 53%, Special Ops 21%", or "".
@@ -1104,7 +1111,7 @@ func _select_item(item: Item) -> void:
 		sites.append(l[0])
 	_view.group_marks = sites
 	_view.redraw_layers()
-	_hover_bar.text = "Fire %s from your %s (ringed): click a target in the orange area. Every enemy card and flag within %d hex%s of it takes %s. (Esc to cancel)" % [
+	_hover_bar.text = "Fire %s from your %s (ringed): click a target in the orange area. Every card within %d hex%s of it takes %s, yours too, and every enemy flag. (Esc to cancel)" % [
 		item.card_name, item.launcher_text(), item.BlastRadius, "" if item.BlastRadius == 1 else "es", _item_damage_text(item)]
 	_refresh_hand()
 
@@ -1125,10 +1132,15 @@ func _preview_item(t: Vector2i) -> void:
 	_view.range_zones = zones
 	var targets: Array = []
 	var cards := 0
+	var own := 0
 	for h in blast.keys():
 		var info := _war.unit_at(h)
-		if not info.is_empty() and str(info["owner"]) != _me():
-			targets.append(h)
+		if info.is_empty():
+			continue
+		targets.append(h)
+		if str(info["owner"]) == _me():
+			own += 1
+		else:
 			cards += 1
 	var flags := _war.flag_sites()
 	var flag_names: Array = []
@@ -1142,6 +1154,8 @@ func _preview_item(t: Vector2i) -> void:
 	var text := "Fire %s here: %s to %d enemy card%s" % [item.card_name, _item_damage_text(item), cards, "" if cards == 1 else "s"]
 	if not flag_names.is_empty():
 		text += " and %s's flag" % " and ".join(flag_names)
+	if own > 0:
+		text += " AND %d OF YOUR OWN" % own
 	if icpt.x >= 0:
 		text += " · %s's Interceptor covers it: half damage (%d where it lands)" % [str(_war.unit_at(icpt)["owner"]), item.damage_at(0, true)]
 	if item is Nuke:
@@ -1643,10 +1657,16 @@ func _play_item(n: String, item: Item, t: Vector2i, quick: bool = false) -> void
 		for cev in e.get("collapses", []):
 			for lk in cev.get("lost", []):
 				dead.append(str(lk))
+	var own_hit := 0
+	for e in entries:
+		if str(e["victim"]) == n:
+			own_hit += 1
 	var nuke: bool = ev["nuke"]
 	var icpt: Vector2i = ev["intercept_from"]
 	var who := "You" if n == _me() else "[color=#%s]%s[/color]" % [_nation_hex_color(n), n]
 	var line := "%s fire%s a %s: %d card%s hit, %d destroyed." % [who, "" if n == _me() else "s", item.card_name, entries.size(), "" if entries.size() == 1 else "s", kills]
+	if own_hit > 0:
+		line += " [color=#ff9a7a]%d of them %s own.[/color]" % [own_hit, "your" if n == _me() else "their"]
 	if icpt.x >= 0:
 		line += " [color=#7fd8ff]%s's Interceptor shoots it down to half damage.[/color]" % str(_war.unit_at(icpt)["owner"]) if not _war.unit_at(icpt).is_empty() else " [color=#7fd8ff]An Interceptor shoots it down to half damage.[/color]"
 	if nuke:

@@ -4,8 +4,8 @@ class_name Item
 # One-use weapons for the world-map war. An Item is bought in the shop with
 # Influence like any card and drawn into your hand, but instead of going onto the
 # map it is fired: pay its MoneyCost, pick a target hex within range of one of your
-# launch sites, and it lands there, hitting every enemy card (and enemy flag)
-# within BlastRadius hexes for Damage. Used up afterwards (it goes to the graveyard).
+# launch sites, and it lands there, hitting every card, its owner's too, and
+# every enemy flag within BlastRadius hexes for Damage. Used up afterwards (it goes to the graveyard).
 # An enemy Interceptor within reach of the target halves it (see MapWar.fire_item).
 
 var Damage: int = 0 # at the hex it hits

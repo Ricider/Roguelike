@@ -78,3 +78,23 @@ func test_world_map_nation_at_and_unknown():
 	assert_true(WorldMap.nation_by_name("Nope").is_empty(), "unknown nation empty")
 	assert_eq(WorldMap.nation_start("Nope"), Vector2i(-1, -1), "unknown start sentinel")
 	assert_eq(WorldMap.terrain_at(-1, 0), "ocean", "out of bounds is ocean")
+
+func test_long_hover_texts_never_resize_the_map():
+	var gs = get_node("/root/GameState")
+	var before := [gs.map_campaign, gs.map_war, gs.map_mode, gs.selected_player_name]
+	gs.start_map_campaign("State Troops", "europe")
+	var scene = load("res://scenes/WorldMap.tscn").instantiate()
+	add_child_autofree(scene)
+	for i in range(5):
+		await get_tree().process_frame
+	var size0: Vector2 = scene._view.size
+	for text in ["", "Short.", "A very long description of a hex and everything on it. ".repeat(3), "Even longer. ".repeat(60)]:
+		scene._hover_bar.text = text
+		for i in range(3):
+			await get_tree().process_frame
+		assert_eq(scene._view.size, size0, "%d characters: the map keeps its size" % text.length())
+	gs.map_campaign = before[0]
+	gs.map_war = before[1]
+	gs.map_mode = before[2]
+	gs.selected_player_name = before[3]
+	WorldMap.use_map("world")

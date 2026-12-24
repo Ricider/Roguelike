@@ -469,11 +469,14 @@ def draw_infantry(i, atk):
 
 
 def draw_engineer(i, atk):
-    """A soldier in a yellow hard hat, a wrench over the shoulder and a toolbox."""
+    """The builder: a hard hat (or the nation's own headgear), a tool and a kit at
+    its feet, all picked per nation in ENGINEER_KITS."""
+    nation = NATION_CTX["nation"] if NATION_CTX is not None else ""
+    kit = ENGINEER_KITS.get(nation, ENGINEER_KITS["State Troops"])
     top = list(SOLDIER_TOP)
-    hat = {0: "...YYYYY..........", 1: "..YYWWYYY.........", 2: "..YYYYYYYY........", 3: ".yyyyyyyyyy.......", 4: "...zssss..........",
-           11: ".pqqOOqqsss.......", 12: ".pqOqqOqqp........"}   # hi-vis braces, no rifle
-    for k, row in hat.items():
+    top[11] = ".pqqqqqqsss......."   # no rifle
+    top[12] = ".pqqqqqqqp........"
+    for k, row in kit["hat"].items():
         top[k] = row
     breathe = 1 if (i // 5) % 2 and not atk else 0
     swing = (0, -1, -2, -3, 2, 3, 2, 1)[(i // 2) % 8] if atk else 0
@@ -481,22 +484,18 @@ def draw_engineer(i, atk):
     def body(g):
         g.stamp(SOLDIER_LEGS, 8, 21)
         g.stamp(top, 8, 7 + breathe)
-        # wrench in the right hand
-        y = 17 + breathe + swing
-        g.r(20, y - 7, 2, 10, "3")
-        g.r(20, y - 7, 1, 10, "4")
-        g.r(18, y - 11, 2, 4, "4")
-        g.r(22, y - 11, 2, 4, "4")
-        g.r(19, y - 8, 4, 2, "4")
-        # toolbox on the ground
-        g.r(1, 22, 7, 5, HAZARD_RED)
-        g.r(1, 22, 7, 1, (240, 110, 100))
-        g.r(3, 20, 3, 1, "2")
-        g.p(3, 21, "2")
-        g.p(5, 21, "2")
-        g.r(4, 24, 1, 1, "Y")
+        b = 7 + breathe
+        # hi-vis vest: two bands and a belt over the uniform
+        for x in (11, 15):
+            g.r(x, b + 9, 1, 5, kit["vest"])
+        g.r(10, b + 12, 7, 1, kit["vest"])
+        g.p(13, b + 12, STEEL_HI)
+        ENGINEER_TOOLS[kit["tool"]](g, 17 + breathe + swing, i)
+        ENGINEER_PROPS[kit["prop"]](g, i)
 
     def fx(g):
+        ENGINEER_GLOW.get(kit["tool"], lambda *_: None)(g, 17 + breathe + swing, i)
+        ENGINEER_GLOW.get(kit["prop"], lambda *_: None)(g, 0, i)
         if atk and swing > 0:
             for k in range(4):      # sparks where the wrench lands
                 g.p(24 + (i * 3 + k * 2) % 5, 12 + (i + k * 3) % 6, "Y" if k % 2 else "W")
@@ -505,6 +504,231 @@ def draw_engineer(i, atk):
 
 
 HAZARD_RED = (200, 44, 40)
+HAZARD_ORANGE = (252, 132, 28)
+HIVIS = (214, 240, 60)
+STEEL = (138, 150, 172)
+STEEL_HI = (206, 216, 230)
+STEEL_LO = (84, 94, 116)
+HAFT = (150, 104, 58)
+HAFT_LO = (104, 70, 40)
+
+
+# Tools, held in the hand at (18, y), drawn upwards at x 19-27.
+def tool_wrench(g, y, i):
+    g.r(21, y - 6, 2, 10, STEEL)
+    g.r(21, y - 6, 1, 10, STEEL_HI)
+    g.r(19, y - 10, 2, 4, STEEL_HI)
+    g.r(23, y - 10, 2, 4, STEEL)
+    g.r(20, y - 7, 4, 2, STEEL_HI)
+
+
+def tool_pickaxe(g, y, i):
+    g.r(21, y - 8, 2, 13, HAFT)
+    g.r(22, y - 8, 1, 13, HAFT_LO)
+    g.r(18, y - 9, 8, 2, STEEL)
+    g.r(18, y - 9, 8, 1, STEEL_HI)
+    g.r(16, y - 8, 2, 2, STEEL)
+    g.p(15, y - 6, STEEL_LO)
+    g.r(26, y - 8, 2, 2, STEEL)
+    g.p(28, y - 6, STEEL_LO)
+
+
+def tool_shovel(g, y, i):
+    g.r(21, y - 5, 2, 11, HAFT)
+    g.r(22, y - 5, 1, 11, HAFT_LO)
+    g.r(20, y + 6, 4, 1, HAFT_LO)
+    g.r(19, y - 10, 6, 5, STEEL)
+    g.r(20, y - 12, 4, 2, STEEL)
+    g.r(19, y - 10, 1, 5, STEEL_HI)
+    g.r(20, y - 12, 1, 7, STEEL_HI)
+
+
+def tool_sledge(g, y, i):
+    g.r(21, y - 7, 2, 13, HAFT_LO)
+    g.r(21, y - 7, 1, 13, HAFT)
+    g.r(17, y - 11, 10, 5, STEEL_LO)
+    g.r(17, y - 11, 10, 1, STEEL)
+    g.r(17, y - 11, 1, 5, STEEL_HI)
+    g.r(26, y - 11, 1, 5, STEEL)
+
+
+def tool_plans(g, y, i):
+    """An unrolled blueprint held up in front."""
+    g.r(18, y - 7, 10, 8, (34, 92, 176))
+    g.r(18, y - 7, 10, 1, (232, 240, 250))
+    g.r(18, y, 10, 1, (232, 240, 250))
+    for x, yy, w, h in ((20, y - 5, 5, 1), (20, y - 5, 1, 4), (24, y - 5, 1, 4), (20, y - 2, 5, 1), (26, y - 4, 1, 1), (22, y - 3, 1, 1)):
+        g.r(x, yy, w, h, (170, 210, 250))
+
+
+def tool_hammer(g, y, i):
+    g.r(21, y - 4, 2, 9, HAFT)
+    g.r(22, y - 4, 1, 9, HAFT_LO)
+    g.r(18, y - 8, 7, 4, STEEL)
+    g.r(18, y - 8, 7, 1, STEEL_HI)
+    g.r(25, y - 7, 2, 2, STEEL_LO)
+
+
+def tool_drill(g, y, i):
+    g.r(19, y - 3, 6, 4, HAZARD_ORANGE)
+    g.r(19, y - 3, 6, 1, (255, 190, 110))
+    g.r(19, y + 1, 2, 4, "k")
+    g.r(18, y + 5, 4, 2, "k")
+    g.r(25, y - 2, 2, 2, STEEL_LO)
+    for x in range(27, 31):
+        g.p(x, y - 2 + ((x + i) % 2), STEEL_HI)
+
+
+def tool_cutter(g, y, i):
+    g.r(18, y - 3, 8, 3, "2")
+    g.r(18, y - 3, 8, 1, "4")
+    g.r(20, y, 2, 3, "1")
+    g.r(26, y - 2, 2, 1, STEEL_HI)
+
+
+ENGINEER_TOOLS = {"wrench": tool_wrench, "pickaxe": tool_pickaxe, "shovel": tool_shovel, "sledge": tool_sledge,
+                  "plans": tool_plans, "hammer": tool_hammer, "drill": tool_drill, "cutter": tool_cutter}
+
+
+# Kits on the ground at x 0-8, standing on y 27.
+def prop_toolbox(g, i):
+    g.r(1, 22, 7, 5, HAZARD_RED)
+    g.r(1, 22, 7, 1, (240, 110, 100))
+    g.r(3, 20, 3, 1, STEEL_LO)
+    g.p(3, 21, STEEL_LO)
+    g.p(5, 21, STEEL_LO)
+    g.p(4, 24, (255, 226, 80))
+
+
+def prop_dynamite(g, i):
+    for x in (1, 3, 5):
+        g.r(x, 21, 2, 6, HAZARD_RED)
+        g.r(x, 21, 1, 6, (240, 110, 100))
+    g.r(1, 23, 6, 1, (232, 202, 148))
+    g.r(4, 18, 1, 3, "t")
+    g.p(5, 17, "t")
+
+
+def prop_sandbags(g, i):
+    for x, y in ((0, 25), (4, 25), (2, 22)):
+        g.r(x, y, 4, 2, (178, 150, 104))
+        g.r(x, y, 4, 1, (214, 188, 138))
+        g.p(x, y + 1, (128, 104, 70))
+    g.r(3, 20, 3, 2, (178, 150, 104))
+    g.r(3, 20, 3, 1, (214, 188, 138))
+
+
+def prop_jerrycan(g, i):
+    g.r(1, 20, 6, 7, (96, 20, 26))
+    g.r(1, 20, 6, 1, (170, 48, 50))
+    g.r(1, 18, 3, 1, (96, 20, 26))
+    g.p(1, 19, (96, 20, 26))
+    g.p(5, 19, STEEL)
+    g.ln(2, 22, 5, 25, (170, 48, 50))
+    g.ln(5, 22, 2, 25, (170, 48, 50))
+
+
+def prop_cone(g, i):
+    g.r(0, 25, 8, 2, HAZARD_ORANGE)
+    for k, (x, w) in enumerate(((3, 2), (3, 2), (2, 4), (2, 4), (1, 6), (1, 6))):
+        g.r(x, 19 + k, w, 1, (250, 250, 250) if k in (2, 3) else HAZARD_ORANGE)
+
+
+def prop_anvil(g, i):
+    g.r(0, 20, 8, 2, STEEL)
+    g.r(0, 20, 8, 1, STEEL_HI)
+    g.r(2, 22, 4, 2, STEEL_LO)
+    g.r(1, 24, 6, 3, STEEL_LO)
+    g.r(2, 19, 4, 1, (255, 150, 50))
+
+
+def prop_tripod(g, i):
+    """A surveyor's level on its tripod."""
+    g.r(1, 16, 6, 3, HAZARD_ORANGE)
+    g.r(7, 17, 1, 1, "h")
+    g.r(3, 19, 2, 1, STEEL_LO)
+    g.ln(3, 20, 0, 26, HAFT)
+    g.ln(4, 20, 4, 26, HAFT)
+    g.ln(5, 20, 7, 26, HAFT)
+
+
+def prop_robot(g, i):
+    """A little helper drone on tracks."""
+    g.r(1, 20, 6, 4, "4")
+    g.r(1, 20, 6, 1, "5")
+    g.r(2, 21, 4, 2, "n")
+    g.r(0, 24, 8, 3, "k")
+    for x in range(0, 8, 2):
+        g.p(x + (i // 3) % 2, 25, "3")
+    g.r(4, 17, 1, 3, STEEL_LO)
+
+
+ENGINEER_PROPS = {"toolbox": prop_toolbox, "dynamite": prop_dynamite, "sandbags": prop_sandbags, "jerrycan": prop_jerrycan,
+                  "cone": prop_cone, "anvil": prop_anvil, "tripod": prop_tripod, "robot": prop_robot}
+
+
+# Lights and sparks (no outline): cutting flame, burning fuse, hot iron, robot eyes.
+def glow_cutter(g, y, i):
+    n = (3, 4, 2, 4)[(i // 2) % 4]
+    g.r(28, y - 3, 1, 3, (120, 255, 240, 150))
+    g.r(28, y - 2, min(n, 4), 1, (220, 255, 255))
+
+
+def glow_fuse(g, _y, i):
+    g.p(6, 16, (255, 240, 150))
+    for dx, dy in (((1, 0), (0, -1)) if (i // 2) % 2 else ((1, -1), (-1, -1))):
+        g.p(6 + dx, 16 + dy, (252, 146, 34))
+
+
+def glow_iron(g, _y, i):
+    g.r(2 + (i // 5) % 2, 19, 3, 1, (255, 232, 140))
+    t = (i % 20) / 20.0
+    g.p(3, int(18 - t * 5), (255, 170, 60, int(230 * (1 - t))))
+
+
+def glow_robot(g, _y, i):
+    x = (2, 3, 4, 3)[(i // 5) % 4]
+    g.r(x, 21, 2, 1, (120, 255, 240))
+    if blink(i):
+        g.p(4, 16, (255, 80, 80))
+
+
+ENGINEER_GLOW = {"cutter": glow_cutter, "dynamite": glow_fuse, "anvil": glow_iron, "robot": glow_robot}
+
+# Headgear rows (see SOLDIER_TOP), hi-vis colour, tool and kit of each nation's Engineer.
+ENGINEER_KITS = {
+    "State Troops": {   # yellow hard hat with a red star badge
+        "hat": {0: "...YYYYY..........", 1: "..YYWWYYY.........", 2: "..YYYYYRYY........", 3: ".yyyyyyyyyyy......", 4: "...zssss.........."},
+        "vest": HAZARD_ORANGE, "tool": "wrench", "prop": "toolbox"},
+    "Insurgents": {     # chequered shemagh, goggles pushed up on it
+        "hat": {0: "....vwwv..........", 1: "...vRvRvv.........", 2: "..kkghkghk........", 3: "..vRvRvRvvv.......", 4: ".uvvvvvvvvv.......",
+                5: ".v.zssss..........", 6: ".v.zssKs..........", 7: ".u.vRvRvv.........", 8: "....vvvv.........."},
+        "vest": (232, 202, 148), "tool": "pickaxe", "prop": "dynamite"},
+    "Fundamentalists": {  # dark headwrap, welding mask tipped up over the brow
+        "hat": {0: "....nnnnn.........", 1: "...n22222n........", 2: "..n23333332.......", 3: "..RRkkkkk22.......", 4: "..nnnnnnnnn.......",
+                8: "...kkkkk.........."},
+        "vest": (176, 102, 220), "tool": "shovel", "prop": "sandbags"},
+    "Mercenaries": {    # black hard hat with a lit headlamp, shades
+        "hat": {0: "...kkkkk..........", 1: "..k222kkkk........", 2: "..kkkkkkRWW.......", 3: ".kkkkkkkkkkk......", 4: "...zssss..........",
+                6: "...znnnnn........."},
+        "vest": (214, 40, 44), "tool": "sledge", "prop": "jerrycan"},
+    "Peace Keepers": {  # UN-blue hard hat with ear defenders
+        "hat": {0: "...CCCCC..........", 1: "..RCWWCRR.........", 2: "..RRRRRRRR........", 3: ".eeeeeeeeeee......", 4: "..kkssss..........",
+                5: "..kkssss.........."},
+        "vest": HIVIS, "tool": "plans", "prop": "cone"},
+    "Horde": {          # fur hat, a smith's leather apron look
+        "hat": {0: "...tuuuut.........", 1: "..tuvuvuvt........", 2: "..uuuuRuuu........", 3: ".tuvuvuvuvut......", 4: ".tuuuuuuuuut......",
+                5: ".tuzssss..........", 6: ".tuzssKs..........", 7: "..tuuuuss.........", 8: "...tuuut.........."},   # and a beard
+        "vest": (150, 92, 50), "tool": "hammer", "prop": "anvil"},
+    "Coalition Army": {  # green hard hat, goggles down, headset
+        "hat": {0: "...RRRRR..........", 1: "..RRWWRRR.........", 2: "..RRRRRRRR........", 3: ".eeeeeeeeeee......", 4: "...zssss..........",
+                5: "...kghghk.........", 6: "...kghghk.........", 7: "..kzsssss.........", 8: "..kkkzss.........."},
+        "vest": HIVIS, "tool": "drill", "prop": "tripod"},
+    "Corporate Troops": {  # sealed helmet with a neon visor
+        "hat": {0: "....2222..........", 1: "...23MM32.........", 2: "..233MM332........", 3: "..222MM2222.......", 4: "..1111111111......",
+                5: "...1RRRRR.........", 6: "...1RRWRR.........", 7: "...12222s.........", 8: "....1222.........."},
+        "vest": (40, 226, 196), "tool": "cutter", "prop": "robot"},
+}
 
 
 def draw_specops(i, atk):
@@ -2691,7 +2915,7 @@ def nation_frames(nation, card):
         SOLDIER_TOP = top
         SPECOPS_TOP = [r.replace("GG", "RR") for r in SPECOPS_TOP]
         TANK_TURRET = [r.replace("W", "q") for r in TANK_TURRET]   # the decal replaces the white star
-        NATION_CTX = {"style": st, "card": card, "ref": {}}
+        NATION_CTX = {"style": st, "card": card, "ref": {}, "nation": nation}
         return [CARDS[card](i, False) for i in range(FR)]
     finally:
         PAL.clear()

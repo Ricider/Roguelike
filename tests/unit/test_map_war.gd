@@ -1182,7 +1182,7 @@ func test_upkeep_comes_out_of_the_turns_income():
 	assert_eq(p.BioSupply, 0, "never below 0")
 
 # --- where buildings may go -----------------------------------------------------------
-func test_buildings_go_near_the_flag_buildings_or_infantry():
+func test_buildings_go_near_the_flag_buildings_or_engineers():
 	var w := _zone_war() # A owns row 10 from 0 to 24, flag at 0
 	var p: Player = w.players[A]
 	var wall := Wall.new()
@@ -1193,25 +1193,24 @@ func test_buildings_go_near_the_flag_buildings_or_infantry():
 	w._put(A, Housing.new(), Vector2i(5, 10))
 	assert_eq(w.can_place(A, wall, Vector2i(10, 10)), "", "5 from the Housing")
 	assert_ne(w.can_place(A, wall, Vector2i(11, 10)), "", "but no further")
-	# an Infantry lets you build 2 hexes around it, however far from home
-	var inf := Infantry.new()
-	w._put(A, inf, Vector2i(20, 10))
-	assert_eq(w.can_place(A, wall, Vector2i(18, 10)), "", "2 hexes from your Infantry")
+	# an Engineer lets you build 2 hexes around it, however far from home
+	w._put(A, Engineer.new(), Vector2i(20, 10))
+	assert_eq(w.can_place(A, wall, Vector2i(18, 10)), "", "2 hexes from your Engineer")
 	assert_eq(w.can_place(A, wall, Vector2i(22, 10)), "", "either side")
 	assert_ne(w.can_place(A, wall, Vector2i(17, 10)), "", "3 is too far from it")
 	# other units don't count, nor do dead ones or other nations' cards
 	w._remove(MapCampaign.key_of(20, 10))
-	w._put(A, Tank.new(), Vector2i(20, 10))
-	assert_ne(w.can_place(A, wall, Vector2i(21, 10)), "", "a Tank is no builder")
-	w._put(B, Infantry.new(), Vector2i(23, 10)) # standing on A's land
-	assert_ne(w.can_place(A, wall, Vector2i(22, 10)), "", "an enemy Infantry doesn't help you build")
+	w._put(A, Infantry.new(), Vector2i(20, 10))
+	assert_ne(w.can_place(A, wall, Vector2i(21, 10)), "", "Infantry are no builders any more")
+	w._put(B, Engineer.new(), Vector2i(23, 10)) # standing on A's land
+	assert_ne(w.can_place(A, wall, Vector2i(22, 10)), "", "an enemy Engineer doesn't help you build")
 	var dead := Housing.new()
 	w._put(A, dead, Vector2i(15, 10))
 	assert_eq(w.can_place(A, wall, Vector2i(17, 10)), "", "a standing Housing does")
 	dead.HitPoints = 0
 	assert_ne(w.can_place(A, wall, Vector2i(17, 10)), "", "a fallen one doesn't")
 	# still only on your own land
-	w._put(A, Infantry.new(), Vector2i(24, 9))
+	w._put(A, Engineer.new(), Vector2i(24, 9))
 	assert_ne(w.can_place(A, wall, Vector2i(25, 10)), "", "never outside your borders")
 
 func test_ai_builds_only_inside_the_zone():

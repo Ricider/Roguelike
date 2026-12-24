@@ -70,18 +70,17 @@ func test_repairs_own_adjacent_buildings_once():
 
 func test_what_each_building_gives():
 	var w := _war()
-	assert_eq(w.cards_made_at(B, "Wall"), {})
-	assert_eq(w.cards_made_at(B, "Hospital"), {})
-	assert_eq(w.cards_made_at(B, "Interceptor"), {})
 	var made := func(site: String) -> Array:
 		var out: Array = w.cards_made_at(B, site).keys()
 		out.sort()
 		return out
-	assert_eq(made.call("Barracks"), ["Engineer", "Infantry", "Missile", "Special Ops"])
-	assert_eq(made.call("Housing"), ["Engineer", "Infantry", "Special Ops"])
-	assert_eq(made.call("Factory"), ["Artilery", "Drone", "Rocket Launcher", "Tank"])
-	assert_eq(made.call("Corporation"), ["Drone"])
-	assert_eq(made.call("Airport"), ["Bomber Jet", "Drone", "Fighter Jet", "Missile"])
+	assert_eq(made.call("Barracks"), ["Barracks", "Engineer", "Infantry", "Missile", "Special Ops"], "what it makes, and itself")
+	assert_eq(made.call("Housing"), ["Engineer", "Housing", "Infantry", "Special Ops"])
+	assert_eq(made.call("Factory"), ["Artilery", "Drone", "Factory", "Rocket Launcher", "Tank"])
+	assert_eq(made.call("Corporation"), ["Corporation", "Drone"])
+	assert_eq(made.call("Airport"), ["Airport", "Bomber Jet", "Drone", "Fighter Jet", "Missile"])
+	for site in ["Wall", "Hospital", "Interceptor"]:
+		assert_eq(made.call(site), [site], "just the building")
 	assert_eq(made.call("flag"), ["Artilery", "Drone", "Engineer", "Infantry", "Missile", "Nuke", "Rocket Launcher", "Special Ops", "Tank"])
 	assert_false(w.cards_made_at("Insurgents", "Barracks").has("Missile"), "only what that enemy has: no Missiles for the Insurgents")
 	assert_false(w.cards_made_at("Insurgents", "flag").has("Nuke"))
@@ -91,15 +90,23 @@ func test_odds_follow_influence_cost():
 	var bar := w.cards_made_at(B, "Barracks")
 	assert_almost_eq(bar["Engineer"] / bar["Missile"], 2.0, 0.001, "30 against 60 Influence: twice as likely")
 	var flag := w.cards_made_at(B, "flag")
-	assert_almost_eq(flag["Missile"] / bar["Missile"], 10.0, 0.001, "Missiles count 10x at a flag")
-	assert_almost_eq(flag["Nuke"], 10.0 / 240.0, 0.0001)
+	# at a flag: 10x the weight, then half (Missile) and 30% (Nuke) of the chance that gives
+	var units := 0.0
+	var total := 0.0
+	for cn in flag.keys():
+		total += flag[cn]
+		if not cn in ["Missile", "Nuke"]:
+			units += flag[cn]
+	var full := units + 10.0 / 60.0 + 10.0 / 240.0
+	assert_almost_eq(flag["Missile"] / total, 0.5 * (10.0 / 60.0) / full, 0.0001, "a Missile is half as likely as at 10x")
+	assert_almost_eq(flag["Nuke"] / total, 0.3 * (10.0 / 240.0) / full, 0.0001, "a Nuke 70% less likely")
 	assert_almost_eq(flag["Infantry"], bar["Infantry"], 0.0001, "units don't")
 	# the draws match the odds
 	w._put(B, Barracks.new(), Vector2i(16, 11))
 	var at := MapCampaign.wrapped_neighbors(Vector2i(16, 11))[1] as Vector2i
 	w._put(A, Engineer.new(), at)
 	var loot := w.engineer_loot(A, at)
-	assert_eq(_names(loot), ["Engineer", "Infantry", "Missile", "Special Ops"])
+	assert_eq(_names(loot), ["Barracks", "Engineer", "Infantry", "Missile", "Special Ops"])
 	var seen := {}
 	for i in range(4000):
 		var got := w.engineer_steal(A)

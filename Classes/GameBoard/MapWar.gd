@@ -442,11 +442,11 @@ func _ensure_airport(nation: String, jets: Array) -> void:
 #   MoneyCost > BioCost, Flying (Drone)                         -> Corporation, Factory or Airport
 #   MoneyCost > BioCost, on the ground (Tank, Artilery, AA...)  -> Factory
 # Buildings (Walls included): within BUILD_RADIUS hexes of your flag or any of your
-# standing buildings, or within BUILD_INFANTRY_RADIUS hexes of one of your Infantry
-# (the builders): settlements grow out from what you hold, or follow your troops.
+# standing buildings, or within BUILD_ENGINEER_RADIUS hexes of one of your Engineers
+# (the builders): settlements grow out from what you hold, or follow your Engineers.
 const DEPLOY_RADIUS := 2
 const BUILD_RADIUS := 5
-const BUILD_INFANTRY_RADIUS := 2
+const BUILD_ENGINEER_RADIUS := 2
 
 # Names of the buildings (besides the flag) a unit can be deployed near; [] for buildings.
 static func deploy_anchors(card: Card) -> Array:
@@ -479,7 +479,7 @@ static func deploy_anchor_text(card: Card) -> String:
 static func deploy_rule_text(card: Card) -> String:
 	if card is Unit:
 		return "within %d hexes of %s" % [DEPLOY_RADIUS, deploy_anchor_text(card)]
-	return "within %d hexes of your flag or one of your buildings, or %d hexes of one of your Infantry" % [BUILD_RADIUS, BUILD_INFANTRY_RADIUS]
+	return "within %d hexes of your flag or one of your buildings, or %d hexes of one of your Engineers" % [BUILD_RADIUS, BUILD_ENGINEER_RADIUS]
 
 # What a card of `nation` may be placed near: [[hex, radius], ...] (its flag first).
 func deploy_zone(nation: String, card: Card) -> Array:
@@ -499,8 +499,8 @@ func deploy_zone(nation: String, card: Card) -> Array:
 			continue
 		if c2 is Building:
 			zone.append([key_to_hex(k), BUILD_RADIUS])
-		elif c2 is Infantry:
-			zone.append([key_to_hex(k), BUILD_INFANTRY_RADIUS])
+		elif c2 is Engineer:
+			zone.append([key_to_hex(k), BUILD_ENGINEER_RADIUS])
 	return zone
 
 # Just the hexes of deploy_zone (the flag and the cards a card can be placed near).
@@ -1144,7 +1144,7 @@ func _move_weights(nation: String) -> Dictionary:
 				continue
 			var o := str(units[k]["owner"])
 			if o != nation:
-				if not cards_made_at(o, c.card_name).is_empty():
+				if cards_made_at(o, c.card_name).size() > 1: # makes something: not just a Wall
 					steal.append(key_to_hex(k))
 			elif card_hp(c) < int(c.get_meta("map_max_hp", card_hp(c))):
 				repair.append(key_to_hex(k))
@@ -1949,14 +1949,16 @@ func fallout(nation: String) -> Array:
 #   - repairs each of its nation's damaged buildings next to it by ENGINEER_REPAIR HP
 #     (never above its maximum; once per building however many Engineers touch it);
 #   - copies one card of an enemy whose building or flag it stands next to onto the top
-#     of its nation's draw pile. Only cards in that enemy's starting deck (what its shop
-#     offers) that this building makes: the units deployed there (deploy_anchors), and
-#     Missiles at Barracks and Airports. A flag makes every unit but the jets, Missiles
-#     and Nukes.
-# The odds go by 1 / InfluenceCost (half the price: twice as likely); Missiles and Nukes
-# count FLAG_ITEM_BOOST times at a flag.
+#     of its nation's draw pile: the building itself, or a card in that enemy's starting
+#     deck (what its shop offers) that it makes: the units deployed there
+#     (deploy_anchors), and Missiles at Barracks and Airports. A flag makes every unit
+#     but the jets, Missiles and Nukes.
+# The odds go by 1 / InfluenceCost (half the price: twice as likely). At a flag Missiles
+# and Nukes count FLAG_ITEM_BOOST times, and FLAG_ITEM_CHANCE of the chance that gives
+# them is kept (the rest goes to the other cards).
 const ENGINEER_REPAIR := 3
 const FLAG_ITEM_BOOST := 10.0
+const FLAG_ITEM_CHANCE := {"Missile": 0.5, "Nuke": 0.3}
 
 func engineer_repair(nation: String) -> Array:
 	var out: Array = []
@@ -1978,13 +1980,18 @@ func engineer_repair(nation: String) -> Array:
 				out.append([nb, gain])
 	return out
 
-# Names of `owner`'s cards made at one of its buildings (`site` = its card name) or at
-# its flag (`site` = "flag"): {card name: weight in the draw}.
+# What an Engineer can copy at one of `owner`'s buildings (`site` = its card name: the
+# building and the cards made there) or at its flag (`site` = "flag"):
+# {card name: weight in the draw}.
 func cards_made_at(owner: String, site: String) -> Dictionary:
 	var out: Dictionary = {}
 	var p: Player = players.get(owner)
 	if p == null:
 		return out
+	if site != "flag":
+		var building := p._base_card_by_name(site)
+		if building != null:
+			out[site] = 1.0 / maxf(building.InfluenceCost, 1.0)
 	for cn in (deck_weights.get(owner, {}) as Dictionary).keys():
 		var c: Card = p._base_card_by_name(str(cn))
 		if c == null:
@@ -1998,6 +2005,22 @@ func cards_made_at(owner: String, site: String) -> Dictionary:
 			made = site == "flag"
 		if made:
 			out[str(cn)] = (FLAG_ITEM_BOOST if c is Item and site == "flag" else 1.0) / maxf(c.InfluenceCost, 1.0)
+	if site == "flag":
+		# scale the items' weights so their final chances, not just weights, shrink as asked
+		var total := 0.0
+		var others := 0.0
+		for cn in out.keys():
+			total += out[cn]
+			if not FLAG_ITEM_CHANCE.has(cn):
+				others += out[cn]
+		var item_share := 0.0
+		for cn in FLAG_ITEM_CHANCE.keys():
+			if out.has(cn):
+				out[cn] *= float(FLAG_ITEM_CHANCE[cn]) / total # its new chance...
+				item_share += out[cn]
+		for cn in FLAG_ITEM_CHANCE.keys():
+			if out.has(cn) and others > 0.0:
+				out[cn] *= others / (1.0 - item_share) # ...as a weight beside the others
 	return out
 
 # What an Engineer of `nation` on `t` could copy: {[victim, card name]: chance 0..1}.
@@ -2284,9 +2307,10 @@ func fire(k: String) -> Array:
 # ------------------------------------------------------------------- items
 # Items (Missile, Nuke) are one-use cards: instead of being placed they are fired
 # from one of the nation's launch sites (Item.LaunchRanges: card name -> range) at
-# any hex in play within that range, for their MoneyCost. Every enemy card and
-# enemy flag within BlastRadius of the impact takes Damage (the firing nation's own
-# cards are spared; ruins cover counts, mountains and forests don't). If an
+# any hex in play within that range, for their MoneyCost. Every card within
+# BlastRadius of the impact takes Damage, the firing nation's own included, and so does
+# every enemy flag (its own flag is spared). Ruins cover counts, mountains and forests
+# don't. If an
 # enemy Interceptor that can pay covers the impact hex (within INTERCEPTOR_RANGE)
 # it shoots the item down to half damage, for its usual 2 HP and 6 Money. A Nuke
 # leaves nuclear wasteland on the 7 hexes at its heart. The card then goes to the
@@ -2385,8 +2409,8 @@ func fire_item(nation: String, item: Item, t: Vector2i) -> Dictionary:
 			continue
 		var victim := str(units[k]["owner"])
 		var card: Card = units[k]["card"]
-		if victim == nation or card_hp(card) <= 0:
-			continue # its own side is spared
+		if card_hp(card) <= 0:
+			continue
 		var dist := hex_distance(h, t)
 		var here := item.damage_at(dist, hit_down)
 		var terrain := terrain_adjusted(card, h, here)
@@ -2431,8 +2455,10 @@ func fire_item(nation: String, item: Item, t: Vector2i) -> Dictionary:
 	return {"item": item.card_name, "from": from, "to": t, "radius": item.BlastRadius, "damage": dmg,
 		"intercept_from": icpt, "wasteland": wasteland, "entries": entries, "nuke": item is Nuke}
 
-# AI: how much firing `item` at `t` is worth to `nation` (damage it would do,
-# kills, flag hits; for a Nuke, its own units caught in the wasteland count against).
+# AI: how much firing `item` at `t` is worth to `nation` (damage it would do, kills,
+# flag hits). Damage to its own cards counts OWN_LOSS times against it, and for a Nuke
+# so do its own units left in the wasteland.
+const OWN_LOSS := 1.5
 const ITEM_FIRE_SCORE := {"Missile": 14.0, "Nuke": 60.0} # fire only when worth at least this
 
 func item_score(nation: String, item: Item, t: Vector2i) -> float:
@@ -2444,16 +2470,18 @@ func item_score(nation: String, item: Item, t: Vector2i) -> float:
 			continue
 		var card: Card = info["card"]
 		var hp := card_hp(card)
-		if str(info["owner"]) == nation:
-			if item is Nuke and card is Unit and not (card as Unit).Flying and hex_distance(h as Vector2i, t) <= 1:
-				score -= 8.0 # left standing in its own fallout
-			continue
 		if hp <= 0:
 			continue
 		var dmg: float = item.damage_at(hex_distance(h as Vector2i, t), hit_down)
-		score += minf(dmg, hp)
+		var worth := minf(dmg, hp)
 		if dmg >= hp:
-			score += card.BioCost + 4.0 # a kill: its owner loses BioCost HP too
+			worth += card.BioCost + 4.0 # a kill: its owner loses BioCost HP too
+		if str(info["owner"]) != nation:
+			score += worth
+			continue
+		score -= worth * OWN_LOSS
+		if dmg < hp and item is Nuke and card is Unit and not (card as Unit).Flying and hex_distance(h as Vector2i, t) <= 1:
+			score -= 8.0 # left standing in its own fallout
 	var fs := flag_sites()
 	for fn in fs.keys():
 		if str(fn) != nation and hex_distance(fs[fn], t) <= item.BlastRadius:

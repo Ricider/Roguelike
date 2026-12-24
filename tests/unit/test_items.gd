@@ -159,7 +159,7 @@ func test_missile_blast_hits_enemies_within_one_hex():
 		hit.append(_drop(w, B, Tank.new(), x))
 	var below := _drop(w, B, Tank.new(), 17, 11) # a neighbour on the next row
 	var far := _drop(w, B, Tank.new(), 19) # 2 away: outside
-	var mine := _drop(w, A, Tank.new(), 17, 9) # its own side is spared
+	var mine := _drop(w, A, Tank.new(), 17, 9) # friendly fire
 	var hp0 := {}
 	for k in w.units.keys():
 		hp0[k] = _hp(w, k)
@@ -169,12 +169,46 @@ func test_missile_blast_hits_enemies_within_one_hex():
 		var t := MapWar.key_to_hex(k)
 		assert_eq(int(hp0[k]) - _hp(w, k), MapWar.terrain_adjusted(w.units[k]["card"], t, 6), "%s takes 6" % k)
 	assert_eq(_hp(w, far), int(hp0[far]), "2 hexes away: untouched")
-	assert_eq(_hp(w, mine), int(hp0[mine]), "own cards are spared")
+	assert_eq(_hp(w, mine), int(hp0[mine]) - 6, "own cards are hit just the same")
 	assert_eq(p.MoneySupply, 100 - 30, "costs 30 Money")
 	assert_false(p.Hand.has(m), "used up")
 	assert_true(p.Graveyard.has(m), "to the graveyard")
-	assert_eq(ev["entries"].size(), 4, "a log entry per card hit")
+	assert_eq(ev["entries"].size(), 5, "a log entry per card hit")
 	assert_eq(ev["from"], Vector2i(11, 10))
+
+func test_friendly_fire_costs_you_without_rewards():
+	var w := _war()
+	var m := Missile.new()
+	var p: Player = w.players[A]
+	p.Hand = [m]
+	_drop(w, A, Barracks.new(), 10)
+	var weak := Infantry.new()
+	weak.HitPoints = 3
+	var wk := _drop(w, A, weak, 13)
+	var wall := Wall.new()
+	wall.HitPoints = 4
+	var wall_k := _drop(w, A, wall, 14)
+	var hp0 := p.HitPoints
+	var influence := p.Influence
+	w.fire_item(A, m, Vector2i(13, 10)) # its own flag stands on 12, in the blast
+	assert_false(w.units.has(wk) or w.units.has(wall_k), "its own unit and building are destroyed")
+	assert_eq(w.scar_at(Vector2i(14, 10)), "ruins")
+	assert_eq(p.HitPoints, hp0 - weak.BioCost - wall.BioCost, "the lost cards cost HP; the flag itself is spared")
+	assert_eq(p.Influence, influence, "no Influence for your own buildings")
+	assert_true(w.campaign.is_alive(A))
+
+func test_ai_does_not_bomb_its_own_army():
+	var w := _war()
+	var m := Missile.new()
+	(w.players[A] as Player).Hand = [m]
+	_drop(w, A, Barracks.new(), 11)
+	for x in [15, 16, 17]:
+		_drop(w, B, Tank.new(), x)
+	var alone := w.item_score(A, m, Vector2i(16, 10))
+	for spot in [[15, 9], [16, 9], [15, 11], [16, 11]]:
+		_drop(w, A, Tank.new(), spot[0], spot[1])
+	assert_lt(w.item_score(A, m, Vector2i(16, 10)), alone, "its own Tanks in the blast count against it")
+	assert_eq(w.ai_pick_item(A), {}, "not worth it")
 
 func test_missile_hits_flags_and_destroys_cards():
 	var w := _war()
