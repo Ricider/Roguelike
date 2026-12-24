@@ -924,7 +924,7 @@ func _engineer_notes(owner: String, t: Vector2i) -> Array:
 	notes.append("[color=#ffd966]Next turn: %s.[/color]" % loot if loot != "" else "[color=#c8b89a]Not next to an enemy flag or building: nothing to steal.[/color]")
 	return notes
 
-# "steals a card from State Troops: Infantry 53%, Special Ops 21%", or "".
+# "has a 50% chance to steal a card from State Troops: Infantry 26%, ...", or "".
 func _engineer_loot_text(owner: String, t: Vector2i) -> String:
 	var loot := _war.engineer_loot(owner, t)
 	if loot.is_empty():
@@ -938,7 +938,7 @@ func _engineer_loot_text(owner: String, t: Vector2i) -> String:
 	var parts: Array = []
 	for key in keys:
 		parts.append("%s %d%%" % [key[1] + (" (%s)" % key[0] if victims.size() > 1 else ""), roundi(100.0 * loot[key])])
-	return "steals a card from %s: %s" % [" or ".join(victims), ", ".join(parts)]
+	return "has a %d%% chance to steal a card from %s: %s" % [roundi(MapWar.STEAL_CHANCE * 100.0), " or ".join(victims), ", ".join(parts)]
 
 func _clear_map_hover() -> void:
 	_view.aim = {}

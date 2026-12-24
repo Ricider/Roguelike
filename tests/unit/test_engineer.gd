@@ -109,8 +109,15 @@ func test_odds_follow_influence_cost():
 	assert_eq(_names(loot), ["Barracks", "Engineer", "Infantry", "Missile", "Special Ops"])
 	var seen := {}
 	for i in range(4000):
-		var got := w.engineer_steal(A)
-		seen[got[0][1]] = int(seen.get(got[0][1], 0)) + 1
+		for got in w.engineer_steal(A):
+			seen[got[1]] = int(seen.get(got[1], 0)) + 1
+	var sum := 0.0
+	var stolen := 0
+	for key in loot.keys():
+		sum += loot[key]
+		stolen += int(seen.get(key[1], 0))
+	assert_almost_eq(sum, MapWar.STEAL_CHANCE, 0.0001, "the chances add up to 50%")
+	assert_almost_eq(stolen / 4000.0, 0.5, 0.03, "half the turns bring nothing")
 	for key in loot.keys():
 		assert_almost_eq(seen.get(key[1], 0) / 4000.0, float(loot[key]), 0.03, "%s drawn as often as its odds say" % key[1])
 
@@ -122,15 +129,22 @@ func test_steals_on_top_of_the_draw_pile():
 	w._put(A, Engineer.new(), at)
 	var before := p.DrawPile.size()
 	var enemy_cards: int = (w.players[B] as Player).DrawPile.size()
-	var got := w.engineer_steal(A)
+	var got: Array = []
+	while got.is_empty(): # it only works half the time
+		assert_eq(p.DrawPile.size(), before, "nothing until it succeeds")
+		got = w.engineer_steal(A)
 	assert_eq(got.size(), 1)
 	assert_eq(got[0][2], B)
 	assert_eq(p.DrawPile.size(), before + 1)
 	assert_eq((p.DrawPile[-1] as Card).card_name, got[0][1], "drawn next")
 	assert_eq((w.players[B] as Player).DrawPile.size(), enemy_cards, "a copy: the enemy loses nothing")
 	assert_eq(w.engineer_steal(B), [], "nothing for the building's own nation")
-	p.Hand.clear()
-	w.begin_turn(A)
+	w.last_stolen = []
+	for i in range(100):
+		p.Hand.clear()
+		w.begin_turn(A)
+		if not w.last_stolen.is_empty():
+			break
 	assert_eq(w.last_stolen.size(), 1, "begin_turn does it")
 	assert_true(p.Hand.any(func(c): return (c as Card).card_name == w.last_stolen[0][1]), "and it is drawn that turn")
 

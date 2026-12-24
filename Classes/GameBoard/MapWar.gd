@@ -1948,7 +1948,7 @@ func fallout(nation: String) -> Array:
 # At the start of its nation's turn a living Engineer
 #   - repairs each of its nation's damaged buildings next to it by ENGINEER_REPAIR HP
 #     (never above its maximum; once per building however many Engineers touch it);
-#   - copies one card of an enemy whose building or flag it stands next to onto the top
+#   - has a STEAL_CHANCE to copy one card of an enemy whose building or flag it stands next to onto the top
 #     of its nation's draw pile: the building itself, or a card in that enemy's starting
 #     deck (what its shop offers) that it makes: the units deployed there
 #     (deploy_anchors), and Missiles at Barracks and Airports. A flag makes every unit
@@ -1957,6 +1957,7 @@ func fallout(nation: String) -> Array:
 # and Nukes count FLAG_ITEM_BOOST times, and FLAG_ITEM_CHANCE of the chance that gives
 # them is kept (the rest goes to the other cards).
 const ENGINEER_REPAIR := 3
+const STEAL_CHANCE := 0.5 # per Engineer and turn; else it comes away with nothing
 const FLAG_ITEM_BOOST := 10.0
 const FLAG_ITEM_CHANCE := {"Missile": 0.5, "Nuke": 0.3}
 
@@ -2023,7 +2024,8 @@ func cards_made_at(owner: String, site: String) -> Dictionary:
 				out[cn] *= others / (1.0 - item_share) # ...as a weight beside the others
 	return out
 
-# What an Engineer of `nation` on `t` could copy: {[victim, card name]: chance 0..1}.
+# What an Engineer of `nation` on `t` could copy: {[victim, card name]: chance 0..1},
+# adding up to STEAL_CHANCE.
 # A card made at several places it touches counts once, at its best odds.
 func engineer_loot(nation: String, t: Vector2i) -> Dictionary:
 	var out: Dictionary = {}
@@ -2046,7 +2048,7 @@ func engineer_loot(nation: String, t: Vector2i) -> Dictionary:
 					total += made[cn] - old
 					out[key] = made[cn]
 	for key in out.keys():
-		out[key] /= total
+		out[key] *= STEAL_CHANCE / total
 	return out
 
 func engineer_steal(nation: String) -> Array:
@@ -2058,12 +2060,14 @@ func engineer_steal(nation: String) -> Array:
 		if loot.is_empty():
 			continue
 		var roll := rng.randf()
-		var pick: Array = loot.keys()[-1]
+		var pick: Array = []
 		for key in loot.keys():
 			roll -= float(loot[key])
 			if roll < 0.0:
 				pick = key
 				break
+		if pick.is_empty():
+			continue # no luck this turn
 		var p: Player = players[nation]
 		p.DrawPile.append(p._base_card_by_name(str(pick[1]))) # on top (draws pop from the back)
 		out.append([key_to_hex(k), str(pick[1]), str(pick[0])])
