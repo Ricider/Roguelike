@@ -26,12 +26,12 @@
   "............gddddgggggg.................g.ggg......gggmmdddgmmmmmmmggggg..ggg.............",
   "............ddddgggggg.................gmmgggg.g..gggmmddddgmmmmmmmggggg..g...............",
   ".............ddddg...g.................ddddddddddddddd.ddddgmmmmmmmgggggg.................",
-  "...............gg....g................dddddddddddddddddd..gggggggggggggg..................",
+  "...............gg.....................dddddddddddddddddd..gggggggggggggg..................",
   "................gg..g.g...............ddddddddddddddddddd...gggg.ggggg....................",
-  "................gggj..j...............ddddddddddddd.dddd....ggg..jjj......................",
-  "...................jjj.g..............ggggggggggggggggg......j.....jjj....................",
-  "....................j..gg.............gggggggggggggmggg......j......j.....................",
-  ".......................ggggg...........ggggggggggggmmgg.......g....jj....j................",
+  "................gggj..................ddddddddddddd.dddd....ggg..jjj......................",
+  "...................jjj................ggggggggggggggggg......j.....jjj....................",
+  "....................jj.gg.............gggggggggggggmggg......j......j.....................",
+  "......................jggggg...........ggggggggggggmmgg.......g....jj....j................",
   "......................mmjjjjj...............jjjjjggmgg............jj..j...................",
   "......................mmjjjjjj..............jjjjjjgmm..............jjjjj..................",
   ".....................gmmjjjjjjjg............jjjjjggm...............j..jjjjjjjj............",
@@ -119,7 +119,13 @@
    "capital": "San Francisco",
    "x": 11,
    "y": 11,
-   "seeds": []
+   "seeds": [
+    {
+     "city": "Havana",
+     "x": 22,
+     "y": 16
+    }
+   ]
   }
  ],
  "claims": [

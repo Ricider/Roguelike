@@ -1,0 +1,276 @@
+{
+ "id": "world_2x",
+ "name": "World 2x",
+ "blurb": "The whole Earth again on twice as many hexes, with finer coasts. Wraps east-west.",
+ "grid_w": 128,
+ "grid_h": 57,
+ "wraps": true,
+ "lon0": -169.0,
+ "lon_span": 360.0,
+ "lat_top": 80.0,
+ "lat_bot": -62.0,
+ "americas_split": true,
+ "rows": [
+  "....................s...sssssssssssssssssssssssssssss...........ssss...........................ss...............................",
+  "................sss.s...ss.ssss....ssssssssssssssssss............................sss.........s.sssss............................",
+  "................sss..s...sss.s..........sssssssssssss..........................ss..s......ssssssssss............................",
+  "...s...........s..sssss..ss.ssssss......ssssssssssss..........................ss...sssssssssssssssssssssssssssssss..............",
+  ".sssssssssssssssssssssss.ssss.s..sss......sssssssss.s............sssssssss.....ssssssssssssssssssssssssssssssssssssssssssssss...",
+  "ssssssssssssssssssssssssssssss...ssss....ssssss.....ss..........ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+  "...gggggggmmmmmggggggggggggg.gg...ggg.....ssss......ss.........mmmggggggggggggggmmgggggggggggggggggggggggggggggggggggggggggg....",
+  ".gggggggggmmmmgggggggggggg......gg........ss.................gmmmg.gggggggggggggmgggggggggggggggggggggggggggggggggggg.ggg.......",
+  "...ggg.....mmmmgggggggggggg.....gggggg........................ggggg.ggggggggggggmmggggggggggggggggggggggggggggg......g..........",
+  "...g........ggggggggggggggggg...gggggg...................gg...g.g..gggggggggggggmgggggggggggggggggggggggggggg......ggg..........",
+  "..............gggmmmmmggggggggg.gggggggg.................g.g...gggggggggggggggggmmggggggggggggggggggggggggggggg....gg...........",
+  "..............gggmmmmmgggggggggggggggggg..................ggggggggggggggggggggggmgggggggggggggggggggggggggggggg....g............",
+  "...............ggmmmmmggggggggggggggg..gg..................gggggggggggggggggggggggggggggggggggggggggggggggggggg.................",
+  "...............ggmmmmmggggggggggggggg......................gggmmmgggggggggggg.gggggggggggggdddddddddggggggggg.g.................",
+  "................gmmmmmgggggggggggggg.......................gggggg.gggg....mmm.gdddddgggggggddddddddddggggggg..gg................",
+  "...............ggmmmmmgggggggggggg......................ggggg...ggggggggg.mmm..ddddgggddddddddddddddgggggg......................",
+  "................gmmmmmgggggggggggg.......................ggg.......g.ggggggggg.ggggggggddddddddddddddg.ggg......................",
+  "................gmmmmmdgggggggggg........................g..ggg.......gggggggggggggggmmmmmmmmmmgggggggg..gg.gg..................",
+  "..................dddddggggggggg.........................mmmmggg.........gggmmmdddddggmmmmmmmmmmggggggg....gg...................",
+  "..................dddddgggggggg.........................dmmmdddddd.ddddgggggmmmdddddgmmmmmmmmmmgggggggg.........................",
+  "...................ddddggg....g.........................ddddddddddddddddddddd.ddddddggmmmmmmmmmmggggggg.........................",
+  "...................g.gggg.....g........................ddddddddddddddddgddddd...ddddgggggggggggggggggg..........................",
+  "....................g.ggg.............................ddddddddddddddddddd.ddddddd...gggggggggggggggggg..........................",
+  "......................ggg...g.ggg....................gdddddddddddddddddgddddddddg...ggggggg.ggggggg.............................",
+  ".......................ggg.gg.....gg..................dddddddddddddddddddd.dddddd.....gggg...gjjjj..............................",
+  "........................gggj..........................dddddddddddddddddgdd.dddd.......ggg....jjjjj....j.........................",
+  "...........................jjjj.......................ggggggggggggggggggggggg.........jjj......jjjj....j........................",
+  ".............................j...g....................ggggggggggggggggggmmg..g........jj........jj....jj........................",
+  "..............................jjjgggggg................ggggggggggggggggggmmggg.........j.......jj.....j.j.......................",
+  "...............................gggggggg................gggggggggggggggggmmggg...........g......j.....j..........................",
+  "................................mmjjjjjjjj.....................jjjjjjjjggmmgg.................j.j...jj..........................",
+  "...............................mmmjjjjjjjj.....................jjjjjjjggmmgg..................jj..jjjj..........................",
+  "...............................gmmjjjjjjjjjj...................jjjjjjjjggmm....................jj..jjjjjjj.j....................",
+  "...............................mmmjjjjjjjjjjgg.................jjjjjjjggmm......................j.j.j.j..jjjjjj.................",
+  "...............................gmmjjjjjjjjjjgggg................jjjjjjjggg.......................jj..........jjj.g..............",
+  "...............................mmmjjjjjjjjjjggg.................gggggggggg...................................jjj................",
+  "................................mmjjjjjjjjjjggg..................gggggggggg....................................g................",
+  "................................mmjjjjjjjjjjgg..................gggggggggg................................gg..g.................",
+  ".................................gmmmggggggggg..................ggggggggggggjj..........................ggggg.gg................",
+  "..................................mmgggggggggg..................ddddggggg..jj..........................dddddddgg................",
+  "...................................mmggggggggg...................ddddgggg...j........................gdddddddddgg...............",
+  "..................................mmgggggggg.....................dddgggg...jj.......................ggddddddddggg...............",
+  "...................................mmgggggg......................ddddggg............................ggdddddddddgggg.............",
+  "..................................mmgggggg.......................gggggg.............................ggddddddddgggg..............",
+  "...................................mmggggg........................ggggg..............................gdddddddddgggg.............",
+  "..................................mmggggg.........................gggg...............................ggg...ggggggg..............",
+  "..................................mmmggg.....................................................................ggggg..............",
+  ".................................gmmggg.......................................................................gg..........g.....",
+  "..................................mmmg...................................................................................gg.....",
+  ".................................gggg..........................................................................g........g.......",
+  "..................................gg...................................................................................gg.......",
+  ".................................ggg............................................................................................",
+  ".................................ggg............................................................................................",
+  ".................................gg.............................................................................................",
+  "................................................................................................................................",
+  "................................................................................................................................",
+  "........sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss........."
+ ],
+ "nations": [
+  {
+   "name": "Insurgents",
+   "capital": "Kabul",
+   "x": 84,
+   "y": 18,
+   "seeds": []
+  },
+  {
+   "name": "State Troops",
+   "capital": "Baghdad",
+   "x": 75,
+   "y": 18,
+   "seeds": []
+  },
+  {
+   "name": "Fundamentalists",
+   "capital": "Timbuktu",
+   "x": 58,
+   "y": 25,
+   "seeds": []
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Kinshasa",
+   "x": 65,
+   "y": 33,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Rio de Janeiro",
+   "x": 43,
+   "y": 41,
+   "seeds": [
+    {
+     "city": "Sydney",
+     "x": 113,
+     "y": 45
+    },
+    {
+     "city": "Santo Domingo",
+     "x": 34,
+     "y": 24
+    }
+   ]
+  },
+  {
+   "name": "Horde",
+   "capital": "Moscow",
+   "x": 72,
+   "y": 9,
+   "seeds": [
+    {
+     "city": "Beijing",
+     "x": 101,
+     "y": 16
+    }
+   ]
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Paris",
+   "x": 60,
+   "y": 12,
+   "seeds": []
+  },
+  {
+   "name": "Corporate Troops",
+   "capital": "San Francisco",
+   "x": 16,
+   "y": 16,
+   "seeds": [
+    {
+     "city": "Havana",
+     "x": 30,
+     "y": 23
+    }
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "nation": "Fundamentalists",
+   "boxes": [
+    [
+     0,
+     37.2,
+     -18,
+     11.5
+    ]
+   ]
+  },
+  {
+   "nation": "Corporate Troops",
+   "boxes": [
+    [
+     8.5,
+     84,
+     -170,
+     -52
+    ],
+    [
+     59,
+     84,
+     -75,
+     -20
+    ]
+   ]
+  },
+  {
+   "nation": "Peace Keepers",
+   "boxes": [
+    [
+     -60,
+     8.5,
+     -95,
+     -30
+    ],
+    [
+     -45,
+     -9,
+     110,
+     156
+    ]
+   ]
+  },
+  {
+   "nation": "Coalition Army",
+   "boxes": [
+    [
+     43,
+     72,
+     -25,
+     28.5
+    ],
+    [
+     36,
+     44,
+     -10,
+     28.5
+    ],
+    [
+     59.5,
+     71,
+     20,
+     32
+    ],
+    [
+     44,
+     53,
+     22,
+     40.5
+    ],
+    [
+     51,
+     57,
+     22,
+     32.5
+    ]
+   ]
+  },
+  {
+   "nation": "Horde",
+   "boxes": [
+    [
+     50,
+     82,
+     27,
+     180
+    ],
+    [
+     50,
+     82,
+     -180,
+     -168
+    ],
+    [
+     41,
+     50,
+     36,
+     50
+    ],
+    [
+     42,
+     50,
+     127,
+     142
+    ],
+    [
+     18,
+     42,
+     108,
+     123
+    ],
+    [
+     40,
+     54,
+     115,
+     135
+    ]
+   ]
+  }
+ ]
+}

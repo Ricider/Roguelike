@@ -513,6 +513,19 @@ func has_won() -> bool:
 			return false
 	return true
 
+# A save from before a map's coastline was corrected (same grid, e.g. the world map
+# before Panama joined the Americas): hexes that are sea now are nobody's, or they
+# could never be conquered, and the new land goes to its neighbours.
+func _fit_owner_to_coast() -> void:
+	var changed := false
+	for k in owner.keys():
+		var t := MapWar.key_to_hex(str(k))
+		if not WorldMap.is_land(t.x, t.y):
+			owner.erase(k)
+			changed = true
+	if changed and WorldMap.VOID_ROWS.is_empty():
+		_grow_into_unowned(func(_o: String) -> bool: return true)
+
 func has_lost() -> bool:
 	return player_nation != "" and not is_alive(player_nation)
 
@@ -538,6 +551,7 @@ static func from_data(d: Dictionary) -> MapCampaign:
 	var o = d.get("owner", {})
 	if o is Dictionary:
 		c.owner = (o as Dictionary).duplicate()
+		c._fit_owner_to_coast()
 	var fl = d.get("flags", {})
 	if fl is Dictionary:
 		for n in (fl as Dictionary).keys():

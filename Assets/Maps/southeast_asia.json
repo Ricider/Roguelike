@@ -1,0 +1,177 @@
+{
+ "id": "southeast_asia",
+ "name": "Southeast Asia",
+ "blurb": "Indochina, the Malay archipelago, the Philippines, New Guinea and Australia.",
+ "grid_w": 52,
+ "grid_h": 64,
+ "wraps": false,
+ "lon0": 92.0,
+ "lon_span": 63.0,
+ "lat_top": 24.0,
+ "lat_bot": -44.0,
+ "americas_split": false,
+ "rows": [
+  "ggggmmggggggggggggggg..g............................",
+  "ggggmggggggggggggg..................................",
+  "ggggmmgggmggg.gg....................................",
+  "ggggmggggmm...g.....................................",
+  ".ggjmmgjjmm...j.....................................",
+  ".gjjmjjjjmm............j............................",
+  "..jgmmjjjmmmj..........jj...........................",
+  "..g.mggjjmmjj.........jj............................",
+  ".....jjjjjjjjj.........g............................",
+  ".....gjjjjjjjj.........jj...........................",
+  "g....jjjjjjjjj..........j...........................",
+  ".....j..jjjjjj..........j...........................",
+  ".....j...jjjj............j..........................",
+  ".....j....j..........j...j..........................",
+  ".....jj..................j.j........................",
+  ".....gj.................j.jj........................",
+  ".......j............j..jjjjj........................",
+  "..j...gjj..........jjjj.............................",
+  "...jj..jgj........jjjj..............................",
+  "....jj.jj........jjj................................",
+  ".....jjjjg......jjjjjj..............................",
+  ".....jjj.....jjjjjjjjjjj..j..j......................",
+  "......mmjj....jjjjjjj...............................",
+  "......mjjg....jjjjjj..j.j.......jj..................",
+  ".......mjjjj...jjjjjjjjjjjjjjjjjjjj.jjj.............",
+  ".......jjgj.j...jjjj..jjj....jj..jjjjjjjg...........",
+  ".........jjj...........jj..........jjmmmmmmm........",
+  ".........jj...........j..............mmmmmmg...gg...",
+  "...........jjg........................mmjmmmmg.j...g",
+  "...........jjjjgj.....................ggggjjj.......",
+  ".................jjjggjjgjj.j..........gggj..g......",
+  "......................j..jgg.................gj.....",
+  "............................gg......................",
+  ".............................ggj.j.......j..........",
+  "...............................jjjjjg....g..........",
+  "...............................jjgjj....gj..........",
+  "...........................ggggggggg.....jjj........",
+  "..........................ggggggggggg...gjjj........",
+  ".........................gggggggggggggg.gjjj........",
+  "........................gggggggggggggggggjgg........",
+  "........................dddddgddddddddgddgggg.......",
+  ".....................dgdddddgddddgddddgddggggg......",
+  "....................ggddgdddddddddddddggdgggggg.....",
+  "..................gggdddgddddddddddddgdgdgggggg.....",
+  "..................gggdgdgddddddddddddddgdgggggggg...",
+  ".................gggggdddddddddddddddddddgggggggg...",
+  "..................gggdgdddddddddddddddddgggggggggg..",
+  ".................gggggdgdddddddddddddgddgggggggggg..",
+  "..................ggggddddddddddddddddgddgggggggggg.",
+  "..................ggggdddddddddddddddddddgggggmmgg..",
+  "...................ggdgddddgdddddddddddddggggggmmgg.",
+  "...................ggddddddggdddddgdgddddgggggmmgg..",
+  "...................gggddgdddddg..ddgggdgdggggggmmg..",
+  "...................gggggggg.......ggggggggggggmmm...",
+  "...................ggggg.g..........gggggggggggmm...",
+  "...................gg.................ggggggggmm....",
+  ".......................................gggggggmm....",
+  ".......................................ggggggggg....",
+  "........................................gggggg......",
+  "....................................................",
+  "....................................................",
+  "...........................................jjg......",
+  "............................................jg......",
+  "............................................j......."
+ ],
+ "nations": [
+  {
+   "name": "Mercenaries",
+   "capital": "Bangkok",
+   "x": 6,
+   "y": 9,
+   "seeds": [
+    {
+     "city": "Andamans",
+     "x": 0,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "name": "Insurgents",
+   "capital": "Hanoi",
+   "x": 11,
+   "y": 2,
+   "seeds": []
+  },
+  {
+   "name": "Corporate Troops",
+   "capital": "Singapore",
+   "x": 9,
+   "y": 20,
+   "seeds": []
+  },
+  {
+   "name": "State Troops",
+   "capital": "Jakarta",
+   "x": 12,
+   "y": 28,
+   "seeds": []
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Manila",
+   "x": 23,
+   "y": 8,
+   "seeds": [
+    {
+     "city": "Taiwan",
+     "x": 23,
+     "y": 0
+    },
+    {
+     "city": "Palawan",
+     "x": 21,
+     "y": 13
+    },
+    {
+     "city": "Halmahera",
+     "x": 29,
+     "y": 21
+    }
+   ]
+  },
+  {
+   "name": "Horde",
+   "capital": "Port Moresby",
+   "x": 45,
+   "y": 31,
+   "seeds": [
+    {
+     "city": "Bougainville",
+     "x": 51,
+     "y": 28
+    },
+    {
+     "city": "New Britain",
+     "x": 47,
+     "y": 27
+    }
+   ]
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Sydney",
+   "x": 48,
+   "y": 54,
+   "seeds": [
+    {
+     "city": "Tasmania",
+     "x": 45,
+     "y": 62
+    }
+   ]
+  },
+  {
+   "name": "Fundamentalists",
+   "capital": "Perth",
+   "x": 19,
+   "y": 52,
+   "seeds": []
+  }
+ ],
+ "claims": []
+}

@@ -1,0 +1,165 @@
+{
+ "id": "mediterranean",
+ "name": "Mediterranean",
+ "blurb": "Every shore of the inland sea, from Gibraltar to the Levant.",
+ "grid_w": 72,
+ "grid_h": 40,
+ "wraps": false,
+ "lon0": -9.8,
+ "lon_span": 46.8,
+ "lat_top": 47.0,
+ "lat_bot": 29.5,
+ "americas_split": false,
+ "rows": [
+  "............gggggggjggggggmmmmmmmmgmmggggggggggggggggggggggggggggggggggg",
+  "............ggggjjjjgggggmmmmmmmmmmggggggggggggggggjgjjggggggg..ggggg...",
+  ".............ggggjjjjggggmmmmmmmmmmmmggggggggggggjjjjjjggggggg.....gg...",
+  ".............gggjjjjggggmmmmmmmmmm.mgggggggggggggjjjjgjggggg.....gggg...",
+  ".............ggggjjjjggggmmmmmmmmm..m.gggggggggggjjjjjjgggggg......gggg.",
+  "............gggggggjggggggmmgggmmm...ggggmmmmmggjjjjjjggggg.......m.....",
+  ".............gggggggggggmmgg..gmmg....mgmmmmmmmgggjjjjjgggg.............",
+  "..g.........gggggggggggggg....ggggm....mmmmmmmmgjjjjjgggggg.............",
+  ".gjjjjjjggggggggggggg..gg......gggmm....mmmmmmmggggggggggg..............",
+  "ggjjjjjjgggmmmmmmmm............gggmm.....mmmmmmggggggggggg..............",
+  ".ggggggggggggmmmmmgm........gg..ggmmm.......mmmgggmggmgggg..............",
+  ".ggggggggggggggggggg........g....gmmmm......mmmgggmmmmmggg.......gg.g...",
+  ".gggggggggggggggggg...............gggmgg.....mmggmmmmmmgggg.....ggggggg.",
+  ".gggggggggggggggg...........g.......ggggg...ggggmmmmmmgggggggggggggggggg",
+  "..gggggggggggggg............gg.......gggggg..ggggmgm...gg...gggggggggggg",
+  ".gggggggggggggg............ggg........gg..g..gggg..g...ggggggggggggggggg",
+  ".gggggggggggggg....g.g......gg.........gg....ggggg.....ggggggggggggggggg",
+  "gggggggggggggg.............gg..........gg.....gggg.....ggggggggggggggggg",
+  "ggggggggggggggg..g......................g......gggg.....gggggggggggggggg",
+  ".ggggggggggggg.........................g.......ggggg...ggggggggggggggggg",
+  ".ggggggggggggg....................gg.ggg........ggggg...gggggmmmmmmmmmmg",
+  ".gggggggggggg.....................gggg..........ggg.....ggggggmmmmmmmmmm",
+  ".ggggggggmmg.................gg.....ggg.........ggg......ggggmmmmmmmmmmm",
+  ".....ggg..g........ggggggggggggg.....g...........g......g..ggm.mmgmmmmmm",
+  "......g.........ggggggggggggggg...........................g.gg...gg...gg",
+  ".............gggggggggggggggggg.....g.................................gg",
+  "......g......ggggggggggggggggggg...................ggg.............g..md",
+  ".....gmmgggggmmgmmggggggggggggg......................g..........ggg...mg",
+  ".....mmmgmmmmgmggmggggggggggggg.......................................gg",
+  "....mmmmmmmmmmmgmmgggggggggggg.......................................ggd",
+  "...mmmmmmmmmmmmmmmgggggggggggggg.....................................ggg",
+  ".ggmgmmmmmmmmmmmmggggggggggggggg.....................................ggd",
+  ".gggmmmmmmmmmmmmmgggggggggggggggggggg...........gg...................ggd",
+  "ggmmmmmmmmmmmmmgmggggggggggggggggggggg........gggg..................gggd",
+  "dddgmmmmmmmmmmmmmmgdgddddgdggdgdggggggg.......gddgdgdg..............gggd",
+  "ddgmmgmmmmgggmgmmmddgdddddggdgggdgddgdd......ggdgddgddgd......g....gdggd",
+  "dddgmdmgmmmmmgmmmmdddggddgdddddddgdgdgddgd....ggddgdddgddgg.gggggdgdddgd",
+  "dggddgddgdgddgddgddgdddgdgdgddgddddgddggdgd..ggdggddddddddddggggggdddgdd",
+  "ddddgdddgdddddgdddgdddddgdddgdgdddddddddgdddddddddddddgdgddgdggggdgddgdd",
+  "ddddgddggdgdddddgdgddgdddddddddddddddddddddgdddddddgdddddgdggggg.gdddddg"
+ ],
+ "nations": [
+  {
+   "name": "Peace Keepers",
+   "capital": "Rome",
+   "x": 33,
+   "y": 11,
+   "seeds": [
+    {
+     "city": "Corsica",
+     "x": 28,
+     "y": 11
+    },
+    {
+     "city": "Sardinia",
+     "x": 29,
+     "y": 16
+    }
+   ]
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Barcelona",
+   "x": 18,
+   "y": 12,
+   "seeds": [
+    {
+     "city": "Mallorca",
+     "x": 19,
+     "y": 16
+    },
+    {
+     "city": "Menorca",
+     "x": 21,
+     "y": 16
+    }
+   ]
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Marseille",
+   "x": 23,
+   "y": 8,
+   "seeds": []
+  },
+  {
+   "name": "Insurgents",
+   "capital": "Algiers",
+   "x": 19,
+   "y": 23,
+   "seeds": [
+    {
+     "city": "Ibiza",
+     "x": 17,
+     "y": 18
+    }
+   ]
+  },
+  {
+   "name": "Fundamentalists",
+   "capital": "Tripoli",
+   "x": 35,
+   "y": 32,
+   "seeds": [
+    {
+     "city": "Malta",
+     "x": 36,
+     "y": 25
+    }
+   ]
+  },
+  {
+   "name": "State Troops",
+   "capital": "Athens",
+   "x": 51,
+   "y": 20,
+   "seeds": [
+    {
+     "city": "Crete",
+     "x": 53,
+     "y": 26
+    },
+    {
+     "city": "Rhodes",
+     "x": 58,
+     "y": 24
+    }
+   ]
+  },
+  {
+   "name": "Horde",
+   "capital": "Istanbul",
+   "x": 59,
+   "y": 13,
+   "seeds": []
+  },
+  {
+   "name": "Corporate Troops",
+   "capital": "Alexandria",
+   "x": 61,
+   "y": 36,
+   "seeds": [
+    {
+     "city": "Cyprus",
+     "x": 65,
+     "y": 27
+    }
+   ]
+  }
+ ],
+ "claims": []
+}

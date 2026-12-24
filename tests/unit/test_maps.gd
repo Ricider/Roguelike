@@ -187,3 +187,77 @@ func _pieces_hold_cities(c: MapCampaign, nm: String) -> bool:
 		if not ok:
 			return false
 	return true
+
+# --- the Americas, World 2x and the newer regional maps -----------------------------
+# Land hexes reachable by land from `from` without entering `blocked` (hex -> true).
+func _walk(from: Vector2i, blocked: Dictionary = {}) -> Dictionary:
+	var seen := {from: true}
+	var queue: Array = [from]
+	while not queue.is_empty():
+		for nb in MapCampaign.wrapped_neighbors(queue.pop_back()):
+			var t: Vector2i = nb
+			if WorldMap.is_land(t.x, t.y) and not seen.has(t) and not blocked.has(t):
+				seen[t] = true
+				queue.append(t)
+	return seen
+
+func test_the_americas_meet_at_panama_only():
+	for id in ["world", "world_2x"]:
+		WorldMap.use_map(id)
+		var north := WorldMap.nation_start("Corporate Troops")
+		var south := WorldMap.nation_start("Peace Keepers")
+		var isthmus := {}
+		for y in range(WorldMap.GRID_H):
+			for x in range(WorldMap.GRID_W):
+				var ll := WorldMap.hex_latlon(x, y)
+				if ll.x > 4.0 and ll.x < 14.0 and ll.y > -90.0 and ll.y < -76.0:
+					isthmus[Vector2i(x, y)] = true
+		assert_true(_walk(north).has(south), "%s: San Francisco to Rio by land" % id)
+		assert_false(_walk(north, isthmus).has(south), "%s: only through Central America, not the Caribbean" % id)
+		var cuba := _walk(WorldMap.hex_for_latlon(21.4, -79.0))
+		assert_lt(cuba.size(), 10, "%s: Cuba is an island" % id)
+
+func test_world_2x_has_twice_the_hexes():
+	WorldMap.use_map("world")
+	var hexes := WorldMap.GRID_W * WorldMap.GRID_H
+	WorldMap.use_map("world_2x")
+	assert_almost_eq(float(WorldMap.GRID_W * WorldMap.GRID_H) / hexes, 2.0, 0.05)
+	assert_true(WorldMap.WRAPS)
+
+func test_new_maps_cover_their_regions():
+	# [map, [[place, lat, lon, land?], ...]]
+	for spec in [
+		["greece", [["Sparta", 37.07, 22.43, true], ["Lesbos", 39.2, 26.3, true], ["Izmir", 38.4, 27.3, true], ["the Aegean", 38.6, 25.3, false]]],
+		["scandinavia", [["Gotland", 57.5, 18.5, true], ["Tallinn", 59.3, 24.8, true], ["Vilnius", 54.7, 25.3, true], ["Warsaw's north", 53.2, 21.0, true],
+			["Rostock", 54.0, 12.2, true], ["Aland", 60.2, 20.0, true], ["the Baltic", 56.0, 19.0, false], ["the Gulf of Bothnia", 62.0, 19.5, false]]],
+		["mediterranean", [["Sicily", 37.5, 14.2, true], ["Crete", 35.25, 24.9, true], ["Beirut", 33.8, 35.9, true], ["Gibraltar's hinterland", 36.7, -5.5, true], ["the open sea", 34.5, 18.5, false]]],
+		["southeast_asia", [["Alice Springs", -23.7, 133.9, true], ["Tasmania", -42.0, 146.6, true], ["Borneo", 1.0, 114.0, true], ["the Coral Sea", -17.0, 152.0, false]]],
+		["middle_east", [["Istanbul's hinterland", 41.2, 28.3, true], ["Mashhad", 36.3, 59.6, true], ["Aswan", 24.1, 32.9, true], ["Aden", 13.3, 45.0, true],
+			["the Caspian Sea", 39.5, 51.2, false], ["the Persian Gulf", 27.2, 51.2, false]]],
+	]:
+		WorldMap.use_map(spec[0])
+		for p in spec[1]:
+			var t := WorldMap.hex_for_latlon(p[1], p[2])
+			assert_eq(WorldMap.is_land(t.x, t.y), p[3], "%s: %s is %s" % [spec[0], p[0], "land" if p[3] else "sea"])
+
+func test_named_islands_belong_to_someone():
+	WorldMap.use_map("greece")
+	var c := MapCampaign.new("State Troops")
+	for isle in [["Corfu", 39.6, 19.85], ["Lesbos", 39.2, 26.3], ["Naxos", 37.05, 25.5], ["Santorini", 36.4, 25.43]]:
+		var t := WorldMap.hex_for_latlon(isle[1], isle[2])
+		assert_ne(c.owner_of(t.x, t.y), "", "%s has an owner" % isle[0])
+
+func test_old_saves_fit_a_corrected_coastline():
+	WorldMap.use_map("world")
+	var c := MapCampaign.new("Corporate Troops")
+	var d := c.to_data()
+	var panama := Vector2i(21, 19) # sea in them
+	var sea := Vector2i(23, 18) # land in saves from before the fix
+	assert_true(WorldMap.is_land(panama.x, panama.y))
+	assert_false(WorldMap.is_land(sea.x, sea.y))
+	(d["owner"] as Dictionary).erase(MapCampaign.key_of(panama.x, panama.y))
+	d["owner"][MapCampaign.key_of(sea.x, sea.y)] = "Corporate Troops"
+	var c2 := MapCampaign.from_data(d)
+	assert_false(c2.has_meta("restarted"), "the campaign carries on")
+	assert_eq(c2.owner_of(sea.x, sea.y), "", "nobody owns the sea")
+	assert_ne(c2.owner_of(panama.x, panama.y), "", "the new land is claimed")

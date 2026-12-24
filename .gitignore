@@ -18,5 +18,9 @@ Thumbs.db
 *.swp
 *~
 
+# Finer coastlines (12 MB): tools/make_world.py downloads them when missing
+tools/data/ne_50m_land.geojson
+tools/data/ne_10m_land.geojson
+
 # Editor backups
 *.bak

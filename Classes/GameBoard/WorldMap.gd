@@ -2,13 +2,13 @@
 # Scope is map-only: terrain grid + nation start positions, no gameplay rules.
 # Maps are data files (Assets/Maps/<id>.json) generated from real coastlines by
 # tools/make_world.py: the world plus regional maps. use_map(id) switches the
-# active map; the world map is loaded by default. Only the world map wraps
+# active map; the world map is loaded by default. Only the world maps wrap
 # east-west (at the Bering Strait). Hexes are pointy-top in odd-r layout.
 # Legend: '.' ocean, 'g' grassland, 'd' desert, 'm' mountain, 's' snow, 'j' forest/jungle.
 extends RefCounted
 class_name WorldMap
 
-const MAPS: Array = ["world", "europe", "byzantium", "east_asia", "north_america", "british_isles", "bering_strait", "balkans"]
+const MAPS: Array = ["world", "world_2x", "europe", "mediterranean", "scandinavia", "greece", "balkans", "british_isles", "byzantium", "middle_east", "east_asia", "southeast_asia", "north_america", "bering_strait"]
 const MAP_DIR := "res://Assets/Maps/%s.json"
 
 const OCEAN: String = "ocean"

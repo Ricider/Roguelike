@@ -697,7 +697,7 @@ func _show_map_chooser():
 	sub.add_theme_font_size_override("font_size", 16)
 	v.add_child(sub)
 	var grid := GridContainer.new()
-	grid.columns = 2 if WorldMap.MAPS.size() <= 4 else 4 # 4 maps as a 2x2 grid, 8 as two rows of 4
+	grid.columns = 5 # 14 maps in three rows
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	v.add_child(grid)
@@ -707,7 +707,7 @@ func _show_map_chooser():
 			continue
 		var btn := Button.new()
 		btn.name = "Map_" + id
-		btn.custom_minimum_size = Vector2(300, 268) if WorldMap.MAPS.size() <= 4 else Vector2(290, 264)
+		btn.custom_minimum_size = Vector2(290, 246)
 		btn.focus_mode = Control.FOCUS_NONE
 		var col := VBoxContainer.new()
 		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -724,7 +724,7 @@ func _show_map_chooser():
 		prev.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		prev.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		prev.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		prev.custom_minimum_size = Vector2(0, 130)
+		prev.custom_minimum_size = Vector2(0, 112)
 		prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		col.add_child(prev)
 		var nm := Label.new()

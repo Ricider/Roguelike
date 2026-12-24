@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate the hex campaign maps (Assets/Maps/<id>.json) from real coastlines.
 
-Land comes from Natural Earth's public-domain 1:110m land polygons
-(downloaded once and cached in tools/data/). Each hex samples 7 points
+Land comes from Natural Earth's public-domain land polygons (downloaded once
+and cached in tools/data/): 1:110m by default, or the finer 1:50m / 1:10m
+coastlines for maps with a "coast" setting. Each hex samples 7 points
 (centre + 6 around it) and is land when 3+ hit land, so thin islands such as
 Britain and Japan survive. Terrain is assigned from latitude bands and
 hand-placed boxes for real deserts, forests and mountain ranges ('j' tiles
@@ -13,7 +14,7 @@ unclaimed wilderness.
 Projection: equirectangular over each map's lon/lat box; grid sizes are
 chosen so shapes keep their proportions at the map's middle latitude. Hexes
 are pointy-top in odd-r layout (odd rows shifted half a hex right), matching
-MapCampaign. Only the world map wraps east-west (at the Bering Strait).
+MapCampaign. Only the world maps wrap east-west (at the Bering Strait).
 
 Every map uses the same 8 factions; the city each one starts from is set per
 map in MAPS below (the assignments are arbitrary game labels).
@@ -21,6 +22,7 @@ map in MAPS below (the assignments are arbitrary game labels).
     python3 tools/make_world.py              # all maps
     python3 tools/make_world.py europe       # one map
 """
+import bisect
 import json
 import math
 import os
@@ -28,8 +30,8 @@ import sys
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(ROOT, "tools", "data", "ne_110m_land.geojson")
-URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson"
+DATA = os.path.join(ROOT, "tools", "data", "ne_%s_land.geojson")
+URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_%s_land.geojson"
 OUT_DIR = os.path.join(ROOT, "Assets", "Maps")
 
 # (lat_min, lat_max, lon_min, lon_max) boxes for terrain, shared by every map
@@ -60,7 +62,10 @@ MAPS = {
         },
         # Sulawesi -> New Guinea: joins Australia/New Guinea to Asia so every
         # territory there can be fought over (the gap is too wide to auto-bridge).
-        "bridges": [(-2.0, 121.0, -2.5, 133.5)],
+        # Costa Rica -> Panama -> Colombia: the isthmus is thinner than a hex, and without
+        # it the Americas would get auto-bridged through Cuba and Jamaica instead.
+        "bridges": [(-2.0, 121.0, -2.5, 133.5), (9.5, -84.0, 7.5, -77.0)],
+        "islands": [("Havana", 21.4, -79.0)],  # Cuba: an island, not a stepping stone (see "islands" below)
         # Extra starting cities for nations spread over more than one area.
         "seeds": {
             "Peace Keepers": [("Sydney", -33.87, 151.21)],
@@ -169,7 +174,114 @@ MAPS = {
                                (45.2, 45.7, 22.5, 25.5), (45.7, 47.5, 25.3, 26.3), (46.0, 47.5, 13.0, 14.5)],
         "forests": [(45.9, 47.3, 23.0, 26.0), (44.0, 45.2, 15.5, 17.5)],
     },
+    # ---- maps on the finer coastlines ("coast"). Optional settings they use:
+    #   "bridge": (max gap, min size)  auto-bridge only landmasses of at least `min size`
+    #             hexes across gaps up to `max gap` (default 3, 2), so archipelagos stay islands
+    #   "islands": [(name, lat, lon)]  each gets at least one hex and is never auto-bridged; those left cut off from
+    #             every capital become an extra starting city of the nation nearest by
+    #   "fertile": boxes kept green inside a desert (river valleys)
+    "greece": {
+        "name": "Greece", "blurb": "The mainland, the Peloponnese, Crete and the Aegean islands, to the coast of Asia Minor.",
+        "grid": (46, 52), "lon": (19.3, 29.0), "lat": (42.0, 34.6), "wraps": False, "regional": True,
+        "coast": "10m", "bridge": (2, 12),
+        "cities": {
+            "State Troops": ("Athens", 37.98, 23.73), "Coalition Army": ("Thessaloniki", 40.64, 22.94),
+            "Fundamentalists": ("Patras", 38.25, 21.73), "Mercenaries": ("Heraklion", 35.34, 25.13),
+            "Insurgents": ("Ioannina", 39.66, 20.85), "Peace Keepers": ("Larissa", 39.64, 22.42),
+            "Horde": ("Alexandroupoli", 40.85, 25.87), "Corporate Troops": ("Rhodes", 36.43, 28.22),
+        },
+        # Peloponnese -> Kythira -> Antikythera -> Crete, the real island chain; Rhodes -> Marmaris
+        "bridges": [(36.5, 23.05, 35.5, 23.65), (36.4, 28.2, 36.9, 28.4)],
+        "islands": [("Corfu", 39.6, 19.85), ("Lefkada", 38.72, 20.65), ("Kefalonia", 38.2, 20.55), ("Zakynthos", 37.78, 20.8),
+                    ("Skiathos", 39.17, 23.45), ("Skopelos", 39.12, 23.7), ("Skyros", 38.87, 24.55), ("Limnos", 39.9, 25.2),
+                    ("Samothrace", 40.45, 25.6), ("Thasos", 40.68, 24.68), ("Lesbos", 39.2, 26.3), ("Chios", 38.4, 26.05),
+                    ("Samos", 37.75, 26.8), ("Ikaria", 37.6, 26.15), ("Andros", 37.85, 24.85), ("Tinos", 37.6, 25.15),
+                    ("Mykonos", 37.45, 25.38), ("Syros", 37.43, 24.92), ("Kea", 37.62, 24.33), ("Naxos", 37.05, 25.5),
+                    ("Paros", 37.07, 25.2), ("Milos", 36.7, 24.42), ("Ios", 36.72, 25.33), ("Santorini", 36.4, 25.43),
+                    ("Amorgos", 36.85, 25.9), ("Astypalaia", 36.55, 26.35), ("Patmos", 37.32, 26.55), ("Kos", 36.8, 27.1),
+                    ("Karpathos", 35.6, 27.13), ("Athos", 40.3, 24.2), ("Sithonia", 40.08, 23.93), ("Kassandra", 39.94, 23.62),
+                    ("Imbros", 40.2, 25.95), ("Tilos", 36.66, 27.5)],
+        # Pindus, Olympus, the Taygetos and Parnon, Rhodope, the White Mountains and Ida, western Anatolia
+        "regional_mountains": [(38.6, 40.8, 20.7, 21.7), (39.7, 40.3, 22.1, 22.5), (36.8, 38.1, 22.0, 22.6), (41.2, 41.9, 23.2, 25.4),
+                               (35.1, 35.4, 23.8, 24.2), (35.1, 35.35, 24.7, 25.0), (37.5, 39.3, 28.0, 29.0), (40.9, 42.0, 20.2, 21.2)],
+        "forests": [(40.4, 41.2, 21.5, 24.2), (37.4, 37.9, 21.5, 22.0), (38.6, 39.2, 21.9, 23.4), (36.8, 37.3, 28.2, 29.0)],
+    },
+    "scandinavia": {
+        "name": "Scandinavia", "blurb": "The Nordic countries and every shore of the Baltic Sea, with its islands.",
+        "grid": (42, 68), "lon": (4.0, 32.0), "lat": (71.5, 53.0), "wraps": False, "regional": True,
+        "coast": "10m", "bridge": (2, 8), "snow_lat": 67.5,
+        "cities": {
+            "Corporate Troops": ("Stockholm", 59.33, 18.07), "Mercenaries": ("Oslo", 59.91, 10.75),
+            "Coalition Army": ("Copenhagen", 55.68, 12.57), "State Troops": ("Helsinki", 60.17, 24.94),
+            "Horde": ("Saint Petersburg", 59.93, 30.34), "Peace Keepers": ("Riga", 56.95, 24.11),
+            "Insurgents": ("Gdansk", 54.35, 18.65), "Fundamentalists": ("Tromso", 69.65, 18.96),
+        },
+        "islands": [("Gotland", 57.5, 18.5), ("Oland", 56.8, 16.65), ("Aland", 60.2, 20.0), ("Bornholm", 55.13, 14.9),
+                    ("Saaremaa", 58.4, 22.5), ("Hiiumaa", 58.9, 22.6), ("Rugen", 54.45, 13.4), ("Lofoten", 68.2, 13.9),
+                    ("Funen", 55.3, 10.4), ("Lolland", 54.8, 11.4)],
+        "regional_mountains": [(59.8, 63.0, 6.8, 9.8), (63.0, 66.5, 12.8, 15.0), (66.5, 69.3, 15.5, 20.5)],
+        "forests": [(56.2, 59.0, 13.0, 16.5), (60.0, 66.5, 13.0, 19.5), (61.0, 67.5, 23.5, 32.0), (56.0, 59.5, 24.5, 30.0), (53.2, 54.0, 20.0, 26.0)],
+    },
+    "mediterranean": {
+        "name": "Mediterranean", "blurb": "Every shore of the inland sea, from Gibraltar to the Levant.",
+        "grid": (72, 40), "lon": (-9.8, 37.0), "lat": (47.0, 29.5), "wraps": False, "regional": True,
+        "coast": "10m", "bridge": (2, 8),
+        "cities": {
+            "Peace Keepers": ("Rome", 41.90, 12.50), "Mercenaries": ("Barcelona", 41.39, 2.17),
+            "Coalition Army": ("Marseille", 43.30, 5.37), "Insurgents": ("Algiers", 36.75, 3.06),
+            "Fundamentalists": ("Tripoli", 32.89, 13.19), "State Troops": ("Athens", 37.98, 23.73),
+            "Horde": ("Istanbul", 41.01, 28.98), "Corporate Troops": ("Alexandria", 31.20, 29.92),
+        },
+        "islands": [("Mallorca", 39.6, 3.0), ("Menorca", 39.97, 4.1), ("Ibiza", 38.98, 1.4), ("Corsica", 42.15, 9.1),
+                    ("Sardinia", 40.0, 9.1), ("Malta", 35.9, 14.4), ("Corfu", 39.6, 19.85), ("Crete", 35.25, 24.9),
+                    ("Lesbos", 39.2, 26.3), ("Rhodes", 36.2, 27.95), ("Cyprus", 35.05, 33.2), ("Djerba", 33.8, 10.9)],
+        "mountains": [(32.0, 34.5, -6.5, -1.5), (36.9, 37.4, -4.0, -2.3)],  # Atlas, Sierra Nevada
+        "forests": [(43.5, 46.5, 22.0, 26.0), (42.5, 43.6, -8.5, -4.0), (44.5, 46.8, 1.0, 4.0)],
+        "fertile": [(29.5, 31.6, 30.0, 32.4)],  # the Nile delta
+    },
+    "southeast_asia": {
+        "name": "Southeast Asia", "blurb": "Indochina, the Malay archipelago, the Philippines, New Guinea and Australia.",
+        "grid": (52, 64), "lon": (92.0, 155.0), "lat": (24.0, -44.0), "wraps": False, "regional": True,
+        "coast": "50m", "bridge": (2, 5),
+        "cities": {
+            "Mercenaries": ("Bangkok", 13.75, 100.50), "Insurgents": ("Hanoi", 21.03, 105.85),
+            "Corporate Troops": ("Singapore", 1.35, 103.82), "State Troops": ("Jakarta", -6.21, 106.85),
+            "Coalition Army": ("Manila", 14.60, 120.98), "Horde": ("Port Moresby", -9.44, 147.18),
+            "Peace Keepers": ("Sydney", -33.87, 151.21), "Fundamentalists": ("Perth", -31.95, 115.86),
+        },
+        # Bali -> Flores -> Timor -> Darwin, Borneo -> Sulawesi -> New Guinea, Borneo -> Mindanao
+        "bridges": [(-8.4, 115.2, -8.7, 121.0), (-8.7, 121.0, -9.5, 124.5), (-9.5, 124.5, -12.8, 130.9),
+                    (-1.5, 116.5, -2.0, 120.5), (-2.0, 121.5, -2.5, 133.0), (5.0, 118.5, 7.0, 122.5)],
+        "islands": [("Taiwan", 23.6, 120.9), ("Hainan", 19.2, 109.7), ("Palawan", 9.8, 118.6), ("Bali", -8.4, 115.2), ("Lombok", -8.6, 116.4),
+                    ("Sumba", -9.7, 120.0), ("Halmahera", 0.8, 127.9), ("Tasmania", -42.0, 146.6), ("Bougainville", -6.2, 155.0),
+                    ("New Britain", -5.6, 150.5), ("Andamans", 12.5, 92.9)],
+        "mountains": [(16, 23.5, 97, 99), (15, 22, 103, 106), (-6.5, -3.5, 136, 146), (-37, -28, 148, 151.5), (-4, 1, 99.5, 101.5)],
+        "deserts": [(-31, -19, 119, 141)],
+        "forests": [(-18, -11, 142, 146), (-14, -11, 130, 136), (-43.6, -41, 145, 147)],
+    },
+    "middle_east": {
+        "name": "Middle East", "blurb": "Turkey, the Levant, Egypt, Arabia, Mesopotamia and Iran.",
+        "grid": (54, 55), "lon": (25.0, 64.0), "lat": (43.0, 12.0), "wraps": False, "regional": True,
+        "coast": "10m", "bridge": (2, 6),
+        "cities": {
+            "State Troops": ("Ankara", 39.93, 32.86), "Corporate Troops": ("Cairo", 30.04, 31.24),
+            "Horde": ("Tehran", 35.69, 51.39), "Insurgents": ("Baghdad", 33.31, 44.36),
+            "Fundamentalists": ("Riyadh", 24.71, 46.68), "Peace Keepers": ("Jerusalem", 31.77, 35.21),
+            "Mercenaries": ("Sanaa", 15.37, 44.19), "Coalition Army": ("Dubai", 25.20, 55.27),
+        },
+        "islands": [("Cyprus", 35.05, 33.2), ("Bahrain", 26.05, 50.55), ("Qeshm", 26.8, 55.9), ("Socotra", 12.5, 53.9)],
+        # Hejaz and Yemen highlands, Alborz, Hajar, Sinai
+        "mountains": [(13.2, 20.5, 42.8, 44.6), (35.8, 36.9, 50, 55), (22.8, 24.8, 56.2, 58.6), (28, 29.2, 33.4, 34.5)],
+        "deserts": [(15, 31, 44.6, 58), (31, 34.5, 53, 60), (26, 31, 57, 61), (36.8, 42, 54.5, 64)],
+        "forests": [(40.6, 42, 31, 41.5), (36.3, 37.6, 48.8, 54)],
+        # the Nile valley and delta, Mesopotamia, the Levant coast
+        "fertile": [(29.8, 31.6, 30.2, 32.3), (24, 29.8, 30.6, 33.0), (30.4, 34.5, 43.6, 48), (34.5, 36.8, 40.5, 43.6), (31, 36.5, 34.5, 36.2)],
+    },
 }
+# The same Earth on twice as many hexes, from the finer coastline.
+MAPS["world_2x"] = dict(MAPS["world"], name="World 2x", grid=(128, 57), coast="50m",
+                        islands=[("Havana", 22.6, -81.5), ("Santiago de Cuba", 20.8, -77.0), ("Santo Domingo", 18.8, -71.0)],
+                        blurb="The whole Earth again on twice as many hexes, with finer coasts. Wraps east-west.")
 
 
 class Grid:
@@ -242,12 +354,13 @@ def norm_lon(lon):
     return (lon + 180.0) % 360.0 - 180.0
 
 
-def load_polys():
-    if not os.path.exists(DATA):
-        os.makedirs(os.path.dirname(DATA), exist_ok=True)
-        print("downloading", URL)
-        urllib.request.urlretrieve(URL, DATA)
-    gj = json.load(open(DATA))
+def load_polys(res="110m"):
+    path = DATA % res
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        print("downloading", URL % res)
+        urllib.request.urlretrieve(URL % res, path)
+    gj = json.load(open(path))
     polys = []
     for f in gj["features"]:
         g = f["geometry"]
@@ -256,7 +369,7 @@ def load_polys():
             ring = poly[0]
             xs = [p[0] for p in ring]
             ys = [p[1] for p in ring]
-            polys.append((min(xs), max(xs), min(ys), max(ys), ring))
+            polys.append((min(xs), max(xs), min(ys), max(ys), ring, poly[1:]))
     return polys
 
 
@@ -274,10 +387,35 @@ def inside(ring, lon, lat):
 
 def is_land(polys, lat, lon):
     lon = norm_lon(lon)
-    for x0, x1, y0, y1, ring in polys:
+    if isinstance(polys, FineLand):
+        return polys.has(lat, lon)
+    for x0, x1, y0, y1, ring, _holes in polys:
         if x0 <= lon <= x1 and y0 <= lat <= y1 and inside(ring, lon, lat):
             return True
     return False
+
+
+class FineLand:
+    """The finer coastlines have hundreds of thousands of points, so instead of
+    testing every polygon per sample this keeps the sorted coast crossings of each
+    sampled latitude (land between odd and even ones). Inland seas count as water."""
+
+    def __init__(self, polys):
+        self.by_lat = {}
+        self.edges = {}
+        for (_x0, _x1, _y0, _y1, ring, holes) in polys:
+            for r in [ring] + holes:
+                for (xi, yi), (xj, yj) in zip(r, r[1:]):
+                    if yi != yj:
+                        for band in range(math.floor(min(yi, yj)), math.floor(max(yi, yj)) + 1):
+                            self.edges.setdefault(band, []).append((xi, yi, xj, yj))
+
+    def has(self, lat, lon):
+        key = round(lat, 6)
+        if key not in self.by_lat:
+            self.by_lat[key] = sorted((xj - xi) * (key - yi) / (yj - yi) + xi
+                                      for (xi, yi, xj, yj) in self.edges.get(math.floor(key), []) if (yi > key) != (yj > key))
+        return bisect.bisect(self.by_lat[key], lon) % 2 == 1
 
 
 def in_boxes(boxes, lat, lon, ragged=None):
@@ -339,23 +477,28 @@ def build(map_id, spec, polys):
     for (la1, lo1, la2, lo2) in spec.get("bridges", []):
         for h in g.line(to_hex(la1, lo1), to_hex(la2, lo2)):
             land.add(h)
+    for (_name, la, lo) in spec.get("islands", []):
+        land.add(to_hex(la, lo))  # small islands get their hex even when it is mostly sea
     # Bridge narrow straits: join every sizeable landmass to its nearest
     # neighbour when the water gap is at most 3 hexes. Far islands stay separate.
+    max_gap, min_size = spec.get("bridge", (3, 2))
+    named = {to_hex(la, lo) for (_name, la, lo) in spec.get("islands", [])}  # these stay islands
     for _ in range(40):
         comps, owner = components(g, land)
         comps.sort(key=len, reverse=True)
         joined = False
+        apart = {h for comp in comps if len(comp) < 30 and named.intersection(comp) for h in comp}
         for comp in comps[1:]:
-            if len(comp) < 2:
+            if len(comp) < min_size or comp[0] in apart:
                 continue
             cid = owner[comp[0]]
             best = None
             for a in comp:
                 for b in land:
-                    if owner[b] == cid:
+                    if owner[b] == cid or b in apart:
                         continue
                     d = g.dist(a, b)
-                    if d <= 3 and (best is None or d < best[0]):
+                    if d <= max_gap and (best is None or d < best[0]):
                         best = (d, a, b)
             if best is not None:
                 for h in g.line(best[1], best[2]):
@@ -376,6 +519,8 @@ def build(map_id, spec, polys):
             t = "s"
         elif in_boxes(mountains, lat, lon, rag):
             t = "m"
+        elif in_boxes(spec.get("fertile", []), lat, lon):
+            t = "g"
         elif in_boxes(deserts, lat, lon, rag):
             t = "d"
         elif in_boxes(forests, lat, lon, rag):
@@ -408,6 +553,16 @@ def build(map_id, spec, polys):
             taken.add(best)
             n["seeds"].append({"city": city, "x": best[0], "y": best[1]})
     comps, owner = components(g, land)
+    # Named islands no capital can reach by land start as an extra city of the nation
+    # whose capital is nearest, so they are fought over, not wilderness.
+    held = {owner[(n["x"], n["y"])] for n in nations}
+    for (city, lat, lon) in spec.get("islands", []):
+        h = to_hex(lat, lon)
+        if owner[h] in held:
+            continue
+        held.add(owner[h])
+        near = min(nations, key=lambda n: g.dist(h, (n["x"], n["y"])))
+        near["seeds"].append({"city": city, "x": h[0], "y": h[1]})
     main = max(comps, key=len)
     print("%-10s grid %dx%d, land %d, landmasses %d" % (map_id, W, H, len(land), len(comps)))
     for n in nations:
@@ -430,9 +585,13 @@ def build(map_id, spec, polys):
 
 
 def main(ids):
-    polys = load_polys()
+    lands = {}
     for map_id in ids or list(MAPS):
-        build(map_id, MAPS[map_id], polys)
+        coast = MAPS[map_id].get("coast", "110m")
+        if coast not in lands:
+            polys = load_polys(coast)
+            lands[coast] = polys if coast == "110m" else FineLand(polys)
+        build(map_id, MAPS[map_id], lands[coast])
 
 
 if __name__ == "__main__":

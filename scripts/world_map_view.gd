@@ -30,7 +30,7 @@ const SEA_STEP_SEC: float = 0.7
 const PULSE_FPS: float = 20.0
 const SQRT3: float = 1.7320508
 const ZOOM_MIN: float = 1.0 # whole world fits the width
-const ZOOM_MAX: float = 4.0
+const ZOOM_MAX: float = 4.0 # up to 90 hexes across (see _zoom_max)
 const DRAG_THRESHOLD: float = 6.0
 const UNIT_FRAMES := [0, 5, 10, 15]
 const SHOT_COLORS := {
@@ -426,16 +426,20 @@ func _fit_size() -> float:
 		return maxf(avail.x / (WorldMap.GRID_W * SQRT3), 0.0)
 	return maxf(minf(avail.x / ((WorldMap.GRID_W + 0.5) * SQRT3), avail.y / (1.5 * WorldMap.GRID_H + 0.5)), 0.0)
 
+# Maps wider than the 90-hex world zoom in further, so hexes get as big on every map.
+func _zoom_max() -> float:
+	return ZOOM_MAX * maxf(1.0, WorldMap.GRID_W / 90.0)
+
 # Zoom level at which hexes are `px` pixels (centre to corner) on screen.
 func zoom_for_hex_size(px: float) -> float:
-	return clampf(px / maxf(_fit_size(), 0.001), ZOOM_MIN, ZOOM_MAX)
+	return clampf(px / maxf(_fit_size(), 0.001), ZOOM_MIN, _zoom_max())
 
 func _map_width(s: float) -> float:
 	return (WorldMap.GRID_W + (0.0 if WorldMap.WRAPS else 0.5)) * SQRT3 * s
 
 # [hex size (centre->corner), origin x, origin y, hex width, wrap period]
 func metrics() -> Array:
-	var s: float = _fit_size() * clampf(zoom, ZOOM_MIN, ZOOM_MAX)
+	var s: float = _fit_size() * clampf(zoom, ZOOM_MIN, _zoom_max())
 	var w: float = SQRT3 * s
 	var period: float = WorldMap.GRID_W * w
 	var map_h: float = (1.5 * WorldMap.GRID_H + 0.5) * s
@@ -492,7 +496,7 @@ func zoom_by(factor: float, anchor: Vector2 = Vector2(-1, -1)) -> void:
 		anchor = size * 0.5
 	var m := metrics()
 	var old_s: float = m[0]
-	var new_zoom := clampf(zoom * factor, ZOOM_MIN, ZOOM_MAX)
+	var new_zoom := clampf(zoom * factor, ZOOM_MIN, _zoom_max())
 	if is_equal_approx(new_zoom, zoom):
 		return
 	var new_s: float = _fit_size() * new_zoom
@@ -535,7 +539,7 @@ func _normalize_pan() -> void:
 func center_on(t: Vector2i, new_zoom: float = -1.0) -> void:
 	_edge_free = false
 	if new_zoom > 0.0:
-		zoom = clampf(new_zoom, ZOOM_MIN, ZOOM_MAX)
+		zoom = clampf(new_zoom, ZOOM_MIN, _zoom_max())
 	_pan = Vector2.ZERO
 	var m := metrics()
 	var c := hex_center(t.x, t.y, m)
@@ -557,7 +561,7 @@ var _edge_free: bool = false
 
 func set_camera(center: Vector2, new_zoom: float, free: bool = false) -> void:
 	_edge_free = free
-	zoom = clampf(new_zoom, ZOOM_MIN, ZOOM_MAX)
+	zoom = clampf(new_zoom, ZOOM_MIN, _zoom_max())
 	_pan = Vector2.ZERO
 	var m := metrics()
 	var s: float = m[0]
@@ -623,8 +627,8 @@ func glide_to(cam: Array, duration: float) -> Signal:
 	if WorldMap.WRAPS:  # take the short way round the globe
 		var period: float = WorldMap.GRID_W * SQRT3
 		c1.x += roundf((c0.x - c1.x) / period) * period
-	var z0: float = clampf(float(from[1]), ZOOM_MIN, ZOOM_MAX)
-	var z1: float = clampf(float(cam[1]), ZOOM_MIN, ZOOM_MAX)
+	var z0: float = clampf(float(from[1]), ZOOM_MIN, _zoom_max())
+	var z1: float = clampf(float(cam[1]), ZOOM_MIN, _zoom_max())
 	_cam_tween = create_tween()
 	_cam_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_cam_tween.tween_method(func(t: float):

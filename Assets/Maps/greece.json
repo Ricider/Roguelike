@@ -1,0 +1,262 @@
+{
+ "id": "greece",
+ "name": "Greece",
+ "blurb": "The mainland, the Peloponnese, Crete and the Aegean islands, to the coast of Asia Minor.",
+ "grid_w": 46,
+ "grid_h": 52,
+ "wraps": false,
+ "lon0": 19.3,
+ "lon_span": 9.7,
+ "lat_top": 42.0,
+ "lat_bot": 34.6,
+ "americas_split": false,
+ "rows": [
+  "ggggmmmmmgggggggggggggggggggggggggggggggg.....",
+  ".gggmmmmggggggggggmmmmmmmmmmggggggggggggg.....",
+  ".gggmmmmmgggggggggmgmmmmmmmggggggggggggggg....",
+  "ggggmmmmgggggggggggmmmmmmmmggggggggggggggg....",
+  "ggggmmmmmggggggggggmmmmmmmmmmgggggggggggggggg.",
+  "gggggmmmmgggggggggggggmmggmmgggggggggggggggggg",
+  ".ggggmmmmggjjjgjjgjjjjjggggggggggggggggggggggg",
+  "ggggmggmggjjjjjjjjjjjgjggg..gggggggggg........",
+  "gggggggmgmmjjjjjjjjjjjgg.g......gggggg........",
+  "ggggggmmgmmjjjjjjjjjj...gg......ggggg........g",
+  ".ggggggmmmmjjjjj.jgjjj.......g....gg....g....g",
+  "ggggggmmmmmgggg..gggg.g.........gggggg..gggggg",
+  ".ggggggmmmmggmmg....g..g.......g.ggggggggggggg",
+  "..ggggmmmmmggmm......g..........gggggggggggggg",
+  "...ggggmmmmggmmg....g......gg...gggggggggggggg",
+  ".ggggggmmmmgggmg...............ggggggggggggggg",
+  "..g.gggmmmmgggggg...............gggggggggggggg",
+  "..g.gggmmmmgggggg...............gg..gggggggggg",
+  "...g.ggmmmmgggggggg..............g.ggggggggggg",
+  ".....gmmmmmggggg..gg...........ggg.ggggggmggmm",
+  "......gmmmmgjjjjj...g...........ggg.ggggggmmmm",
+  "......mmmmmgjjjjjjj.....g..........ggggggmmmmg",
+  "......gmmmmgjjjjj..g.....g..........gggggmmmmg",
+  ".....g.mggggjjjgjj.ggg...........g.ggggggmmmmg",
+  "........ggggggggggg.ggg........gggg.gggggmmmmm",
+  ".....g..gggg.gggggggg.g........g.ggggggggmmmmg",
+  ".....gg....ggg...ggggg.g.......g.ggggggggmmmmm",
+  "......g..ggggmmg..gggg.gg..........ggggggmmmmg",
+  ".........gggggmgggggggg...g..........ggggmmmmm",
+  "......g.ggjjmmmggg...g...g........gg.ggggmmmmm",
+  "..........jjjmmgggg....g...g....g..g.gggggmgmg",
+  "..........jjmmmg.gg.........g..g.....ggggmmmmg",
+  "...........ggmmmg.gg......g.......g..ggggggggg",
+  "..........ggmmmgg.....................ggggjjjj",
+  "...........ggmmmg..........ggg........ggggjjjg",
+  "...........g.mggg........................gjjjg",
+  "............g.mmgg.............g....gg..ggj.jg",
+  "..............g.g......g....g.........g..gg.g.",
+  "..............g..g...............g........g...",
+  ".................g..........g...........gg....",
+  ".................gg.....................gg....",
+  "..................g....................gg.....",
+  "...................g....................g.....",
+  "...................g..........................",
+  "....................g................g........",
+  "....................ggg.............g.........",
+  "....................gmgg.ggg..................",
+  "....................gmmggmmggg................",
+  ".........................gggggggg.............",
+  ".........................ggg..................",
+  "..............................................",
+  ".............................................."
+ ],
+ "nations": [
+  {
+   "name": "State Troops",
+   "capital": "Athens",
+   "x": 21,
+   "y": 28,
+   "seeds": [
+    {
+     "city": "Skyros",
+     "x": 24,
+     "y": 21
+    },
+    {
+     "city": "Ikaria",
+     "x": 32,
+     "y": 30
+    },
+    {
+     "city": "Andros",
+     "x": 25,
+     "y": 29
+    },
+    {
+     "city": "Tinos",
+     "x": 27,
+     "y": 30
+    },
+    {
+     "city": "Mykonos",
+     "x": 28,
+     "y": 31
+    },
+    {
+     "city": "Syros",
+     "x": 26,
+     "y": 32
+    },
+    {
+     "city": "Kea",
+     "x": 23,
+     "y": 30
+    },
+    {
+     "city": "Naxos",
+     "x": 29,
+     "y": 34
+    },
+    {
+     "city": "Milos",
+     "x": 23,
+     "y": 37
+    }
+   ]
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Thessaloniki",
+   "x": 16,
+   "y": 9,
+   "seeds": [
+    {
+     "city": "Athos",
+     "x": 22,
+     "y": 11
+    },
+    {
+     "city": "Sithonia",
+     "x": 21,
+     "y": 13
+    },
+    {
+     "city": "Kassandra",
+     "x": 20,
+     "y": 14
+    }
+   ]
+  },
+  {
+   "name": "Fundamentalists",
+   "capital": "Patras",
+   "x": 11,
+   "y": 26,
+   "seeds": [
+    {
+     "city": "Kefalonia",
+     "x": 5,
+     "y": 26
+    },
+    {
+     "city": "Zakynthos",
+     "x": 6,
+     "y": 29
+    }
+   ]
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Heraklion",
+   "x": 27,
+   "y": 46,
+   "seeds": [
+    {
+     "city": "Ios",
+     "x": 28,
+     "y": 37
+    },
+    {
+     "city": "Santorini",
+     "x": 28,
+     "y": 39
+    },
+    {
+     "city": "Amorgos",
+     "x": 31,
+     "y": 36
+    }
+   ]
+  },
+  {
+   "name": "Insurgents",
+   "capital": "Ioannina",
+   "x": 7,
+   "y": 16,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Larissa",
+   "x": 14,
+   "y": 16,
+   "seeds": []
+  },
+  {
+   "name": "Horde",
+   "capital": "Alexandroupoli",
+   "x": 30,
+   "y": 7,
+   "seeds": [
+    {
+     "city": "Limnos",
+     "x": 27,
+     "y": 14
+    },
+    {
+     "city": "Samothrace",
+     "x": 29,
+     "y": 10
+    },
+    {
+     "city": "Imbros",
+     "x": 31,
+     "y": 12
+    }
+   ]
+  },
+  {
+   "name": "Corporate Troops",
+   "capital": "Rhodes",
+   "x": 41,
+   "y": 39,
+   "seeds": [
+    {
+     "city": "Samos",
+     "x": 35,
+     "y": 29
+    },
+    {
+     "city": "Astypalaia",
+     "x": 33,
+     "y": 38
+    },
+    {
+     "city": "Patmos",
+     "x": 34,
+     "y": 32
+    },
+    {
+     "city": "Kos",
+     "x": 36,
+     "y": 36
+    },
+    {
+     "city": "Karpathos",
+     "x": 37,
+     "y": 44
+    },
+    {
+     "city": "Tilos",
+     "x": 38,
+     "y": 37
+    }
+   ]
+  }
+ ],
+ "claims": []
+}

@@ -1,0 +1,165 @@
+{
+ "id": "scandinavia",
+ "name": "Scandinavia",
+ "blurb": "The Nordic countries and every shore of the Baltic Sea, with its islands.",
+ "grid_w": 42,
+ "grid_h": 68,
+ "wraps": false,
+ "lon0": 4.0,
+ "lon_span": 28.0,
+ "lat_top": 71.5,
+ "lat_bot": 53.0,
+ "americas_split": false,
+ "rows": [
+  "..........................................",
+  "................................s.........",
+  "...............................sss.sss....",
+  "...........................ssssssssssss...",
+  "..........................s.ssssssssssss..",
+  ".....................ss.s.ssssssssssss....",
+  "......................ssssssssssssssssssss",
+  "...................sssssssssssssssssssssss",
+  "....................ssssssssssssssssssssss",
+  "...................sssssssssssssssssssssss",
+  "................ssssssssssssssssssssssssss",
+  "...............ss.s.ssssssssssssssssssssss",
+  "..............s..sssssssssssssssssssssssss",
+  "................ssssssssssssssssssssssssss",
+  ".................sssssssssssssssssssssssss",
+  "...............ggmmmmmmmggggggjjjjjjggjjjj",
+  "...............ggmmmmmmmgggggjjgjjjjjjgjgj",
+  "..............gggmmmmmmggggggjgjjjjjgjggjj",
+  "..............mmmjjgjjjggggggjjjjjjjjjgjjg",
+  ".............gmgggjjgjgggggggjjjjjjjjjjjgj",
+  "............gmmmgjjjjgjggggggggjjjjjjjjjjg",
+  "............gmmmjjjjjjjgggg....jjjjjjjjjjj",
+  "............gmmmmgjjjjjgggg.....jjjjjjjjgj",
+  "...........ggmmjjjjjjjjggg.....jjjjjjjjjjg",
+  "...........gggmmmjjjjjjggg.....jjjjjjjjjgj",
+  "...........ggmmmjjjjjjjggg....jjjjjjjjjjgj",
+  "..........gggmmmjjjjjjgggg....ggjjjjjjjjjj",
+  ".........ggggmmjjjjjjgjgg...gjjjjjjjjjjjjg",
+  "........gjjjjgmmjjjjjjjjg...gjjjjjjjjjjjgj",
+  "......ggjjgjjmmjjjjjjjj....jjgjjjjjjjjjjgg",
+  "......gggjjjjgmjjjjjjjj...ggjjjjjjjjjjjjjj",
+  "....gmmmgjjjjjjjjjjjj....gggjjgjjjjjjjjjjj",
+  "....mmmmmjjjjjjjjjjjj.....gjjggjjjjjjjjjjj",
+  "...gmmmmjjjjjjjjjjjj.....gjggjjjjjjjjjjjjj",
+  "..ggmmmmggjjjjjjjjjj......gggjgjjgjjjjjjjj",
+  ".gggmmmmjjgjjjjjjjjj......ggjgjjjgjjgjjjjj",
+  "..ggmmmmmjjjjjjjjjjj......gjgjjjjgjgjjjjjj",
+  ".gggmmmmgjgjjjjjjjj.......ggjjgjjjjgjjjjjj",
+  ".ggggmmmgjjjjjjjjjjj......gggjgjjjjjjjjjjj",
+  ".ggggmmggjgjjjjjjjjj.....ggjjjgjjjjjjjjjjj",
+  "..ggmmmmmjjjjjjjjjjjj......jjgjjjj..jjjjjj",
+  "..ggmmmmjjjjjjjjjjjjj..g...jgjjj.....jjjjj",
+  "..ggmmmmmggjjjjjjjjjjj................jjjj",
+  "..gggggggjjjjjjjjjjjjj.............jjjjjjj",
+  "..gggggggjjjjjjjjjjjjj........jggjgjjjjjjj",
+  "..ggggggj.jjjjjjjjjjj........jjjgjjjjjjjjj",
+  "..gggggg...jjjjjjjjgj......jjjjjjjjjjjjjjj",
+  "..ggggg...jggjjjjjg........ggjjjjjjjjjjjjj",
+  "...gggg....jjjjjjjg........j...jjjjjjjjjjj",
+  "....g......jjjjjjgj...........jgjjjjjjjjjj",
+  "............gjjjjjg...........jgjjjjjjjjjj",
+  "........g..ggjjjjjg..g....jg..jjjjjjjjjjjj",
+  "........gg..gjjjjjj..g....gjj.gjjjjjjjjjjj",
+  "......ggg...gjjjjj.......gjgjgjgjjjjjjjjjj",
+  "......gggg...jjjjjg......gggjjjgjjjjjjjjgj",
+  "......gggg..ggjjgg.......ggjggjjgjgjjjjggj",
+  "......gggg...ggg.g.......gggjjjjjjjggjjjjg",
+  "......ggg..gggg..........ggggggggggggggggg",
+  "......gggg.ggggg.........ggggggggggggggggg",
+  "......gggggg.............ggggggggggggggggg",
+  ".......g.g.gg...g.........gggggggggggggggg",
+  "......gg..gg.......gg..ggggggggggggggggggg",
+  ".......gg.....g....ggg.ggggggggggggggggggg",
+  ".......ggg.ggg...ggggggggggggggggggggggggg",
+  ".......gggggggggggggggggjjjjjjjjjggggggggg",
+  "....ggggggggggggggggggggjjjjjjjjjggggggggg",
+  "...ggggggggggggggggggggggjjjjjjjjggjggjjjj",
+  ".gggggggggggggggggggggggggjggjgjjgjjjjjjjg"
+ ],
+ "nations": [
+  {
+   "name": "Corporate Troops",
+   "capital": "Stockholm",
+   "x": 21,
+   "y": 44,
+   "seeds": [
+    {
+     "city": "Gotland",
+     "x": 21,
+     "y": 51
+    },
+    {
+     "city": "Aland",
+     "x": 23,
+     "y": 41
+    }
+   ]
+  },
+  {
+   "name": "Mercenaries",
+   "capital": "Oslo",
+   "x": 10,
+   "y": 42,
+   "seeds": []
+  },
+  {
+   "name": "Coalition Army",
+   "capital": "Copenhagen",
+   "x": 12,
+   "y": 58,
+   "seeds": [
+    {
+     "city": "Bornholm",
+     "x": 16,
+     "y": 60
+    }
+   ]
+  },
+  {
+   "name": "State Troops",
+   "capital": "Helsinki",
+   "x": 30,
+   "y": 41,
+   "seeds": []
+  },
+  {
+   "name": "Horde",
+   "capital": "Saint Petersburg",
+   "x": 39,
+   "y": 42,
+   "seeds": []
+  },
+  {
+   "name": "Peace Keepers",
+   "capital": "Riga",
+   "x": 29,
+   "y": 53,
+   "seeds": []
+  },
+  {
+   "name": "Insurgents",
+   "capital": "Gdansk",
+   "x": 21,
+   "y": 63,
+   "seeds": []
+  },
+  {
+   "name": "Fundamentalists",
+   "capital": "Tromso",
+   "x": 22,
+   "y": 6,
+   "seeds": [
+    {
+     "city": "Lofoten",
+     "x": 14,
+     "y": 12
+    }
+   ]
+  }
+ ],
+ "claims": []
+}
