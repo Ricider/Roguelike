@@ -8,7 +8,7 @@ func test_modifier_has_card_name_alias():
 
 func test_modifier_all_modifiers_count_and_names():
 	var mods: Array = Modifier.all_modifiers()
-	assert_eq(mods.size(), 10, "10 modifiers with the map war's doctrines")
+	assert_eq(mods.size(), 11, "11 modifiers with the map war's doctrines")
 	var names: Array = []
 	for m in mods:
 		names.append((m as Modifier).modifier_name)

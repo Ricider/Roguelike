@@ -77,7 +77,7 @@ const BLAST_ZONE := Color(1.0, 0.25, 0.2) # the blast of a Missile or Nuke aimed
 const INTERCEPT_ZONE := Color(0.45, 0.95, 1.0) # what a clicked Interceptor covers
 const HOSPITAL_ZONE := Color(0.45, 1.0, 0.55) # what a clicked Hospital heals
 const MOVE_STEP := 0.12 # seconds per hex for a move's walk at 1x
-const AI_THINK_USEC := 3000 # AI planning / attack resolving per frame before it lets the map draw (keeps 60 fps)
+const AI_THINK_USEC := 8000 # AI planning / attack resolving per frame before it lets the map draw (keeps 60 fps)
 var _busy: bool = false
 var _speed_idx: int = 1 # 2x: a full round of 8 nations stays snappy
 var _log_lines: Array = []
@@ -932,7 +932,7 @@ func _engineer_notes(owner: String, t: Vector2i) -> Array:
 	notes.append("[color=#ffd966]Next turn: %s.[/color]" % loot if loot != "" else "[color=#c8b89a]Not next to an enemy flag or building: nothing to steal.[/color]")
 	return notes
 
-# "has a 50% chance to steal a card from State Troops: Infantry 26%, ...", or "".
+# "has a 25% chance to steal a card from State Troops: Infantry 26%, ...", or "".
 func _engineer_loot_text(owner: String, t: Vector2i) -> String:
 	var loot := _war.engineer_loot(owner, t)
 	if loot.is_empty():
@@ -946,7 +946,7 @@ func _engineer_loot_text(owner: String, t: Vector2i) -> String:
 	var parts: Array = []
 	for key in keys:
 		parts.append("%s %d%%" % [key[1] + (" (%s)" % key[0] if victims.size() > 1 else ""), roundi(100.0 * loot[key])])
-	return "has a %d%% chance to steal a card from %s: %s" % [roundi(MapWar.STEAL_CHANCE * 100.0), " or ".join(victims), ", ".join(parts)]
+	return "has a %d%% chance to steal a card from %s: %s" % [roundi(_war.steal_chance(owner) * 100.0), " or ".join(victims), ", ".join(parts)]
 
 func _clear_map_hover() -> void:
 	_view.aim = {}
@@ -1780,7 +1780,8 @@ func _on_end_turn() -> void:
 		var quick := _skip_ai_fights # nothing of theirs to watch but fights with you
 		if _follow_cam and not quick:
 			# fly over the nation whose turn it is, framing its whole territory
-			await _view.glide_to(_view.frame_for(_campaign().tiles_of(n), 0.5), CAM_GLIDE / _speed())
+			# (it thinks on the way, so nobody waits for either)
+			_view.glide_to(_view.frame_for(_campaign().tiles_of(n), 0.5), CAM_GLIDE / _speed())
 		_war.begin_turn(n)
 		_log_attrition(n)
 		_log_fallout(n)
@@ -1807,6 +1808,7 @@ func _on_end_turn() -> void:
 			_sfx("card_place", -6.0)
 			_log_line("[color=#%s]%s[/color] deploys %d card%s." % [_nation_hex_color(n), n, placed.size(), "" if placed.size() == 1 else "s"])
 			if not quick:
+				await _glide_done()
 				await _wait(0.35)
 		# then repositions: behind walls, beside Barracks/Interceptors, onto weakened enemies
 		# (planned a few units per frame, so a crowded map keeps animating; each unit
@@ -1837,6 +1839,16 @@ func _on_end_turn() -> void:
 		return
 	if (not _report.is_empty() or not _report_econ.is_empty()) and not _campaign().has_won() and not _campaign().has_lost():
 		_open_report()
+
+# Until those of a fight's attackers still walking home from the last one are back.
+func _walkers_home(group: Array) -> void:
+	while is_inside_tree() and group.any(func(item): return _view.walks.has(str(item[0]))):
+		await get_tree().process_frame
+
+# Until the camera has got where it is going.
+func _glide_done() -> void:
+	while is_inside_tree() and _view.is_gliding():
+		await get_tree().process_frame
 
 func _nation_attacks(n: String) -> void:
 	# 1. Resolve the whole attack in the war logic first, so every unit's real
@@ -1879,6 +1891,7 @@ func _nation_attacks(n: String) -> void:
 			_log_skipped_fight(n, victim, group) # not yours: settle it at once
 			_show_fight_result(group)
 			continue
+		await _walkers_home(group)
 		if follow:
 			await _frame_fight(group, flag_sites)
 		await _replay_group(n, group, snapshot, dead, flag_sites)
@@ -2015,10 +2028,10 @@ func _replay_group(n: String, plan: Array, snapshot: Dictionary, dead: Array, fl
 				flag_sites[nm] = _view.flag_site_shown[nm]
 				taken[flag_sites[nm]] = true          # ...and holds its new one
 	if march > 0.0:
+		# home again, while the camera is already off to the next fight: nobody waits
+		# for them but a next fight that needs the same units (_walkers_home)
 		for k in walkers:
 			_view.walk_back(k)
-		await _wait(march + 0.05)
-		_view.clear_walks()
 
 # [[k, entries], ...] split into one plan per defender, in the order they are first
 # hit; a unit firing at two nations appears in both with its shots for each.

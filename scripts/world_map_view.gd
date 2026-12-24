@@ -618,6 +618,9 @@ func camera_goal() -> Array:
 
 # Glide (pan + zoom together) to a camera from frame_for/camera_state. Returns the
 # tween's finished signal so callers can await it (null tween => already there).
+func is_gliding() -> bool:
+	return _cam_tween != null and _cam_tween.is_valid() and _cam_tween.is_running()
+
 func glide_to(cam: Array, duration: float) -> Signal:
 	if _cam_tween != null and _cam_tween.is_valid():
 		_cam_tween.kill()

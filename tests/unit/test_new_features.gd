@@ -260,7 +260,7 @@ func test_interceptor_art_and_combat_halving_with_buildings_via_combatstate():
 func test_coverage_increase_asserts_on_modifiers_and_shop():
 	# Ensure modifiers now 10 (the map war's two doctrines added) and shop still 5+3
 	var mods: Array = Modifier.all_modifiers()
-	assert_eq(mods.size(), 10, "10 modifiers with the map war's doctrines")
+	assert_eq(mods.size(), 11, "11 modifiers with the map war's doctrines")
 	var gs = load("res://GodotHelpers/GameState.gd").new()
 	autofree(gs)
 	gs.start_run("State Troops")

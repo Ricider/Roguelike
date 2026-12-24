@@ -100,10 +100,11 @@ func test_doctrines_are_only_sold_in_the_map_war():
 	var map_seen := {}
 	for i in range(200):
 		for m in CardFactory.random_modifier_offer_excluding([]):
-			assert_false(m.modifier_name in ["Armageddon Doctrine", "Lightning Doctrine"], "not in the old card battles")
+			assert_false(m.modifier_name in ["Armageddon Doctrine", "Lightning Doctrine", "Global Espionage"], "not in the old card battles")
 		for m in CardFactory.random_modifier_offer_excluding([], true):
 			map_seen[m.modifier_name] = true
-	assert_true(map_seen.has("Armageddon Doctrine") and map_seen.has("Lightning Doctrine"), "in the map shops")
+	for name in ["Armageddon Doctrine", "Lightning Doctrine", "Global Espionage"]:
+		assert_true(map_seen.has(name), "%s is in the map shops" % name)
 
 func test_armageddon_doctrine_supplies_weapons():
 	var w := _war()

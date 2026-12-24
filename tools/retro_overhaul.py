@@ -1922,6 +1922,20 @@ MOD_GLYPH = {
         "..YY.......",
         "..Y........",
     ]),
+    "Global Espionage": ("m", [   # an eye over the globe
+        "....WWWW....",
+        "..WWWWWWWW..",
+        ".WWccKKccWW.",
+        "WWccKKWKccWW",
+        ".WWccKKccWW.",
+        "..WWWWWWWW..",
+        "....WWWW....",
+        "...cGGccc...",
+        "..cGGGcGGc..",
+        "..ccGccGGc..",
+        "...cccGGc...",
+        "....cccc....",
+    ]),
 }
 
 

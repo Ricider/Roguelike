@@ -28,6 +28,7 @@ static func map_modifiers() -> Array:
 	return [
 		Modifier.new("Armageddon Doctrine", "Every turn you have a 25% chance to get a Nuke and a 50% chance to get a Missile", 500),
 		Modifier.new("Lightning Doctrine", "All your units move 2 hexes further every turn, but have 20% less HP", 250),
+		Modifier.new("Global Espionage", "Your Engineers are twice as likely to steal cards", 400),
 	]
 
 static func _base_modifiers() -> Array:
@@ -63,6 +64,7 @@ func _modifier_base_color() -> Color:
 		"Defensive Doctrine": return Color(0.35, 0.45, 0.65, 1) # steel blue-gray
 		"Armageddon Doctrine": return Color(0.55, 0.68, 0.10, 1) # radioactive green
 		"Lightning Doctrine": return Color(0.95, 0.78, 0.15, 1) # electric yellow
+		"Global Espionage": return Color(0.36, 0.21, 0.54, 1) # cloak-and-dagger purple
 		_: return Color(0.2, 0.2, 0.25, 1)
 
 func _modifier_border_color() -> Color:
@@ -81,6 +83,7 @@ func _modifier_icon() -> String:
 		"Defensive Doctrine": return "🛡"
 		"Armageddon Doctrine": return "☢"
 		"Lightning Doctrine": return "⚡"
+		"Global Espionage": return "👁"
 		_: return "◈"
 
 func get_static_sprite() -> Texture2D:

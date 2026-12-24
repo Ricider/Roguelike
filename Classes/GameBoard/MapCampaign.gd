@@ -297,16 +297,45 @@ func is_territory_connected(nation: String) -> bool:
 func conquer(winner: String, loser: String, hp_left: int, multiplier: int = 1) -> int:
 	var want := tiles_for_hp(hp_left) * maxi(multiplier, 1)
 	var moved := 0
-	# hex distance from the winner's land to every hex (reaches overseas nations)
-	var field := _distance_field(winner)
+	var home := tiles_of(winner) # its land before this conquest
+	# hex distance from that land to every hex (reaches overseas nations): only worked
+	# out when it is needed, once the two share no border
+	var field: Dictionary = {}
+	# The loser's land and how many of the winner's hexes touch each of its hexes, kept up
+	# to date hex by hex (working these out again for every hex taken froze the game for
+	# up to half a second when a big nation, or one with islands, collapsed).
+	var land: Dictionary = {}
+	for t in tiles_of(loser):
+		land[t] = _winner_neighbors(t, winner)
+	if not _any_border(land):
+		field = _distance_field(home)
 	var depth := _depth_from_front(winner, loser, field)
-	while moved < want and tile_count(loser) > 0:
-		var pick := _pick_border_tile(winner, loser, depth, field)
+	var whole := _is_whole(land) # one connected piece?
+	var cap := capital_site(winner)
+	while moved < want and not land.is_empty():
+		if field.is_empty() and not _any_border(land):
+			field = _distance_field(home)
+		var pick := _pick_border_tile(land, depth, field, cap, whole)
 		if pick.x < 0:
 			break
+		if whole and land.size() > 1:
+			whole = not _splits(pick, land, true)
+			land.erase(pick)
+		else:
+			land.erase(pick)
+			whole = _is_whole(land)
+		for nt in wrapped_neighbors(pick):
+			if land.has(nt):
+				land[nt] = int(land[nt]) + 1
 		owner[key_of(pick.x, pick.y)] = winner
 		moved += 1
 	return moved
+
+static func _any_border(land: Dictionary) -> bool:
+	for n in land.values():
+		if int(n) > 0:
+			return true
+	return false
 
 func _adjacent_to(t: Vector2i, nation: String) -> bool:
 	for nt in wrapped_neighbors(t):
@@ -325,10 +354,10 @@ func _winner_neighbors(t: Vector2i, nation: String) -> int:
 
 # Hexes (land or sea) from the winner's territory to every hex on the map:
 # a multi-source breadth-first search, so it is the wrap-aware hex distance.
-func _distance_field(winner: String) -> Dictionary:
+func _distance_field(home: Array) -> Dictionary:
 	var dist: Dictionary = {}
 	var queue: Array = []
-	for t in tiles_of(winner):
+	for t in home:
 		dist[key_of(t.x, t.y)] = 0
 		queue.append(t)
 	var head := 0
@@ -391,48 +420,75 @@ func _depth_from_front(winner: String, loser: String, field: Dictionary = {}) ->
 # ring first (see _depth_from_front), then the hex most surrounded by the winner,
 # then the one nearest the winner's flag (wrap-aware). With no shared border
 # (an overseas nation, given `field`), the loser's hexes nearest the winner's land.
-func _pick_border_tile(winner: String, loser: String, depth: Dictionary = {}, field: Dictionary = {}) -> Vector2i:
-	var frontier: Array = []
-	for t in tiles_of(loser):
-		var wn := _winner_neighbors(t, winner)
-		if wn > 0:
-			frontier.append([t, wn, int(depth.get(key_of(t.x, t.y), 0))])
-	if frontier.is_empty() and not field.is_empty():
-		for t in _front_tiles(winner, loser, field):
-			frontier.append([t, 0, int(depth.get(key_of(t.x, t.y), 0))])
+func _pick_border_tile(land: Dictionary, depth: Dictionary, field: Dictionary, cap: Vector2i, whole: bool) -> Vector2i:
+	var frontier: Array = [] # [hex, winner neighbours, depth, distance to the winner's flag]
+	for t in land.keys():
+		if int(land[t]) > 0:
+			frontier.append([t, int(land[t]), int(depth.get(key_of(t.x, t.y), 0)), hex_distance(t, cap)])
+	if frontier.is_empty():
+		var best: int = 1 << 30
+		for t in land.keys():
+			var d: int = int(field.get(key_of(t.x, t.y), 1 << 20))
+			if d < best:
+				best = d
+				frontier = []
+			if d == best:
+				frontier.append([t, 0, int(depth.get(key_of(t.x, t.y), 0)), hex_distance(t, cap)])
 	if frontier.is_empty():
 		return Vector2i(-1, -1)
-	var cap := capital_site(winner)
 	frontier.sort_custom(func(a, b):
-		var ta: Vector2i = a[0]
-		var tb: Vector2i = b[0]
-		if int(a[2]) != int(b[2]):
-			return int(a[2]) < int(b[2])
-		if int(a[1]) != int(b[1]):
-			return int(a[1]) > int(b[1])
-		var da: int = hex_distance(ta, cap)
-		var db: int = hex_distance(tb, cap)
-		if da != db:
-			return da < db
-		if ta.x != tb.x:
-			return ta.x < tb.x
-		return ta.y < tb.y)
-	if tile_count(loser) <= 1:
+		if a[2] != b[2]:
+			return a[2] < b[2]
+		if a[1] != b[1]:
+			return a[1] > b[1]
+		if a[3] != b[3]:
+			return a[3] < b[3]
+		return a[0] < b[0]) # by x, then y
+	if land.size() <= 1:
 		return frontier[0][0]
 	for f in frontier:
-		if not _splits_loser(f[0], loser):
+		if not _splits(f[0], land, whole):
 			return f[0]
 	# Last resort: every border tile would split the loser (tiny enclave
 	# wedged between nations). Take one anyway so wars always make progress
 	# and a full conquest stays possible; later takes rejoin the pieces.
 	return frontier[0][0]
 
-func _splits_loser(t: Vector2i, loser: String) -> bool:
-	var k := key_of(t.x, t.y)
-	owner.erase(k)
-	var ok := is_territory_connected(loser)
-	owner[k] = loser
+# Would `land` without hex t be in more than one piece? (`whole`: it is in one now.)
+func _splits(t: Vector2i, land: Dictionary, whole: bool) -> bool:
+	# its neighbours in the loser's land, round the ring: how many separate runs of them
+	var ring: Array = []
+	for i in range(6):
+		ring.append(land.has(hex_neighbor(t, i)))
+	var runs := 0
+	for i in range(6):
+		if ring[i] and not ring[(i + 5) % 6]:
+			runs += 1
+	if whole and (runs == 1 or not ring.has(false)):
+		return false # they touch each other, so nothing hangs on t
+	if not whole and ring.has(true):
+		return true # taking part of one piece never joins it to another
+	var n: int = land[t]
+	land.erase(t)
+	var ok := _is_whole(land)
+	land[t] = n
 	return not ok
+
+static func _is_whole(land: Dictionary) -> bool:
+	if land.size() <= 1:
+		return true
+	var start: Vector2i = land.keys()[0]
+	var seen: Dictionary = {start: true}
+	var queue: Array = [start]
+	var head := 0
+	while head < queue.size():
+		var cur: Vector2i = queue[head]
+		head += 1
+		for nt in wrapped_neighbors(cur):
+			if land.has(nt) and not seen.has(nt):
+				seen[nt] = true
+				queue.append(nt)
+	return seen.size() == land.size()
 
 # Current flag site: the capital until it falls, then wherever the flag was
 # last moved (see relocate_flag). The flag always stands inside friendly

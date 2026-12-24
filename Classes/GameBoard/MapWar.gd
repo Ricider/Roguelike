@@ -1409,6 +1409,7 @@ func _modifier_fit(nation: String, m: Modifier) -> float:
 		"Defensive Doctrine": return 0.6
 		"Lightning Doctrine": return 0.8 * units_n / total
 		"Armageddon Doctrine": return 2.5
+		"Global Espionage": return minf(0.5 * cards_of(nation).filter(func(k): return units[k]["card"] is Engineer).size(), 1.5)
 	return 0.0
 
 # Firepower and toughness per Influence (card_pick "value").
@@ -1982,7 +1983,7 @@ func fallout(nation: String) -> Array:
 # At the start of its nation's turn a living Engineer
 #   - repairs each of its nation's damaged buildings next to it by ENGINEER_REPAIR HP
 #     (never above its maximum; once per building however many Engineers touch it);
-#   - has a STEAL_CHANCE to copy one card of an enemy whose building or flag it stands next to onto the top
+#   - has a steal_chance() to copy one card of an enemy whose building or flag it stands next to onto the top
 #     of its nation's draw pile: the building itself, or a card in that enemy's starting
 #     deck (what its shop offers) that it makes: the units deployed there
 #     (deploy_anchors), and Missiles at Barracks and Airports. A flag makes every unit
@@ -1991,9 +1992,14 @@ func fallout(nation: String) -> Array:
 # and Nukes count FLAG_ITEM_BOOST times, and FLAG_ITEM_CHANCE of the chance that gives
 # them is kept (the rest goes to the other cards).
 const ENGINEER_REPAIR := 3
-const STEAL_CHANCE := 0.5 # per Engineer and turn; else it comes away with nothing
+const STEAL_CHANCE := 0.25 # per Engineer and turn; else it comes away with nothing
+const ESPIONAGE_STEAL := 2.0 # ...times this with the Global Espionage modifier
 const FLAG_ITEM_BOOST := 10.0
 const FLAG_ITEM_CHANCE := {"Missile": 0.5, "Nuke": 0.3}
+
+# The chance that one of `nation`'s Engineers steals something on a turn.
+func steal_chance(nation: String) -> float:
+	return STEAL_CHANCE * (ESPIONAGE_STEAL if (players[nation] as Player).has_modifier("Global Espionage") else 1.0)
 
 func engineer_repair(nation: String) -> Array:
 	var out: Array = []
@@ -2074,7 +2080,7 @@ func cards_made_at(owner: String, site: String) -> Dictionary:
 	return out
 
 # What an Engineer of `nation` on `t` could copy: {[victim, card name]: chance 0..1},
-# adding up to STEAL_CHANCE.
+# adding up to steal_chance(nation).
 # A card made at several places it touches counts once, at its best odds.
 func engineer_loot(nation: String, t: Vector2i) -> Dictionary:
 	var out: Dictionary = {}
@@ -2097,7 +2103,7 @@ func engineer_loot(nation: String, t: Vector2i) -> Dictionary:
 					total += made[cn] - old
 					out[key] = made[cn]
 	for key in out.keys():
-		out[key] *= STEAL_CHANCE / total
+		out[key] *= steal_chance(nation) / total
 	return out
 
 func engineer_steal(nation: String) -> Array:

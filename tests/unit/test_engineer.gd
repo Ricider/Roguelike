@@ -116,10 +116,25 @@ func test_odds_follow_influence_cost():
 	for key in loot.keys():
 		sum += loot[key]
 		stolen += int(seen.get(key[1], 0))
-	assert_almost_eq(sum, MapWar.STEAL_CHANCE, 0.0001, "the chances add up to 50%")
-	assert_almost_eq(stolen / 4000.0, 0.5, 0.03, "half the turns bring nothing")
+	assert_almost_eq(sum, MapWar.STEAL_CHANCE, 0.0001, "the chances add up to 25%")
+	assert_almost_eq(stolen / 4000.0, 0.25, 0.03, "three turns in four bring nothing")
 	for key in loot.keys():
 		assert_almost_eq(seen.get(key[1], 0) / 4000.0, float(loot[key]), 0.03, "%s drawn as often as its odds say" % key[1])
+
+func test_global_espionage_doubles_the_odds():
+	assert_eq(Modifier.by_name("Global Espionage").InfluenceCost, 400)
+	var w := _war()
+	w._put(B, Factory.new(), Vector2i(16, 11))
+	var at := MapCampaign.wrapped_neighbors(Vector2i(16, 11))[1] as Vector2i
+	w._put(A, Engineer.new(), at)
+	var before := w.engineer_loot(A, at)
+	assert_almost_eq(w.steal_chance(A), 0.25, 0.0001)
+	(w.players[A] as Player).Modifiers.append(Modifier.by_name("Global Espionage"))
+	assert_almost_eq(w.steal_chance(A), 0.5, 0.0001)
+	assert_almost_eq(w.steal_chance(B), 0.25, 0.0001, "only its owner's Engineers")
+	var after := w.engineer_loot(A, at)
+	for key in before.keys():
+		assert_almost_eq(float(after[key]), 2.0 * float(before[key]), 0.0001, str(key))
 
 func test_steals_on_top_of_the_draw_pile():
 	var w := _war()
@@ -130,7 +145,7 @@ func test_steals_on_top_of_the_draw_pile():
 	var before := p.DrawPile.size()
 	var enemy_cards: int = (w.players[B] as Player).DrawPile.size()
 	var got: Array = []
-	while got.is_empty(): # it only works half the time
+	while got.is_empty(): # it only works a quarter of the time
 		assert_eq(p.DrawPile.size(), before, "nothing until it succeeds")
 		got = w.engineer_steal(A)
 	assert_eq(got.size(), 1)
