@@ -1823,7 +1823,7 @@ func replay_remove(k: String) -> void:
 	ghosts.erase(k)
 
 # A nation collapsed on this replayed shot: its flag re-forms at full HP on its new
-# hex and the cards it lost with its land go.
+# hex, the buildings on the land it ceded change colours, and any cards it lost go.
 func replay_collapse(ev: Dictionary) -> void:
 	var loser := str(ev["loser"])
 	if bool(ev.get("eliminated", false)):
@@ -1836,6 +1836,9 @@ func replay_collapse(ev: Dictionary) -> void:
 		if ghosts.has(k):
 			add_boom(MapWar.key_to_hex(str(k)), false, 0.0)
 			ghosts.erase(k)
+	for k in ev.get("captured", []):
+		if ghosts.has(k):
+			ghosts[k]["owner"] = str(ev["winner"])
 	_redraw_all()
 
 func end_replay() -> void:

@@ -25,8 +25,9 @@
 # from launch sites; see "items" below.
 # A destroyed card costs its owner HP equal to its BioCost. A nation at 0 HP
 # cedes border hexes (1 per 10 HP the victor has left; x2 when it fields fewer
-# than 3 units, x4 with none) to whoever damaged it most, loses the cards on those
-# hexes, then rebuilds to full HP. A fallen flag moves to the free hex nearest
+# than 3 units, x4 with none) to whoever damaged it most, then rebuilds to full HP.
+# Buildings on those hexes change hands with the land; units stay where they stand,
+# still its own (a nation with no land left loses them). A fallen flag moves to the free hex nearest
 # the centre of the remaining territory; flags always keep a hex to themselves.
 # The winner earns INFLUENCE_PER_HEX Influence per hex taken (spent in the shop), and
 # destroying an enemy building pays its attacker BUILDING_BOUNTY of its Influence cost.
@@ -2679,12 +2680,6 @@ func _collapse_all() -> Array:
 		ranked.sort_custom(func(a, b): return int(row[a]) > int(row[b]))
 		var mult := loss_multiplier(loser)
 		var old_flag := campaign.capital_site(loser)
-		# the loser's cards standing on its own land: those whose hex changes hands go with it
-		var at_home: Array = []
-		for k in cards_of(loser):
-			var th := key_to_hex(k)
-			if campaign.owner_of(th.x, th.y) == loser:
-				at_home.append(k)
 		var winner := ""
 		var moved := 0
 		for cand in ranked:
@@ -2695,13 +2690,18 @@ func _collapse_all() -> Array:
 			if moved > 0:
 				winner = w
 				break
-		# Loser's cards on the hexes it just ceded are lost with the land; units away
-		# from home (on enemy land or at sea) carry on, unless the nation is gone.
+		# Buildings go with the land they stand on. Units carry on wherever they are,
+		# behind the new border too, unless the nation is gone.
 		var lost: Array = []
+		var captured: Array = []
 		var gone := not alive(loser)
-		for k in (cards_of(loser) if gone else at_home):
+		for k in cards_of(loser):
 			var t := key_to_hex(k)
-			if gone or campaign.owner_of(t.x, t.y) != loser:
+			var holder := campaign.owner_of(t.x, t.y)
+			if units[k]["card"] is Building and holder != loser and players.has(holder):
+				_capture(k, holder)
+				captured.append(k)
+			elif gone:
 				lost.append(k)
 				_remove(k)
 		# Flag fell: move it to the free hex nearest the centre of what's left.
@@ -2735,8 +2735,26 @@ func _collapse_all() -> Array:
 			mission.note_collapse(loser, winner)
 		events.append({"loser": loser, "winner": winner, "tiles": moved, "eliminated": not alive(loser), "influence": gained,
 			"multiplier": mult, "doubled": mult > 1, "flag_moved": flag_moved, "flag": campaign.capital_site(loser) if alive(loser) else Vector2i(-1, -1),
-			"lost": lost, "max_hp": lp.MaxHitPoints})
+			"lost": lost, "captured": captured, "max_hp": lp.MaxHitPoints})
 	return events
+
+# The building on `k` now belongs to `to`: same card, damage kept, with the new owner's
+# HP modifiers in place of the old one's. A mission's marked building loses its mark:
+# to whoever had to destroy or protect it, captured is as good as gone.
+func _capture(k: String, to: String) -> void:
+	var card: Card = units[k]["card"]
+	var old: Player = players[str(units[k]["owner"])]
+	var new_owner: Player = players[to]
+	var fresh := new_owner._base_card_by_name(card.card_name)
+	if fresh != null:
+		var delta := new_owner.effective_hitpoints_for(fresh) - old.effective_hitpoints_for(fresh)
+		if delta != 0:
+			card.set_meta("map_max_hp", maxi(1, int(card.get_meta("map_max_hp", card_hp(card))) + delta))
+			(card as Building).HitPoints = maxi(1, card_hp(card) + delta)
+	card.remove_meta("tag")
+	old.MapCards.erase(card)
+	new_owner.MapCards.append(card)
+	units[k]["owner"] = to
 
 # A Missile or Nuke that is part of a mission's story (no launch site, no Interceptors,
 # no flag damage): hits every card in its blast and scars the land.

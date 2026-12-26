@@ -164,7 +164,7 @@ func test_collapse_cedes_border_to_top_damager():
 	assert_false(events[0]["doubled"], "3 units: normal speed")
 	assert_eq(w.campaign.tile_count(A), before_a + 3, "A grew")
 	assert_eq(w.campaign.owner_of(15, 10), A, "border hex taken")
-	assert_false(w.units.has(bcard), "loser's card on the lost hex is gone")
+	assert_eq(str(w.units[bcard]["owner"]), A, "the building on the lost hex is A's now")
 	assert_eq((w.players[B] as Player).HitPoints, (w.players[B] as Player).MaxHitPoints, "loser rebuilds")
 
 func test_weak_nation_loses_territory_twice_as_fast():
@@ -731,9 +731,50 @@ func test_units_abroad_survive_their_nations_collapse():
 	var events := w.resolve_collapses()
 	assert_eq(events.size(), 1, "B collapses")
 	assert_eq(w.campaign.owner_of(15, 10), A, "the border hex goes to A")
-	assert_false(w.units.has(home), "the card on it is lost with the land")
+	assert_eq(str(w.units[home]["owner"]), B, "the unit on it stays, still B's")
+	assert_true((w.players[B] as Player).MapCards.has(w.units[home]["card"]), "and still in B's army")
 	assert_true(w.units.has(abroad), "the unit away from home carries on")
 	assert_eq(str(w.units[abroad]["owner"]), B, "still B's")
+
+func test_captured_building_works_for_its_new_owner():
+	var w := _war()
+	(w.players[A] as Player).Modifiers.append(Modifier.new("Fanaticism", "", 0))
+	var k := _drop(w, B, Housing.new(), 15)
+	var card: Building = w.units[k]["card"]
+	var full := card.HitPoints
+	card.HitPoints = full - 1 # damaged
+	card.set_meta("tag", "depot")
+	for x in [21, 22, 23]:
+		_drop(w, B, Infantry.new(), x)
+	(w.players[A] as Player).HitPoints = 30
+	(w.players[B] as Player).HitPoints = 0
+	w.ledger[B] = {A: 50}
+	var ev: Dictionary = w.resolve_collapses()[0]
+	assert_eq(ev["captured"], [k], "reported as captured")
+	assert_true((ev["lost"] as Array).is_empty(), "nothing is lost")
+	assert_true((w.players[A] as Player).MapCards.has(card), "it counts for A (income, Housing...)")
+	assert_false((w.players[B] as Player).MapCards.has(card), "and no longer for B")
+	assert_false((w.players[B] as Player).Graveyard.has(card), "it didn't die")
+	var new_max: int = (w.players[A] as Player).effective_hitpoints_for(Housing.new())
+	assert_lt(new_max, full, "Fanaticism weakens buildings")
+	assert_eq(int(card.get_meta("map_max_hp")), new_max, "A's modifiers apply")
+	assert_eq(card.HitPoints, maxi(1, new_max - 1), "its damage is kept")
+	assert_false(card.has_meta("tag"), "a marked building loses its mark")
+
+func test_wiped_out_nation_loses_units_but_not_buildings():
+	var w := _war()
+	for x in range(18, 26):
+		w.campaign.owner.erase(MapCampaign.key_of(x, 10)) # B is down to 15-17
+	w.campaign.flag_sites[B] = Vector2i(17, 10)
+	var house := _drop(w, B, Housing.new(), 15)
+	var home := _drop(w, B, Infantry.new(), 16)
+	var abroad := _drop(w, B, Infantry.new(), 12)
+	(w.players[B] as Player).HitPoints = 0
+	w.ledger[B] = {A: 50}
+	var ev: Dictionary = w.resolve_collapses()[0]
+	assert_true(ev["eliminated"], "B is gone")
+	assert_eq(str(w.units[house]["owner"]), A, "its Housing is A's")
+	assert_false(w.units.has(home) or w.units.has(abroad), "its units are gone")
 
 func test_buildings_and_new_cards_stay_put():
 	var w := _war()

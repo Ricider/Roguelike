@@ -1671,7 +1671,7 @@ func _play_item(n: String, item: Item, t: Vector2i, quick: bool = false) -> void
 			dead.append(str(d["key"]))
 			kills += 1
 		for cev in e.get("collapses", []):
-			for lk in cev.get("lost", []):
+			for lk in cev.get("lost", []) + cev.get("captured", []):
 				dead.append(str(lk))
 	var own_hit := 0
 	for e in entries:
@@ -1875,8 +1875,9 @@ func _nation_attacks(n: String) -> void:
 			for d in e["destroyed"]:
 				dead.append(str(d["key"]))
 			for ev in e.get("collapses", []):
-				for lk in ev.get("lost", []):
-					dead.append(str(lk)) # stands until the collapse plays out on screen
+				# (lost, or shown in its old colours, until the collapse plays out on screen)
+				for lk in ev.get("lost", []) + ev.get("captured", []):
+					dead.append(str(lk))
 		for dk in dead:
 			if snapshot.has(dk) and not _view.ghosts.has(dk):
 				_view.ghosts[dk] = (snapshot[dk] as Dictionary).duplicate()
@@ -2052,6 +2053,9 @@ func _show_fight_result(group: Array) -> void:
 				_view.hp_shown.erase(MapCampaign.key_of((sp as Vector2i).x, (sp as Vector2i).y))
 			for d in e.get("destroyed", []):
 				_view.ghosts.erase(str(d["key"]))
+			for cev in e.get("collapses", []):
+				for lk in cev.get("lost", []) + cev.get("captured", []):
+					_view.ghosts.erase(str(lk))
 			var v := str(e["victim"])
 			if _war.players.has(v):
 				_view.flag_hp_shown[v] = (_war.players[v] as Player).HitPoints
@@ -2218,6 +2222,9 @@ func _resolve_collapses() -> void:
 				4: weak_note = " [color=#ff7060](no units on the map: 4x losses)[/color]"
 				2: weak_note = " [color=#ffb070](under %d units: 2x losses)[/color]" % MapWar.WEAK_UNIT_COUNT
 			_log_line("[color=#ff7a70]%s collapses![/color] %s takes %d hex%s%s. %s" % [loser, winner, int(ev["tiles"]), "" if int(ev["tiles"]) == 1 else "es", weak_note, tail])
+			var won: int = (ev.get("captured", []) as Array).size()
+			if won > 0:
+				_log_line("%s takes over %d building%s from %s." % [winner, won, "" if won == 1 else "s", loser])
 			if bool(ev.get("flag_moved", false)) and not bool(ev["eliminated"]):
 				var fs: Vector2i = ev["flag"]
 				_log_line("%s's flag falls back to the heart of its land %s." % [loser, str(fs)])
