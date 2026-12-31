@@ -36,6 +36,7 @@ var _role: Label = null
 var _reason := ""        # why the mission was lost, in its own words
 
 func _ready() -> void:
+	theme = HudTheme.get_theme()
 	_gs = get_node_or_null("/root/GameState")
 	var st: Dictionary = _gs.story_screen if _gs != null else {}
 	_phase = str(st.get("phase", "campaigns"))

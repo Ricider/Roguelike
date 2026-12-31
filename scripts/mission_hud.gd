@@ -1,5 +1,5 @@
 # MissionHud: a story mission's objective tracker (top left of the map) and its
-# radio (bottom right): portraits of the campaign's cast talking to the player while
+# radio (top middle): portraits of the campaign's cast talking to the player while
 # the war goes on. The map screen owns it and calls sync() whenever the war changed.
 extends Control
 class_name MissionHud
@@ -10,6 +10,8 @@ const HOLD_PER_CHAR := 0.03
 const TYPE_SPEED := 0.018
 
 signal drained
+
+var top := 10.0 # where the screen is free from: below the map screen's top bar
 
 var _box: PanelContainer = null
 var _list: VBoxContainer = null
@@ -34,7 +36,7 @@ func _ready() -> void:
 	_box = PanelContainer.new()
 	_box.name = "Objectives"
 	_box.add_theme_stylebox_override("panel", _slab(Color(1.0, 0.84, 0.35, 0.5)))
-	_box.position = Vector2(10, 10)
+	_box.position = Vector2(12, top)
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_box)
 	var v := VBoxContainer.new()
@@ -60,14 +62,10 @@ func _ready() -> void:
 	_radio = PanelContainer.new()
 	_radio.name = "Radio"
 	_radio.add_theme_stylebox_override("panel", _slab(Color(0.45, 0.9, 1.0, 0.7)))
-	_radio.anchor_left = 1.0
-	_radio.anchor_right = 1.0
-	_radio.anchor_top = 1.0
-	_radio.anchor_bottom = 1.0
-	_radio.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_radio.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_radio.offset_right = -10
-	_radio.offset_bottom = -10
+	_radio.anchor_left = 0.5
+	_radio.anchor_right = 0.5
+	_radio.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_radio.offset_top = top
 	_radio.visible = false
 	_radio.mouse_filter = Control.MOUSE_FILTER_STOP
 	_radio.gui_input.connect(func(ev: InputEvent):
@@ -109,14 +107,8 @@ func _ready() -> void:
 	col.add_child(_more)
 
 static func _slab(edge: Color) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.04, 0.03, 0.09, 0.86)
+	var sb := HudTheme.panel_box(Vector2(14, 10))
 	sb.border_color = edge
-	sb.set_border_width_all(2)
-	sb.content_margin_left = 12
-	sb.content_margin_right = 12
-	sb.content_margin_top = 8
-	sb.content_margin_bottom = 10
 	return sb
 
 # --------------------------------------------------------------- objectives

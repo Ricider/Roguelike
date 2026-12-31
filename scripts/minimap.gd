@@ -1,4 +1,4 @@
-# Minimap: the whole campaign map in a corner of the map view.
+# Minimap: the whole campaign map in the corner of the screen.
 #  - every hex as a 2x2 pixel block: nation colour on owned land, terrain
 #    colour on wilderness, dark blue sea (baked into a texture on refresh());
 #  - live specks for cards on the map and a dot per living nation's flag;
@@ -38,10 +38,6 @@ func _fit() -> void:
 	var inner := Vector2(map_w, map_h) * k
 	custom_minimum_size = inner + Vector2(PAD, PAD) * 2.0
 	size = custom_minimum_size
-	offset_left = 10.0
-	offset_right = 10.0 + size.x
-	offset_top = -10.0 - size.y
-	offset_bottom = -10.0
 	_map_rect = Rect2(Vector2(PAD, PAD), inner)
 
 # Re-bake territory colours (call when ownership changes or the map is swapped).
@@ -146,7 +142,7 @@ func _draw_frame() -> void:
 		if r.size.x > 0.5 and r.size.y > 0.5:
 			_frame.draw_rect(r, Color(0, 0, 0, 0.55), false, 3.0)
 			_frame.draw_rect(r, GOLD, false, 1.5)
-	_frame.draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.84, 0.3, 0.7), false, 1.5)
+	_frame.draw_rect(Rect2(Vector2.ZERO, size), HudTheme.EDGE, false, 1.5)
 
 # The main view's visible area in this control's coordinates.
 func _view_rect() -> Rect2:

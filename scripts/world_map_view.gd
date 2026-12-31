@@ -420,11 +420,20 @@ func _variant_for(x: int, y: int) -> int:
 	return absi(x * 73856093 ^ y * 19349663) % TileArt.VARIANTS
 
 # ----------------------------------------------------------------- camera
+# The map fills this control, but a HUD on top may cover its edges: `insets` (left, top,
+# right, bottom) is how much. The camera centres and frames things in what is left, and
+# regional maps can be panned `over_pan` pixels further to bring a corner out from under it.
+var insets := Vector4.ZERO
+var over_pan := Vector2.ZERO
+
+func area() -> Rect2:
+	return Rect2(insets.x, insets.y, size.x - insets.x - insets.z, size.y - insets.y - insets.w)
+
 # Hex size at zoom 1: the world fills the width (it wraps); a regional map fits entirely.
 func _fit_size() -> float:
-	var avail := size - Vector2(FRAME_PX, FRAME_PX) * 2.0
-	if WorldMap.WRAPS:
-		return maxf(avail.x / (WorldMap.GRID_W * SQRT3), 0.0)
+	var avail := area().size - Vector2(FRAME_PX, FRAME_PX) * 2.0
+	if WorldMap.WRAPS: # across the whole width, under any HUD: no hex ever shows twice
+		return maxf((size.x - FRAME_PX * 2.0) / (WorldMap.GRID_W * SQRT3), 0.0)
 	return maxf(minf(avail.x / ((WorldMap.GRID_W + 0.5) * SQRT3), avail.y / (1.5 * WorldMap.GRID_H + 0.5)), 0.0)
 
 # Maps wider than the 90-hex world zoom in further, so hexes get as big on every map.
@@ -445,17 +454,9 @@ func metrics() -> Array:
 	var period: float = WorldMap.GRID_W * w
 	var map_h: float = (1.5 * WorldMap.GRID_H + 0.5) * s
 	var map_w: float = _map_width(s)
-	var ox: float = floorf((size.x - map_w) * 0.5 + _pan.x)
-	if not WorldMap.WRAPS:
-		ox = floorf((size.x - map_w) * 0.5 + _pan.x) if _edge_free else (floorf((size.x - map_w) * 0.5) if map_w + FRAME_PX * 2.0 <= size.x
-			else floorf(clampf((size.x - map_w) * 0.5 + _pan.x, size.x - map_w - FRAME_PX, FRAME_PX)))
-	var oy: float
-	if _edge_free:
-		oy = floorf((size.y - map_h) * 0.5 + _pan.y) # _normalize_pan keeps it within reach
-	elif map_h + FRAME_PX * 2.0 <= size.y:
-		oy = floorf((size.y - map_h) * 0.5)
-	else:
-		oy = floorf(clampf((size.y - map_h) * 0.5 + _pan.y, size.y - map_h - FRAME_PX, FRAME_PX))
+	var a := area()
+	var ox: float = floorf(a.get_center().x - map_w * 0.5 + (_pan.x if WorldMap.WRAPS else clampf(_pan.x, -_slack(map_w, 0), _slack(map_w, 0))))
+	var oy: float = floorf(a.get_center().y - map_h * 0.5 + clampf(_pan.y, -_slack(map_h, 1), _slack(map_h, 1)))
 	return [s, ox, oy, w, period]
 
 func hex_center(x: int, y: int, m: Array) -> Vector2:
@@ -469,7 +470,7 @@ func screen_pos(t: Vector2i, m: Array) -> Vector2:
 	if not WorldMap.WRAPS:
 		return c
 	var period: float = m[4]
-	var mid: float = size.x * 0.5
+	var mid: float = area().get_center().x
 	c.x = c.x + roundf((mid - c.x) / period) * period
 	return c
 
@@ -494,7 +495,7 @@ func _visible_copies(t: Vector2i, m: Array, margin: float) -> Array:
 func zoom_by(factor: float, anchor: Vector2 = Vector2(-1, -1)) -> void:
 	_edge_free = false
 	if anchor.x < 0:
-		anchor = size * 0.5
+		anchor = area().get_center()
 	var m := metrics()
 	var old_s: float = m[0]
 	var new_zoom := clampf(zoom * factor, ZOOM_MIN, _zoom_max())
@@ -508,8 +509,8 @@ func zoom_by(factor: float, anchor: Vector2 = Vector2(-1, -1)) -> void:
 	zoom = new_zoom
 	var new_map_w: float = _map_width(new_s)
 	var new_map_h: float = (1.5 * WorldMap.GRID_H + 0.5) * new_s
-	_pan.x = new_ox - (size.x - new_map_w) * 0.5
-	_pan.y = new_oy - (size.y - new_map_h) * 0.5
+	_pan.x = new_ox - (area().get_center().x - new_map_w * 0.5)
+	_pan.y = new_oy - (area().get_center().y - new_map_h * 0.5)
 	_normalize_pan()
 	_camera_moved()
 
@@ -526,15 +527,17 @@ func _normalize_pan() -> void:
 		if period > 0.0:
 			_pan.x = fposmod(_pan.x + period * 0.5, period) - period * 0.5
 	else:
-		var slack_x: float = maxf(0.0, (_map_width(s) - size.x) * 0.5 + FRAME_PX)
-		if _edge_free:
-			slack_x = absf(_map_width(s) - size.x) * 0.5 + size.x * 0.5
+		var slack_x := _slack(_map_width(s), 0)
 		_pan.x = clampf(_pan.x, -slack_x, slack_x)
-	var map_h: float = (1.5 * WorldMap.GRID_H + 0.5) * s
-	var slack: float = maxf(0.0, (map_h - size.y) * 0.5 + FRAME_PX)
-	if _edge_free:
-		slack = absf(map_h - size.y) * 0.5 + size.y * 0.5 # far enough to centre any hex
+	var slack := _slack((1.5 * WorldMap.GRID_H + 0.5) * s, 1)
 	_pan.y = clampf(_pan.y, -slack, slack)
+
+# How far the map may be panned from the middle of area() along one axis (0 = x, 1 = y).
+func _slack(map_len: float, axis: int) -> float:
+	var room: float = area().size[axis]
+	if _edge_free:
+		return absf(map_len - room) * 0.5 + room * 0.5 # far enough to centre any hex
+	return maxf(0.0, (map_len - room) * 0.5 + FRAME_PX) + over_pan[axis]
 
 # Put hex t in the middle of the view (optionally at a new zoom).
 func center_on(t: Vector2i, new_zoom: float = -1.0) -> void:
@@ -544,7 +547,7 @@ func center_on(t: Vector2i, new_zoom: float = -1.0) -> void:
 	_pan = Vector2.ZERO
 	var m := metrics()
 	var c := hex_center(t.x, t.y, m)
-	_pan = size * 0.5 - c
+	_pan = area().get_center() - c
 	_normalize_pan()
 	_camera_moved()
 
@@ -553,7 +556,7 @@ func center_on(t: Vector2i, new_zoom: float = -1.0) -> void:
 func camera_state() -> Array:
 	var m := metrics()
 	var s: float = m[0]
-	return [(size * 0.5 - Vector2(float(m[1]), float(m[2]))) / maxf(s, 0.001), zoom]
+	return [(area().get_center() - Vector2(float(m[1]), float(m[2]))) / maxf(s, 0.001), zoom]
 
 # The follow camera may look past the map's edges (into the deep-sea margin) so a
 # fight by a pole or a regional map's border still sits in the middle; any camera
@@ -566,7 +569,7 @@ func set_camera(center: Vector2, new_zoom: float, free: bool = false) -> void:
 	_pan = Vector2.ZERO
 	var m := metrics()
 	var s: float = m[0]
-	_pan = size * 0.5 - (Vector2(float(m[1]), float(m[2])) + center * s)
+	_pan = area().get_center() - (Vector2(float(m[1]), float(m[2])) + center * s)
 	_normalize_pan()
 	_camera_moved()
 
@@ -601,7 +604,7 @@ func frame_for(hexes: Array, pad: float = 1.5, focus: Array = []) -> Array:
 		var c: Vector2 = unwrap.call(h)
 		half = Vector2(maxf(half.x, absf(c.x - center.x)), maxf(half.y, absf(c.y - center.y)))
 	half += Vector2(SQRT3 * 0.5 + pad * SQRT3, 1.0 + pad * 1.5)
-	var avail := size - Vector2(FRAME_PX, FRAME_PX) * 2.0
+	var avail := area().size - Vector2(FRAME_PX, FRAME_PX) * 2.0
 	var s_fit: float = minf(avail.x / maxf(half.x * 2.0, 0.001), avail.y / maxf(half.y * 2.0, 0.001))
 	if WorldMap.WRAPS:
 		center.x = fposmod(center.x, period)
@@ -648,7 +651,7 @@ func center_on_fraction(fx: float, fy: float) -> void:
 	var s: float = m[0]
 	var map_px := Vector2((WorldMap.GRID_W + 0.5) * SQRT3 * s, (1.5 * WorldMap.GRID_H + 0.5) * s)
 	var c := Vector2(float(m[1]), float(m[2])) + Vector2(fx, fy) * map_px
-	_pan = size * 0.5 - c
+	_pan = area().get_center() - c
 	_normalize_pan()
 	_camera_moved()
 

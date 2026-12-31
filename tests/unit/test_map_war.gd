@@ -1621,3 +1621,46 @@ func test_progressive_upkeep_is_the_cheapest_order():
 	assert_almost_eq(MapWar.upkeep_bracket(1), 0.10, 0.0001, "1st unit 10%")
 	assert_almost_eq(MapWar.upkeep_bracket(41), 0.50, 0.0001, "41st 50%")
 	assert_almost_eq(MapWar.upkeep_bracket(60), 0.50, 0.0001, "and no more")
+
+# ---- HP modifiers and damage
+
+func _damaged_horde_war() -> Array: # [war, damaged Tank's key]
+	var w := _war()
+	var k := _drop(w, A, Tank.new(), 12)
+	(w.units[k]["card"] as Unit).HitPoints -= 7
+	(w.players[A] as Player).Influence = 5000
+	return [w, k]
+
+func _adopt(w: MapWar, nation: String, modifier_name: String) -> void:
+	var m := Modifier.by_name(modifier_name)
+	w.shops[nation] = {"cards": [], "mods": [m], "remove_used": false}
+	assert_true(w.buy_modifier(nation, m), "%s buys %s" % [nation, modifier_name])
+
+func test_state_of_emergency_does_not_heal_units():
+	var made := _damaged_horde_war()
+	var w: MapWar = made[0]
+	var u: Unit = w.units[made[1]]["card"]
+	var hp := u.HitPoints
+	_adopt(w, A, "State of emergency")
+	assert_eq(u.HitPoints, hp, "nothing to do with cards' HP")
+	assert_true(w.last_modifier_changes.is_empty(), "and nothing reported")
+
+func test_loading_a_save_keeps_damage_through_a_purchase():
+	for old_save in [false, true]: # older saves have no "max" per card
+		var made := _damaged_horde_war()
+		var w: MapWar = made[0]
+		var full: int = Tank.new().HitPoints
+		var d: Dictionary = JSON.parse_string(JSON.stringify(w.to_data()))
+		if old_save:
+			for u in d["units"]:
+				u.erase("max")
+		var w2 := MapWar.from_data(d, w.campaign, _plain_player, Player.new(100, 200, 200))
+		var card: Unit = w2.units[made[1]]["card"]
+		assert_eq(card.HitPoints, full - 7, "still damaged after loading")
+		assert_eq(int(card.get_meta("map_max_hp")), full, "and known to be damaged")
+		(w2.players[A] as Player).Influence = 5000
+		_adopt(w2, A, "State of emergency")
+		assert_eq(card.HitPoints, full - 7, "buying State of emergency heals nothing")
+		_adopt(w2, A, "Defensive Doctrine")
+		assert_eq(card.HitPoints, full + 3, "+10 HP, damage kept")
+		assert_eq(int(card.get_meta("map_max_hp")), full + 10, "+10 full HP")

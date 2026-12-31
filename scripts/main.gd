@@ -11,6 +11,7 @@ var _battle_layer: Control = null
 var _battle_rng := RandomNumberGenerator.new()
 
 func _ready():
+	theme = HudTheme.get_theme()
 	var sm = get_node_or_null("/root/SoundManager")
 	if sm != null:
 		sm.play_music("menu")

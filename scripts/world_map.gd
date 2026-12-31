@@ -7,9 +7,6 @@
 # damager and rebuilds. Conquer every claimed hex to win.
 extends Control
 
-const ICON_HP := "res://Assets/UI/heart.png"
-const ICON_BIO := "res://Assets/UI/bio_icon.png"
-const ICON_MONEY := "res://Assets/UI/money_icon.png"
 const SPEEDS := [1.0, 2.0, 4.0]
 const SHOT_GAP := 0.07 # seconds between shots at 1x
 const TRAVEL := 0.28 # projectile flight time at 1x
@@ -59,7 +56,7 @@ var _mods_sig: String = "" # rebuild the badges only when the list changes
 var _hover_bar: Label = null
 var _hand_box: HBoxContainer = null
 var _end_btn: Button = null
-var _speed_btn: Button = null
+var _turn_label: Label = null
 var _follow_cam: bool = true # the camera follows other nations' turns and fights
 # Skip others' fights: battles between two other nations resolve at once (a line in the log
 # instead of the march and the shots), and their turns don't wait on animations.
@@ -147,23 +144,6 @@ func _warm_card_art() -> void:
 		if not is_inside_tree():
 			return
 
-# On/off look for a toggle button: a little light (green when on, dark when off) and
-# the gold "selected" style while it is on.
-var _toggle_lights: Dictionary = {} # true/false -> Texture2D
-func _show_toggle_state(btn: Button, on: bool) -> void:
-	if not _toggle_lights.has(on):
-		var img := Image.create(14, 14, false, Image.FORMAT_RGBA8)
-		var fill := Color(0.35, 1.0, 0.45) if on else Color(0.3, 0.3, 0.36)
-		for y in range(14):
-			for x in range(14):
-				var d := Vector2(x + 0.5, y + 0.5).distance_to(Vector2(7, 7))
-				if d <= 6.5:
-					img.set_pixel(x, y, Color(0.05, 0.04, 0.08) if d > 5.0 else (fill.lightened(0.45) if on and d < 2.2 else fill))
-		_toggle_lights[on] = ImageTexture.create_from_image(img)
-	btn.icon = _toggle_lights[on]
-	btn.theme_type_variation = &"SelectedButton" if on else &""
-	btn.tooltip_text = "" # (the hover card explains it)
-
 func _load_setting(key: String, default_value: Variant) -> Variant:
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) != OK:
@@ -239,347 +219,498 @@ func _section_label(text: String) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.theme_type_variation = &"TitleLabel"
-	l.add_theme_font_size_override("font_size", 16) # Press Start 2P is an 8px font: keep sizes on its grid
+	l.add_theme_font_size_override("font_size", 16)
 	l.add_theme_color_override("font_color", Color(1.0, 0.84, 0.35))
 	return l
 
 func _bar(fill_col: Color, w: float) -> ProgressBar:
 	var bar := ProgressBar.new()
 	bar.show_percentage = false
-	bar.custom_minimum_size = Vector2(w, 10)
+	bar.custom_minimum_size = Vector2(w, 6)
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var fill := StyleBoxFlat.new()
 	fill.bg_color = fill_col
 	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0.05, 0.04, 0.08)
-	back.border_color = Color(0.37, 0.41, 0.5)
-	back.set_border_width_all(1)
+	back.bg_color = Color(1, 1, 1, 0.1)
+	back.set_corner_radius_all(2)
+	fill.set_corner_radius_all(2)
 	bar.add_theme_stylebox_override("fill", fill)
 	bar.add_theme_stylebox_override("background", back)
 	return bar
 
 # -------------------------------------------------------------------- UI
+# The map fills the screen; everything else floats over it:
+#   top bar     flag, HP / Bio / Money / Influence, modifiers, turn, speed, menu
+#   left        story objectives (MissionHud) on top, map tools and minimap at the bottom
+#   right       nations and battle log (both fold away), then shop, piles and End Turn
+#   bottom      the hint line and your hand
+# The camera knows how much of the map they cover (_fit_hud) and centres in the rest.
+const TOP_H := 60.0
+const SIDE_W := 316.0
+const HAND_H := 172.0
+const EDGE := 12.0
+const HINT := "Pick a card, then click a glowing hex. Click a unit to move it; drag a box (or Shift+click) to pick several. Scroll to zoom, right-drag to pan."
+
 func _build_ui() -> void:
-	var bg := TextureRect.new()
-	bg.name = "BG"
-	bg.texture = load("res://Assets/UI/bg_tile.png") as Texture2D
-	bg.stretch_mode = TextureRect.STRETCH_TILE
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side_name in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
-		margin.add_theme_constant_override(side_name, 10)
-	add_child(margin)
-	var hbox := HBoxContainer.new()
-	hbox.name = "HBox"
-	hbox.add_theme_constant_override("separation", 10)
-	margin.add_child(hbox)
-	# Left: map, hover readout, hand
-	var map_col := VBoxContainer.new()
-	map_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	map_col.add_theme_constant_override("separation", 6)
-	hbox.add_child(map_col)
+	theme = HudTheme.get_theme()
 	_view = WorldMapView.new()
 	_view.name = "MapView"
-	_view.custom_minimum_size = Vector2(600, 400)
-	_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_view.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_view.tile_selected.connect(_on_tile_selected)
 	_view.tile_hovered.connect(_on_tile_hovered)
 	_view.hover_cleared.connect(_clear_map_hover)
 	_view.box_selected.connect(_on_box_selected)
-	map_col.add_child(_view)
-	# minimap in the map's bottom-left corner
-	_minimap = Minimap.new()
-	_minimap.name = "Minimap"
-	_minimap.view = _view
-	_minimap.anchor_top = 1.0
-	_minimap.anchor_bottom = 1.0
-	_view.add_child(_minimap)
+	add_child(_view)
+	# a soft shade under the hand, so cards and hints read on any terrain
+	var shade := TextureRect.new()
+	var grad := GradientTexture2D.new()
+	grad.gradient = Gradient.new()
+	grad.gradient.set_color(0, Color(0.02, 0.03, 0.05, 0.0))
+	grad.gradient.set_color(1, Color(0.02, 0.03, 0.05, 0.75))
+	grad.fill_to = Vector2(0, 1)
+	grad.width = 4
+	grad.height = 64
+	shade.texture = grad
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.stretch_mode = TextureRect.STRETCH_SCALE
+	shade.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	shade.offset_top = -HAND_H - 40
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(shade)
 	_mission_hud = MissionHud.new()
 	_mission_hud.name = "MissionHud"
-	_view.add_child(_mission_hud)
+	_mission_hud.top = TOP_H + EDGE
+	add_child(_mission_hud)
+	_build_map_tools()
+	_build_side()
+	_build_hand()
+	_build_top_bar()
+	_banner = Label.new()
+	_banner.name = "Banner"
+	_banner.add_theme_font_override("font", HudTheme.bold())
+	_banner.add_theme_font_size_override("font_size", 24)
+	_banner.add_theme_stylebox_override("normal", HudTheme.panel_box(Vector2(28, 16)))
+	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.anchor_left = 0.5
+	_banner.anchor_right = 0.5
+	_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_banner.offset_top = 230
+	_banner.visible = false
+	add_child(_banner)
 	_hover = CardHover.new()
 	_hover.name = "CardHover"
 	add_child(_hover)
-	# zoom controls floating in the map's top-right corner
-	var zoom_bar := HBoxContainer.new()
-	zoom_bar.name = "ZoomBar"
-	zoom_bar.add_theme_constant_override("separation", 4)
-	zoom_bar.anchor_left = 1.0
-	zoom_bar.anchor_right = 1.0
-	zoom_bar.offset_left = -510
-	zoom_bar.offset_right = -10
-	zoom_bar.offset_top = 10
-	zoom_bar.offset_bottom = 54
-	zoom_bar.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR # the map view is NEAREST; keep button text smooth
-	_view.add_child(zoom_bar)
-	var follow := Button.new()
-	follow.name = "FollowButton"
-	follow.text = "Follow"
-	follow.toggle_mode = true
-	follow.button_pressed = _follow_cam
-	follow.custom_minimum_size = Vector2(112, 44)
-	follow.add_theme_font_size_override("font_size", 16)
-	follow.focus_mode = Control.FOCUS_NONE
-	follow.toggled.connect(func(on: bool):
-		_follow_cam = on
-		_show_toggle_state(follow, on))
-	_show_toggle_state(follow, _follow_cam)
-	_tip(follow, func(): return "[Follow]: during other nations' turns the camera flies to each of them and frames every fight, one defender at a time. Off: the camera stays where you leave it.")
+	resized.connect(_fit_hud)
+	_fit_hud()
+
+# How much of the map the HUD covers, and how wide the hand and its hint line may be.
+func _fit_hud() -> void:
+	_view.insets = Vector4(0, TOP_H, SIDE_W + EDGE * 2.0, HAND_H + EDGE)
+	_view.over_pan = Vector2(420 if WorldMap.STORY_CHAPTER > 0 else 120, 60)
+	var w := _hand_width()
+	if _hover_bar != null:
+		_hover_bar.custom_minimum_size.x = minf(w - 32.0, 860.0)
+	if _hand_box != null and not _hand_box.get_children().is_empty() and _war != null:
+		_refresh_hand()
+
+func _hand_width() -> float:
+	return size.x - _minimap.custom_minimum_size.x - SIDE_W - EDGE * 4.0
+
+# A small square button with a line icon; `tip` is its hover help.
+func _icon_button(node_name: String, icon_name: String, tip: String, on_press: Callable, px: float = 40.0) -> Button:
+	var b := Button.new()
+	b.name = node_name
+	b.icon = HudTheme.icon(icon_name)
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.custom_minimum_size = Vector2(px, px)
+	b.focus_mode = Control.FOCUS_NONE
+	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		var sb := (b.get_theme_stylebox(st, "Button") if theme == null else theme.get_stylebox(st, "Button")).duplicate() as StyleBoxFlat
+		sb.content_margin_left = 8
+		sb.content_margin_right = 8
+		sb.content_margin_top = 8
+		sb.content_margin_bottom = 8
+		b.add_theme_stylebox_override(st, sb)
+	b.pressed.connect(func():
+		_sfx("ui_click", -2.0)
+		on_press.call())
+	_tip(b, func(): return tip)
+	return b
+
+func _build_map_tools() -> void:
+	var col := VBoxContainer.new()
+	col.name = "MapTools"
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.anchor_top = 1.0
+	col.anchor_bottom = 1.0
+	col.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	col.offset_left = EDGE
+	col.offset_bottom = -EDGE
+	col.offset_top = -EDGE
+	col.add_theme_constant_override("separation", 6)
+	add_child(col)
+	var bar := HBoxContainer.new()
+	bar.name = "ZoomBar"
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_theme_constant_override("separation", 4)
+	col.add_child(bar)
+	bar.add_child(_icon_button("HomeButton", "home", "[Home] (H): back to your capital.", _go_home))
+	bar.add_child(_icon_button("ZoomOut", "minus", "[Zoom out] (- or the mouse wheel).", func(): _view.zoom_by(1.0 / 1.3)))
+	bar.add_child(_icon_button("ZoomIn", "plus", "[Zoom in] (+ or the mouse wheel).", func(): _view.zoom_by(1.3)))
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.add_child(gap)
 	_skip_ai_fights = _load_setting("skip_ai_fights", false)
-	var skip := Button.new()
-	skip.name = "SkipFightsButton"
-	skip.text = "Skip others' fights"
-	skip.toggle_mode = true
-	skip.button_pressed = _skip_ai_fights
-	skip.custom_minimum_size = Vector2(190, 44)
-	skip.add_theme_font_size_override("font_size", 16)
-	skip.focus_mode = Control.FOCUS_NONE
-	skip.toggled.connect(func(on: bool):
-		_skip_ai_fights = on
-		_show_toggle_state(skip, on)
-		_save_setting("skip_ai_fights", on))
-	_show_toggle_state(skip, _skip_ai_fights)
-	_tip(skip, func(): return "[Skip others' fights]: battles between other nations (where you are neither attacker nor target) happen instantly, with a one-line summary in the battle log, and their turns don't wait for animations. Fights you are part of still play out in full.")
-	zoom_bar.add_child(skip)
-	zoom_bar.add_child(follow)
-	for spec in [["-", func(): _view.zoom_by(1.0 / 1.3)], ["+", func(): _view.zoom_by(1.3)], ["Home", _go_home]]:
-		var zb := Button.new()
-		zb.text = spec[0]
-		zb.custom_minimum_size = Vector2(44 if spec[0].length() == 1 else 86, 44)
-		zb.add_theme_font_size_override("font_size", 20 if spec[0].length() == 1 else 16)
-		zb.focus_mode = Control.FOCUS_NONE
-		zb.pressed.connect(spec[1])
-		zoom_bar.add_child(zb)
-	_hover_bar = Label.new()
-	_hover_bar.name = "HoverBar"
-	_hover_bar.text = "Pick a card below, then click a glowing hex. Click a unit to move it; drag a box (or Shift+click) to pick several. Scroll to zoom, right-drag to pan, H returns home."
-	_hover_bar.add_theme_font_size_override("font_size", 16)
-	_hover_bar.add_theme_color_override("font_color", Color(0.85, 0.86, 0.92))
-	# Always two lines tall and never wider than the map: were it to grow with its text,
-	# the map would shift under the mouse, onto another hex with another text, and jitter.
-	_hover_bar.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_hover_bar.max_lines_visible = 2
-	_hover_bar.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_hover_bar.clip_text = true
-	map_col.add_child(_hover_bar)
-	_hover_bar.custom_minimum_size.y = ceilf(_hover_bar.get_line_height() * 2.0 + _hover_bar.get_theme_constant("line_spacing"))
-	var hand_panel := PanelContainer.new()
-	hand_panel.custom_minimum_size = Vector2(0, 118)
-	map_col.add_child(hand_panel)
-	_hand_box = HBoxContainer.new()
-	_hand_box.name = "Hand"
-	_hand_box.add_theme_constant_override("separation", 6)
-	hand_panel.add_child(_hand_box)
-	# Right: command panel
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(330, 0)
-	hbox.add_child(panel)
-	var side := VBoxContainer.new()
-	side.name = "Side"
-	side.add_theme_constant_override("separation", 8)
-	panel.add_child(side)
-	var title := Label.new()
-	title.text = ("MISSION %d" % WorldMap.STORY_CHAPTER) if WorldMap.STORY_CHAPTER > 0 else ("WORLD WAR" if WorldMap.MAP_ID == "world" else WorldMap.MAP_NAME.to_upper())
-	title.theme_type_variation = &"TitleLabel"
-	title.add_theme_font_size_override("font_size", 24)
-	title.add_theme_color_override("font_color", Color(0.96, 0.94, 0.86))
-	side.add_child(title)
-	# Player card: flag + name, then pixel gauges (HP / Bio / Money) and Influence + Shop
-	var card := PanelContainer.new()
-	card.theme_type_variation = &"GoldPanel"
-	side.add_child(card)
-	var card_v := VBoxContainer.new()
-	card_v.add_theme_constant_override("separation", 6)
-	card.add_child(card_v)
-	var card_row := HBoxContainer.new()
-	card_row.add_theme_constant_override("separation", 10)
-	card_v.add_child(card_row)
-	_player_flag = TextureRect.new()
-	_player_flag.custom_minimum_size = Vector2(52, 52)
-	_player_flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_player_flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_player_flag.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	card_row.add_child(_player_flag)
-	var card_col := VBoxContainer.new()
-	card_col.add_theme_constant_override("separation", 0)
-	card_row.add_child(card_col)
-	_player_name = Label.new()
-	_player_name.add_theme_font_size_override("font_size", 22)
-	_player_name.add_theme_color_override("font_color", Color(1.0, 0.86, 0.35))
-	card_col.add_child(_player_name)
-	_stat_tiles = Label.new()
-	_stat_tiles.add_theme_color_override("font_color", Color(0.8, 0.82, 0.9))
-	_stat_tiles.add_theme_font_size_override("font_size", 14)
-	card_col.add_child(_stat_tiles)
-	var gauge_row := HBoxContainer.new()
-	gauge_row.add_theme_constant_override("separation", 4)
-	card_v.add_child(gauge_row)
-	gauge_row.add_child(_make_gauge("hp", "res://Assets/UI/hp_bg.png", "res://Assets/UI/hp_fill.png", ICON_HP))
-	gauge_row.add_child(_make_gauge("bio", "res://Assets/UI/bio_bg.png", "res://Assets/UI/bio_fill.png", ICON_BIO))
-	gauge_row.add_child(_make_gauge("money", "res://Assets/UI/money_bg.png", "res://Assets/UI/money_fill.png", ICON_MONEY))
-	# Influence counter + Shop
-	var inf_col := VBoxContainer.new()
-	inf_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inf_col.alignment = BoxContainer.ALIGNMENT_CENTER
-	inf_col.add_theme_constant_override("separation", 4)
-	gauge_row.add_child(inf_col)
-	var inf_title := Label.new()
-	inf_title.text = "INFLUENCE"
-	inf_title.add_theme_font_size_override("font_size", 17) # body font: the 8px title font can't fit this column crisply
-	inf_title.add_theme_color_override("font_color", Color(1.0, 0.84, 0.35))
-	inf_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	inf_col.add_child(inf_title)
-	var inf_row := HBoxContainer.new()
-	inf_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	inf_row.add_theme_constant_override("separation", 4)
-	inf_col.add_child(inf_row)
-	inf_row.add_child(_icon("res://Assets/UI/influence_icon.png", 30))
-	_inf_label = Label.new()
-	_inf_label.name = "InfluenceCount"
-	_inf_label.add_theme_font_size_override("font_size", 30)
-	_inf_label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.35))
-	inf_row.add_child(_inf_label)
-	_inf_box = inf_row
-	_tip(inf_row, func(): return TIP_INFLUENCE % str(MapWar.INFLUENCE_PER_HEX))
-	var inf_hint := Label.new()
-	inf_hint.text = "+%s per hex won" % str(MapWar.INFLUENCE_PER_HEX)
-	inf_hint.add_theme_font_size_override("font_size", 13)
-	inf_hint.add_theme_color_override("font_color", Color(0.75, 0.76, 0.85))
-	inf_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	inf_col.add_child(inf_hint)
-	_shop_btn = Button.new()
-	_shop_btn.name = "ShopButton"
-	_shop_btn.text = "Shop"
-	_shop_btn.theme_type_variation = &"SelectedButton"
-	_shop_btn.custom_minimum_size = Vector2(0, 44)
-	_shop_btn.add_theme_font_size_override("font_size", 18)
-	_shop_btn.focus_mode = Control.FOCUS_NONE
-	_shop_btn.pressed.connect(_open_shop)
-	_tip(_shop_btn, func(): return TIP_SHOP)
-	# Modifiers you own, like the old battle screen's modifier stack
-	var mods_row := HBoxContainer.new()
-	mods_row.add_theme_constant_override("separation", 8)
-	card_v.add_child(mods_row)
-	var mods_lbl := Label.new()
-	mods_lbl.text = "Modifiers"
-	mods_lbl.add_theme_font_size_override("font_size", 16)
-	mods_lbl.add_theme_color_override("font_color", Color(1.0, 0.84, 0.35))
-	mods_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	mods_row.add_child(mods_lbl)
-	_mods_box = HFlowContainer.new()
-	_mods_box.name = "Modifiers"
-	_mods_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_mods_box.add_theme_constant_override("h_separation", 4)
-	_mods_box.add_theme_constant_override("v_separation", 4)
-	mods_row.add_child(_mods_box)
-	inf_col.add_child(_shop_btn)
-	_status = Label.new()
-	_status.name = "Status"
-	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_status.add_theme_font_size_override("font_size", 17)
-	_status.add_theme_color_override("font_color", Color(1.0, 0.84, 0.2))
-	side.add_child(_status)
-	var turn_row := HBoxContainer.new()
-	turn_row.add_theme_constant_override("separation", 8)
-	side.add_child(turn_row)
-	_end_btn = Button.new()
-	_end_btn.name = "EndTurnButton"
-	_end_btn.text = "End Turn"
-	_end_btn.theme_type_variation = &"PrimaryButton"
-	_end_btn.custom_minimum_size = Vector2(0, 52)
-	_end_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_end_btn.add_theme_font_size_override("font_size", 22)
-	_end_btn.focus_mode = Control.FOCUS_NONE
-	_end_btn.pressed.connect(_on_end_turn)
-	turn_row.add_child(_end_btn)
-	_speed_btn = Button.new()
-	_speed_btn.name = "SpeedButton"
-	_speed_btn.text = "Speed 2x"
-	_speed_btn.custom_minimum_size = Vector2(104, 52)
-	_speed_btn.focus_mode = Control.FOCUS_NONE
-	_speed_btn.pressed.connect(func():
-		_speed_idx = (_speed_idx + 1) % SPEEDS.size()
-		_speed_btn.text = "Speed %dx" % int(_speed()))
-	turn_row.add_child(_speed_btn)
-	_banner = Label.new()
-	_banner.name = "Banner"
-	_banner.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_banner.add_theme_font_size_override("font_size", 16)
-	_banner.visible = false
-	side.add_child(_banner)
-	var piles_row := HBoxContainer.new()
-	piles_row.name = "PilesRow"
-	piles_row.add_theme_constant_override("separation", 4)
-	for spec in [["draw", "Draw"], ["discard", "Discard"], ["graveyard", "Graveyard"]]:
-		var pb := Button.new()
-		pb.name = "Pile" + str(spec[1])
-		pb.text = str(spec[1])
-		pb.custom_minimum_size = Vector2(0, 30)
-		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pb.add_theme_font_size_override("font_size", 14)
-		pb.focus_mode = Control.FOCUS_NONE
-		var which: String = spec[0]
-		pb.pressed.connect(func(): _open_piles(which))
-		_pile_buttons[which] = pb
-		piles_row.add_child(pb)
-		var tips := {"draw": "[Draw pile]: the cards you will draw next, shown sorted (the order stays a secret).",
-			"discard": "[Discard pile]: cards played or discarded; shuffled back into the draw pile when it runs out.",
-			"graveyard": "[Graveyard]: your cards destroyed on the map. They are gone for good."}
-		var tip: String = tips[which]
-		_tip(pb, func(): return tip)
-	side.add_child(piles_row)
-	side.add_child(_section_label("NATIONS"))
+	bar.add_child(_toggle_button("FollowButton", "follow", _follow_cam,
+		"[Follow]: during other nations' turns the camera flies to each of them and frames every fight, one defender at a time. Off: the camera stays where you leave it.",
+		func(on: bool): _follow_cam = on))
+	bar.add_child(_toggle_button("SkipFightsButton", "skip", _skip_ai_fights,
+		"[Skip others' fights]: battles between other nations (where you are neither attacker nor target) happen instantly, with a one-line summary in the battle log, and their turns don't wait for animations. Fights you are part of still play out in full.",
+		func(on: bool):
+			_skip_ai_fights = on
+			_save_setting("skip_ai_fights", on)))
+	_minimap = Minimap.new()
+	_minimap.name = "Minimap"
+	_minimap.view = _view
+	_minimap.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	col.add_child(_minimap)
+
+# An icon button that stays gold while it is on.
+func _toggle_button(node_name: String, icon_name: String, on: bool, tip: String, on_toggle: Callable) -> Button:
+	var b := _icon_button(node_name, icon_name, "", func(): pass)
+	b.toggle_mode = true
+	var show := func(is_on: bool):
+		var sb := (theme.get_stylebox("normal", "SelectedButton" if is_on else "Button") as StyleBoxFlat).duplicate() as StyleBoxFlat
+		for side in ["left", "right", "top", "bottom"]:
+			sb.set("content_margin_" + side, 8)
+		for st in ["normal", "pressed"]:
+			b.add_theme_stylebox_override(st, sb)
+		for c in ["icon_normal_color", "icon_pressed_color", "icon_hover_color", "icon_hover_pressed_color"]:
+			b.add_theme_color_override(c, HudTheme.GOLD if is_on else HudTheme.DIM)
+	b.set_pressed_no_signal(on)
+	show.call(on)
+	b.toggled.connect(func(is_on: bool):
+		show.call(is_on)
+		on_toggle.call(is_on))
+	b.mouse_entered.connect(func(): _hover.show_text(tip + ("\nNow: on." if b.button_pressed else "\nNow: off."), b.get_global_rect()))
+	return b
+
+func _build_side() -> void:
+	var col := VBoxContainer.new()
+	col.name = "Side"
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
+	col.offset_left = -SIDE_W - EDGE
+	col.offset_right = -EDGE
+	col.offset_top = TOP_H + EDGE
+	col.offset_bottom = -EDGE
+	col.add_theme_constant_override("separation", 8)
+	add_child(col)
 	_legend = VBoxContainer.new()
 	_legend.name = "Legend"
-	_legend.add_theme_constant_override("separation", 2)
-	side.add_child(_legend)
-	var log_head := HBoxContainer.new()
-	side.add_child(log_head)
-	var log_title := _section_label("BATTLE LOG")
-	log_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_head.add_child(log_title)
-	var rep_btn := Button.new()
-	rep_btn.name = "ReportButton"
-	rep_btn.text = "Round report"
-	rep_btn.custom_minimum_size = Vector2(0, 30)
-	rep_btn.add_theme_font_size_override("font_size", 14)
-	rep_btn.focus_mode = Control.FOCUS_NONE
-	rep_btn.pressed.connect(_open_report)
-	log_head.add_child(rep_btn)
+	_legend.add_theme_constant_override("separation", 1)
+	col.add_child(_fold_panel("NATIONS", "hud_nations", _legend))
 	_log = RichTextLabel.new()
 	_log.name = "Log"
 	_log.bbcode_enabled = true
 	_log.scroll_following = true
-	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_log.custom_minimum_size = Vector2(0, 90)
-	_log.add_theme_font_size_override("normal_font_size", 15)
-	side.add_child(_log)
+	_log.custom_minimum_size = Vector2(0, 210)
+	_log.add_theme_font_size_override("normal_font_size", 14)
+	col.add_child(_fold_panel("BATTLE LOG", "hud_log", _log,
+		_icon_button("ReportButton", "report", "[Round report]: who did what to whom last round, and where your income came from.", _open_report, 28.0)))
+	var gap := Control.new()
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(gap)
+	# the corner where a turn is played: piles, shop, End Turn
+	var dock := PanelContainer.new()
+	dock.name = "TurnDock"
+	col.add_child(dock)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	dock.add_child(v)
+	_status = Label.new()
+	_status.name = "Status"
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_status.add_theme_font_size_override("font_size", 15)
+	_status.add_theme_color_override("font_color", HudTheme.DIM)
+	v.add_child(_status)
 	var row := HBoxContainer.new()
+	row.name = "PilesRow"
 	row.add_theme_constant_override("separation", 6)
-	side.add_child(row)
-	for spec in [["NewCampaignButton", "New", _on_new_campaign_pressed], ["SaveButton", "Save", _on_save_pressed], ["BackButton", "Menu", _on_back_pressed]]:
+	v.add_child(row)
+	for spec in [["draw", "Draw", "[Draw pile]: the cards you will draw next, shown sorted (the order stays a secret)."],
+			["discard", "Discard", "[Discard pile]: cards played or discarded; shuffled back into the draw pile when it runs out."],
+			["graveyard", "Graveyard", "[Graveyard]: your cards destroyed on the map. They are gone for good."]]:
+		var which: String = spec[0]
+		var pb := _icon_button("Pile" + str(spec[1]), which, spec[2], func(): _open_piles(which))
+		pb.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pb.add_theme_font_size_override("font_size", 16)
+		_pile_buttons[which] = pb
+		row.add_child(pb)
+	_shop_btn = Button.new()
+	_shop_btn.name = "ShopButton"
+	_shop_btn.text = "Shop"
+	_shop_btn.icon = HudTheme.icon("shop")
+	_shop_btn.add_theme_constant_override("icon_max_width", 22)
+	_shop_btn.theme_type_variation = &"SelectedButton"
+	_shop_btn.custom_minimum_size = Vector2(0, 42)
+	_shop_btn.add_theme_font_size_override("font_size", 17)
+	_shop_btn.focus_mode = Control.FOCUS_NONE
+	_shop_btn.pressed.connect(_open_shop)
+	_tip(_shop_btn, func(): return TIP_SHOP)
+	v.add_child(_shop_btn)
+	_end_btn = Button.new()
+	_end_btn.name = "EndTurnButton"
+	_end_btn.text = "END TURN"
+	_end_btn.theme_type_variation = &"PrimaryButton"
+	_end_btn.custom_minimum_size = Vector2(0, 60)
+	_end_btn.add_theme_font_size_override("font_size", 23)
+	_end_btn.focus_mode = Control.FOCUS_NONE
+	_end_btn.pressed.connect(_on_end_turn)
+	v.add_child(_end_btn)
+
+# A panel whose heading folds its body away (remembered between games).
+func _fold_panel(title: String, setting: String, body: Control, extra: Control = null) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", HudTheme.panel_box(Vector2(10, 8)))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+	var head := HBoxContainer.new()
+	v.add_child(head)
+	var b := Button.new()
+	b.name = "Fold"
+	b.text = title
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.focus_mode = Control.FOCUS_NONE
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_constant_override("icon_max_width", 16)
+	b.add_theme_font_override("font", theme.get_font("font", "TitleLabel"))
+	b.add_theme_font_size_override("font_size", 14)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "icon_normal_color", "icon_hover_color", "icon_pressed_color"]:
+		b.add_theme_color_override(c, HudTheme.GOLD if not c.contains("hover") else HudTheme.GOLD.lightened(0.4))
+	for st in ["normal", "hover", "pressed", "hover_pressed"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	head.add_child(b)
+	if extra != null:
+		head.add_child(extra)
+	v.add_child(body)
+	body.visible = bool(_load_setting(setting, true))
+	b.icon = HudTheme.icon("open" if body.visible else "closed")
+	b.pressed.connect(func():
+		body.visible = not body.visible
+		b.icon = HudTheme.icon("open" if body.visible else "closed")
+		_save_setting(setting, body.visible))
+	return panel
+
+func _build_hand() -> void:
+	var col := VBoxContainer.new()
+	col.name = "HandDock"
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	col.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	col.offset_left = _minimap.custom_minimum_size.x + EDGE * 2.0
+	col.offset_right = -SIDE_W - EDGE * 2.0
+	col.offset_top = -HAND_H - 80
+	col.offset_bottom = -EDGE
+	col.alignment = BoxContainer.ALIGNMENT_END
+	col.add_theme_constant_override("separation", 8)
+	add_child(col)
+	var strip := PanelContainer.new()
+	strip.name = "Hint"
+	strip.add_theme_stylebox_override("panel", HudTheme.box(Color(HudTheme.INK, 0.82), Color(0, 0, 0, 0), 0, 4, Vector2(16, 6)))
+	strip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE # it grows and shrinks with its text: never in the mouse's way
+	col.add_child(strip)
+	_hover_bar = Label.new()
+	_hover_bar.name = "HoverBar"
+	_hover_bar.text = HINT
+	_hover_bar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hover_bar.add_theme_font_size_override("font_size", 16)
+	_hover_bar.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hover_bar.max_lines_visible = 3
+	_hover_bar.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	strip.add_child(_hover_bar)
+	_hand_box = HBoxContainer.new()
+	_hand_box.name = "Hand"
+	_hand_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hand_box.custom_minimum_size = Vector2(0, HAND_H)
+	_hand_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	_hand_box.add_theme_constant_override("separation", 6)
+	col.add_child(_hand_box)
+
+func _build_top_bar() -> void:
+	var bar := PanelContainer.new()
+	bar.name = "TopBar"
+	bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	bar.offset_bottom = TOP_H
+	var sb := HudTheme.box(Color(HudTheme.INK, 0.97), HudTheme.EDGE, 0, 0, Vector2(14, 6))
+	sb.border_width_bottom = 2
+	sb.shadow_color = Color(0, 0, 0, 0.4)
+	sb.shadow_size = 8
+	bar.add_theme_stylebox_override("panel", sb)
+	add_child(bar)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	bar.add_child(row)
+	_player_flag = _icon("res://Assets/UI/heart.png", 44)
+	row.add_child(_player_flag)
+	var who := VBoxContainer.new()
+	who.add_theme_constant_override("separation", -2)
+	who.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(who)
+	_player_name = Label.new()
+	_player_name.add_theme_font_override("font", HudTheme.bold())
+	_player_name.add_theme_font_size_override("font_size", 20)
+	_player_name.add_theme_color_override("font_color", HudTheme.GOLD)
+	who.add_child(_player_name)
+	_stat_tiles = Label.new()
+	_stat_tiles.add_theme_color_override("font_color", HudTheme.DIM)
+	_stat_tiles.add_theme_font_size_override("font_size", 13)
+	who.add_child(_stat_tiles)
+	row.add_child(_rule())
+	row.add_child(_make_gauge("hp", "res://Assets/UI/icons/hp.svg", Color(0.88, 0.3, 0.32)))
+	row.add_child(_make_gauge("bio", "res://Assets/UI/icons/bio.svg", Color(0.4, 0.8, 0.42)))
+	row.add_child(_make_gauge("money", "res://Assets/UI/icons/money.svg", Color(0.93, 0.74, 0.3)))
+	var inf_row := HBoxContainer.new()
+	inf_row.add_theme_constant_override("separation", 7)
+	row.add_child(inf_row)
+	inf_row.add_child(_smooth_icon("res://Assets/UI/icons/influence.svg", 26))
+	_inf_label = Label.new()
+	_inf_label.name = "InfluenceCount"
+	_inf_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_inf_label.add_theme_font_override("font", HudTheme.bold())
+	_inf_label.add_theme_font_size_override("font_size", 21)
+	_inf_label.add_theme_color_override("font_color", HudTheme.GOLD)
+	inf_row.add_child(_inf_label)
+	_inf_box = inf_row
+	_tip(inf_row, func(): return TIP_INFLUENCE % str(MapWar.INFLUENCE_PER_HEX))
+	row.add_child(_rule())
+	_mods_box = HFlowContainer.new() # your modifiers as animated badges
+	_mods_box.name = "Modifiers"
+	_mods_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_mods_box.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_mods_box.add_theme_constant_override("h_separation", 4)
+	row.add_child(_mods_box)
+	var when := VBoxContainer.new()
+	when.add_theme_constant_override("separation", -2)
+	when.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(when)
+	_turn_label = Label.new()
+	_turn_label.name = "TurnLabel"
+	_turn_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_turn_label.add_theme_font_override("font", HudTheme.bold())
+	_turn_label.add_theme_font_size_override("font_size", 20)
+	when.add_child(_turn_label)
+	var title := Label.new()
+	title.text = ("Mission %d" % WorldMap.STORY_CHAPTER) if WorldMap.STORY_CHAPTER > 0 else ("World War" if WorldMap.MAP_ID == "world" else WorldMap.MAP_NAME)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	title.add_theme_color_override("font_color", HudTheme.DIM)
+	title.add_theme_font_size_override("font_size", 13)
+	when.add_child(title)
+	var speeds := HBoxContainer.new()
+	speeds.name = "Speed"
+	speeds.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	speeds.add_theme_constant_override("separation", 2)
+	row.add_child(speeds)
+	for i in range(SPEEDS.size()):
+		var b := Button.new()
+		b.name = "Speed%d" % int(SPEEDS[i])
+		b.text = "%dx" % int(SPEEDS[i])
+		b.custom_minimum_size = Vector2(42, 36)
+		b.add_theme_font_size_override("font_size", 14)
+		b.focus_mode = Control.FOCUS_NONE
+		b.theme_type_variation = &"SelectedButton" if i == _speed_idx else &""
+		b.pressed.connect(func():
+			_speed_idx = i
+			for j in range(speeds.get_child_count()):
+				(speeds.get_child(j) as Button).theme_type_variation = &"SelectedButton" if j == i else &"")
+		_tip(b, func(): return "[Speed]: how fast moves, shots and camera flights play.")
+		speeds.add_child(b)
+	var sm = get_node_or_null("/root/SoundManager")
+	if sm != null:
+		var snd := _icon_button("SoundToggle", "sound_off" if sm.muted else "sound_on", "[Sound]: on or off.", func(): sm.toggle_mute())
+		var sync := func(_m): snd.icon = HudTheme.icon("sound_off" if sm.muted else "sound_on")
+		sm.mute_changed.connect(sync)
+		snd.tree_exiting.connect(func(): # the autoload outlives this scene
+			if sm.mute_changed.is_connected(sync):
+				sm.mute_changed.disconnect(sync))
+		snd.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(snd)
+	var menu := _icon_button("MenuButton", "menu", "[Menu] (Esc): save, start over, or leave.", _toggle_menu)
+	menu.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(menu)
+
+# A thin upright divider for the top bar.
+func _rule() -> Control:
+	var r := ColorRect.new()
+	r.color = HudTheme.LINE
+	r.custom_minimum_size = Vector2(1, 34)
+	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+func _smooth_icon(path: String, px: float) -> TextureRect:
+	var t := _icon(path, px)
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return t
+
+# ------------------------------------------------------------------ game menu
+var _menu_panel: PanelContainer = null
+
+func _toggle_menu() -> void:
+	if _menu_panel != null and is_instance_valid(_menu_panel):
+		_menu_panel.queue_free()
+		_menu_panel = null
+		return
+	_menu_panel = PanelContainer.new()
+	_menu_panel.name = "MenuPanel"
+	_menu_panel.z_index = 65
+	_menu_panel.anchor_left = 1.0
+	_menu_panel.anchor_right = 1.0
+	_menu_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_menu_panel.offset_left = -EDGE
+	_menu_panel.offset_right = -EDGE
+	_menu_panel.offset_top = TOP_H + 6
+	add_child(_menu_panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	v.custom_minimum_size = Vector2(250, 0)
+	_menu_panel.add_child(v)
+	for spec in [["SaveButton", "Save", "save"], ["NewCampaignButton", "Start over", "restart"], ["BackButton", "Main menu", "exit"], ["ResumeButton", "Back to the map", "closed"]]:
 		var b := Button.new()
 		b.name = spec[0]
 		b.text = spec[1]
+		b.icon = HudTheme.icon(spec[2])
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_constant_override("icon_max_width", 20)
+		b.add_theme_constant_override("h_separation", 12)
 		b.custom_minimum_size = Vector2(0, 44)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", 16)
 		b.focus_mode = Control.FOCUS_NONE
-		b.pressed.connect(spec[2])
-		row.add_child(b)
-	var sm = get_node_or_null("/root/SoundManager")
-	if sm != null:
-		var snd: Button = sm.make_toggle_button()
-		snd.custom_minimum_size = Vector2(0, 44)
-		snd.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		snd.add_theme_font_size_override("font_size", 15)
-		row.add_child(snd)
+		v.add_child(b)
+		match str(spec[0]):
+			"SaveButton": b.pressed.connect(func():
+				_on_save_pressed()
+				_toggle_menu())
+			"BackButton": b.pressed.connect(_on_back_pressed)
+			"ResumeButton": b.pressed.connect(_toggle_menu)
+			"NewCampaignButton":
+				b.disabled = _busy
+				b.pressed.connect(func():
+					if not b.has_meta("sure"): # it wipes the war: ask once
+						b.set_meta("sure", true)
+						b.text = "Lose this war? Click again"
+						b.theme_type_variation = &"DangerButton"
+						return
+					_toggle_menu()
+					_on_new_campaign_pressed())
 
 func _refresh() -> void:
 	var c := _campaign()
@@ -620,7 +751,7 @@ func _refresh_modifiers(p: Player) -> void:
 		ch.queue_free()
 	if p.Modifiers.is_empty():
 		var none := Label.new()
-		none.text = "none yet (see Shop)"
+		none.text = "No modifiers yet: see the Shop"
 		none.add_theme_font_size_override("font_size", 14)
 		none.add_theme_color_override("font_color", Color(0.7, 0.72, 0.8))
 		_mods_box.add_child(none)
@@ -630,11 +761,19 @@ func _refresh_modifiers(p: Player) -> void:
 			continue
 		var mod := m as Modifier
 		var badge := Control.new()
-		badge.custom_minimum_size = Vector2(40, 40)
-		badge.add_child(Modifier.create_sprite_for(mod.modifier_name, Vector2(40, 40)))
+		badge.custom_minimum_size = Vector2(36, 36)
+		badge.add_child(_modifier_art(mod.modifier_name, 36))
 		var tip_text := "[%s]: %s" % [mod.modifier_name, mod.Effect]
 		_tip(badge, func(): return tip_text)
 		_mods_box.add_child(badge)
+
+# A modifier's animated badge without its name on top (the shop and hover help say it).
+func _modifier_art(modifier_name: String, px: float) -> Control:
+	var art := Modifier.create_sprite_for(modifier_name, Vector2(px, px))
+	for c in art.get_children():
+		if c is Label:
+			c.queue_free()
+	return art
 
 # "Modifiers: A, B" for a nation's tooltip.
 func _modifier_names(p: Player) -> String:
@@ -643,45 +782,39 @@ func _modifier_names(p: Player) -> String:
 		names.append((m as Modifier).modifier_name if m is Modifier else str(m))
 	return ", ".join(names) if not names.is_empty() else "none"
 
-# Vertical pixel gauge like the battle screen: +income on top, bar, value, icon.
-func _make_gauge(key: String, bg_path: String, fill_path: String, icon_path: String) -> Control:
+# A resource in the top bar: icon, value, next turn's change, and a thin bar underneath.
+func _make_gauge(key: String, icon_path: String, fill: Color) -> Control:
+	var row := HBoxContainer.new()
+	row.name = key.capitalize() + "Gauge"
+	row.add_theme_constant_override("separation", 7)
+	row.add_child(_smooth_icon(icon_path, 26))
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 2)
-	col.custom_minimum_size = Vector2(58, 0)
-	var income := Label.new()
-	income.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	income.add_theme_font_size_override("font_size", 14)
-	income.add_theme_color_override("font_color", Color(0.55, 1.0, 0.55))
-	col.add_child(income)
-	var bar := TextureProgressBar.new()
-	bar.name = key.capitalize() + "Gauge"
-	bar.texture_under = load(bg_path) as Texture2D
-	bar.texture_progress = load(fill_path) as Texture2D
-	bar.fill_mode = TextureProgressBar.FILL_BOTTOM_TO_TOP
-	bar.nine_patch_stretch = true
-	bar.stretch_margin_left = 6
-	bar.stretch_margin_right = 6
-	bar.stretch_margin_top = 9
-	bar.stretch_margin_bottom = 9
-	bar.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bar.custom_minimum_size = Vector2(30, 96)
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE # let the gauge column get the hover
-	bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	col.add_child(bar)
+	col.add_theme_constant_override("separation", 1)
+	col.custom_minimum_size = Vector2(104 if key == "hp" else 84, 0)
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(col)
+	var line := HBoxContainer.new()
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(line)
 	var value := Label.new()
-	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	value.add_theme_font_size_override("font_size", 15)
-	col.add_child(value)
-	var ic := _icon(icon_path, 20)
-	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	col.add_child(ic)
+	value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	value.add_theme_font_override("font", HudTheme.bold())
+	value.add_theme_font_size_override("font_size", 18)
+	line.add_child(value)
+	var income := Label.new()
+	income.add_theme_font_size_override("font_size", 14)
+	line.add_child(income)
+	var bar := _bar(fill, 0)
+	bar.custom_minimum_size = Vector2(0, 5)
+	bar.step = 0.0
+	col.add_child(bar)
 	_gauges[key] = {"bar": bar, "value": value, "income": income}
 	match key:
-		"hp": _tip(col, func(): return TIP_HP)
-		"bio": _tip(col, func(): return TIP_BIO + _upkeep_tip("bio"))
-		"money": _tip(col, func(): return TIP_MONEY + _upkeep_tip("money"))
-	return col
+		"hp": _tip(row, func(): return TIP_HP)
+		"bio": _tip(row, func(): return TIP_BIO + _upkeep_tip("bio"))
+		"money": _tip(row, func(): return TIP_MONEY + _upkeep_tip("money"))
+	return row
 
 # " Upkeep: -N per turn (the upkeep rate of your units' total BioCost / MoneyCost)."
 func _upkeep_tip(key: String) -> String:
@@ -694,15 +827,15 @@ func _upkeep_tip(key: String) -> String:
 
 func _set_gauge(key: String, val: int, max_val: int, gain: int) -> void:
 	var g: Dictionary = _gauges[key]
-	var bar := g["bar"] as TextureProgressBar
+	var bar := g["bar"] as ProgressBar
 	bar.max_value = maxi(max_val, 1)
 	var tw := bar.create_tween()
 	tw.tween_property(bar, "value", float(val), 0.35).set_trans(Tween.TRANS_SINE)
 	(g["value"] as Label).text = "%d/%d" % [val, max_val] if key == "hp" else str(val)
 	(g["income"] as Label).text = ("+%d" % gain) if gain > 0 else (str(gain) if gain < 0 else " ")
-	(g["income"] as Label).add_theme_color_override("font_color", Color(0.55, 1.0, 0.55) if gain >= 0 else Color(1.0, 0.45, 0.4))
+	(g["income"] as Label).add_theme_color_override("font_color", HudTheme.GOOD if gain >= 0 else HudTheme.BAD)
 	if key == "hp":
-		bar.tint_progress = Color(1, 0.6, 0.6) if val * 4 < max_val else Color.WHITE
+		(g["value"] as Label).add_theme_color_override("font_color", HudTheme.BAD if val * 4 < max_val else HudTheme.TEXT)
 
 # Influence gained: counter pulses and a "+N" floats up from it.
 func _bump_influence(amount: int) -> void:
@@ -714,7 +847,8 @@ func _bump_influence(amount: int) -> void:
 	pop.add_theme_font_size_override("font_size", 24)
 	pop.add_theme_color_override("font_color", Color(1.0, 0.9, 0.4))
 	pop.top_level = true
-	pop.global_position = _inf_label.global_position + Vector2(_inf_label.size.x + 6, -4)
+	pop.global_position = _inf_label.global_position + Vector2(-4, _inf_label.size.y + 34)
+	pop.z_index = 80
 	add_child(pop)
 	var tw := pop.create_tween().set_parallel(true)
 	tw.tween_property(pop, "global_position:y", pop.global_position.y - 36, 1.1)
@@ -741,7 +875,8 @@ func _refresh_player_card() -> void:
 	_shop_btn.disabled = _busy or c.has_won() or c.has_lost()
 	if p != null:
 		_refresh_modifiers(p)
-	_stat_tiles.text = "%d hexes · %d cards on the map · turn %d" % [c.tile_count(c.player_nation), _war.cards_of(c.player_nation).size() if _war != null else 0, _war.turn if _war != null else 1]
+	_stat_tiles.text = "%d hexes · %d on the map" % [c.tile_count(c.player_nation), _war.cards_of(c.player_nation).size() if _war != null else 0]
+	_turn_label.text = "TURN %d" % (_war.turn if _war != null else 1)
 
 func _refresh_legend() -> void:
 	var c := _campaign()
@@ -766,9 +901,12 @@ func _nation_row(c: MapCampaign, d: Dictionary) -> Control:
 	var nm := str(d["name"])
 	var alive := c.is_alive(nm)
 	var btn := Button.new()
-	btn.flat = true
 	btn.focus_mode = Control.FOCUS_NONE
-	btn.custom_minimum_size = Vector2(0, 30)
+	btn.custom_minimum_size = Vector2(0, 31)
+	var mine := nm == c.player_nation
+	btn.add_theme_stylebox_override("normal", HudTheme.box(Color(HudTheme.GOLD, 0.1) if mine else Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 3))
+	for st in ["hover", "pressed"]:
+		btn.add_theme_stylebox_override(st, HudTheme.box(Color(1, 1, 1, 0.09), Color(0, 0, 0, 0), 0, 3))
 	btn.set_meta("no_ui_sfx", true)
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -776,7 +914,9 @@ func _nation_row(c: MapCampaign, d: Dictionary) -> Control:
 	row.anchor_bottom = 1.0
 	row.add_theme_constant_override("separation", 6)
 	btn.add_child(row)
-	row.add_child(_icon("res://Assets/Players/%s/flag.png" % nm, 28))
+	row.offset_left = 4
+	row.offset_right = -6
+	row.add_child(_icon("res://Assets/Players/%s/flag.png" % nm, 24))
 	var name_lbl := Label.new()
 	name_lbl.text = nm
 	name_lbl.custom_minimum_size = Vector2(118, 0)
@@ -786,7 +926,7 @@ func _nation_row(c: MapCampaign, d: Dictionary) -> Control:
 		name_lbl.add_theme_color_override("font_color", Color(1.0, 0.86, 0.35))
 	row.add_child(name_lbl)
 	var p: Player = _war.players.get(nm) if _war != null else null
-	var hp_bar := _bar(Color.html(str(d["color"])), 56)
+	var hp_bar := _bar(Color.html(str(d["color"])).lightened(0.15), 56)
 	if p != null:
 		hp_bar.max_value = maxi(p.MaxHitPoints, 1)
 		hp_bar.value = p.HitPoints if alive else 0
@@ -982,70 +1122,118 @@ func _refresh_hand() -> void:
 		var ua: int = 0 if (groups[a][0] is Unit) else 1
 		var ub: int = 0 if (groups[b][0] is Unit) else 1
 		return ua < ub if ua != ub else a < b)
+	# as wide as they fit side by side, within reason
+	var w := clampf((_hand_width() - 6.0 * (order.size() - 1)) / maxf(order.size(), 1.0), 78.0, 122.0)
 	for cn in order:
-		_hand_box.add_child(_hand_button(groups[cn] as Array))
+		_hand_box.add_child(_hand_button(groups[cn] as Array, floorf(w)))
 	if p.Hand.is_empty():
 		var l := Label.new()
-		l.text = "  Hand empty. End Turn to draw back up to 10."
+		l.text = "Hand empty. End your turn to draw back up to 10."
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		_hand_box.add_child(l)
 
-func _hand_button(stack: Array) -> Button:
+# What kind of card it is, by colour: units steel blue, buildings bronze, weapons red.
+static func _card_color(card: Card) -> Color:
+	if card is Unit:
+		return Color(0.42, 0.62, 0.85)
+	return Color(0.82, 0.36, 0.3) if card is Item else Color(0.8, 0.62, 0.34)
+
+func _hand_button(stack: Array, w: float) -> Button:
 	var card: Card = stack[0]
 	var p := _human()
+	var picked: bool = _selected != null and stack.has(_selected)
 	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(150, 96)
-	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.custom_minimum_size = Vector2(w, HAND_H - (0.0 if picked else 14.0)) # the picked card stands taller
+	btn.size_flags_vertical = Control.SIZE_SHRINK_END
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.set_meta("no_ui_sfx", true)
-	if _selected != null and stack.has(_selected):
-		btn.theme_type_variation = &"SelectedButton"
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.anchor_right = 1.0
-	row.anchor_bottom = 1.0
-	row.offset_left = 6
-	row.offset_right = -6
-	row.add_theme_constant_override("separation", 4)
-	btn.add_child(row)
-	var art := Card.create_sprite_for(card.card_name, Vector2(64, 64), _me())
-	art.custom_minimum_size = Vector2(64, 64)
-	art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	art.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(art)
+	var kind := _card_color(card)
+	for st in ["normal", "hover", "pressed"]:
+		var hot: bool = picked or st != "normal"
+		var sb := HudTheme.box(Color(0.13, 0.155, 0.2, 0.97) if hot else Color(0.085, 0.105, 0.14, 0.96), HudTheme.GOLD if hot else Color(kind, 0.75), 2 if picked else 1, 6)
+		sb.shadow_color = Color(HudTheme.GOLD, 0.25) if picked else Color(0, 0, 0, 0.4)
+		sb.shadow_size = 6
+		btn.add_theme_stylebox_override(st, sb)
 	var col := VBoxContainer.new()
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 0)
-	row.add_child(col)
+	col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	col.offset_left = 5
+	col.offset_right = -5
+	col.offset_top = 6
+	col.offset_bottom = -7
+	col.add_theme_constant_override("separation", 1)
+	btn.add_child(col)
 	var nm := Label.new()
-	nm.text = card.card_name + ("  x%d" % stack.size() if stack.size() > 1 else "")
-	nm.add_theme_font_size_override("font_size", 15)
+	nm.text = card.card_name
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nm.add_theme_font_override("font", HudTheme.bold())
+	nm.add_theme_font_size_override("font_size", 14 if w >= 104.0 or card.card_name.length() < 10 else 12)
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nm.clip_text = true
 	col.add_child(nm)
-	var stat := Label.new()
+	var art := Card.create_sprite_for(card.card_name, Vector2(72, 72), _me())
+	art.custom_minimum_size = Vector2(72, 72)
+	art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	art.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_CENTER
+	col.add_child(art)
+	var stats: Array = []
 	if card is Unit:
-		stat.text = "HP %d  DMG %d%s" % [(card as Unit).HitPoints, (card as Unit).Damage, "  RNG" if p.has_range_for(card) else ""]
+		stats = [["res://Assets/UI/icons/hp.svg", (card as Unit).HitPoints], ["res://Assets/UI/icons/sword.svg", (card as Unit).Damage]]
 	elif card is Building:
-		stat.text = "HP %d  INC %d" % [(card as Building).HitPoints, (card as Building).Income]
+		stats = [["res://Assets/UI/icons/hp.svg", (card as Building).HitPoints]]
+		if (card as Building).Income != 0:
+			stats.append(["res://Assets/UI/icons/income.svg", (card as Building).Income])
 	elif card is Item:
-		stat.text = "DMG %d  BLAST %d  1 USE" % [(card as Item).Damage, (card as Item).BlastRadius]
-	stat.add_theme_font_size_override("font_size", 13)
-	stat.add_theme_color_override("font_color", Color(0.82, 0.84, 0.9))
-	col.add_child(stat)
-	var cost := Label.new()
-	cost.text = "$%d  Bio %d" % [p.get_effective_money_cost(card), card.BioCost]
-	cost.add_theme_font_size_override("font_size", 13)
+		stats = [["res://Assets/UI/icons/sword.svg", (card as Item).Damage]]
+	col.add_child(_stat_row(stats, HudTheme.TEXT))
+	var line := ColorRect.new()
+	line.color = Color(kind, 0.35)
+	line.custom_minimum_size = Vector2(0, 1)
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(line)
 	var short := _war.shortfall(_me(), card)
-	cost.add_theme_color_override("font_color", Color(1, 0.45, 0.4) if short != "" else Color(1, 0.86, 0.4))
-	col.add_child(cost)
+	col.add_child(_stat_row([["res://Assets/UI/icons/money.svg", p.get_effective_money_cost(card)], ["res://Assets/UI/icons/bio.svg", card.BioCost]],
+		HudTheme.BAD if short != "" else HudTheme.GOLD))
+	if stack.size() > 1: # how many of it you hold
+		var n := Label.new()
+		n.text = "x%d" % stack.size()
+		n.add_theme_font_override("font", HudTheme.bold())
+		n.add_theme_font_size_override("font_size", 14)
+		n.add_theme_color_override("font_color", Color(0.1, 0.07, 0.02))
+		n.add_theme_stylebox_override("normal", HudTheme.box(HudTheme.GOLD, Color(0, 0, 0, 0), 0, 8, Vector2(6, 0)))
+		n.anchor_left = 1.0
+		n.anchor_right = 1.0
+		n.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		n.offset_left = -5
+		n.offset_right = -5
+		n.offset_top = 27
+		btn.add_child(n)
 	if short != "":
 		btn.modulate = Color(1, 1, 1, 0.55)
 	btn.pressed.connect(func(): _select_card(stack))
 	btn.mouse_entered.connect(func(): _hover.show_card(card, _hand_info(card, p, "In your hand%s" % (" (x%d)" % stack.size() if stack.size() > 1 else "")), btn.get_global_rect()))
 	btn.mouse_exited.connect(func(): _hover.hide_all())
 	return btn
+
+# "icon n  icon n", centred: a hand card's stats, and its costs.
+func _stat_row(pairs: Array, col: Color) -> Control:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 3)
+	for i in range(pairs.size()):
+		if i > 0:
+			var gap := Control.new()
+			gap.custom_minimum_size = Vector2(3, 0)
+			gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			row.add_child(gap)
+		row.add_child(_smooth_icon(str(pairs[i][0]), 14))
+		var l := Label.new()
+		l.text = str(pairs[i][1])
+		l.add_theme_font_size_override("font_size", 14)
+		l.add_theme_color_override("font_color", col)
+		row.add_child(l)
+	return row
 
 func _select_card(stack: Array) -> void:
 	if _busy:
@@ -1394,7 +1582,10 @@ func _airport_zone(airports: Array) -> Dictionary:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		var kc := (event as InputEventKey).keycode
-		if kc == KEY_ESCAPE and _piles_panel != null:
+		if kc == KEY_ESCAPE and _menu_panel != null and is_instance_valid(_menu_panel):
+			_toggle_menu()
+			get_viewport().set_input_as_handled()
+		elif kc == KEY_ESCAPE and _piles_panel != null:
 			_close_piles()
 			get_viewport().set_input_as_handled()
 		elif kc == KEY_ESCAPE and _report_panel != null:
@@ -1405,6 +1596,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		elif kc == KEY_ESCAPE and (_selected != null or _moving != "" or not _group.is_empty() or not _view.range_zones.is_empty()):
 			_clear_selection()
+			get_viewport().set_input_as_handled()
+		elif kc == KEY_ESCAPE:
+			_toggle_menu()
 			get_viewport().set_input_as_handled()
 		elif (kc == KEY_SPACE or kc == KEY_ENTER) and not _busy and not _end_btn.disabled:
 			_on_end_turn()
@@ -1747,7 +1941,8 @@ func _start_player_turn(round_over: bool = false) -> void:
 	_announce_arrivals(_me())
 	_busy = false
 	_end_btn.disabled = _campaign().has_won() or _campaign().has_lost()
-	_status.text = "Your turn. Deploy cards, then End Turn (Space)."
+	_status.text = "Your turn (Space ends it)"
+	_hover_bar.text = HINT
 	_refresh_player_card()
 	_refresh_hand()
 
@@ -3091,8 +3286,7 @@ func _pile_cards(which: String) -> Array:
 
 func _refresh_pile_buttons() -> void:
 	for which in _pile_buttons.keys():
-		var label: String = {"draw": "Draw", "discard": "Discard", "graveyard": "Graveyard"}[which]
-		(_pile_buttons[which] as Button).text = "%s %d" % [label, _pile_cards(which).size()]
+		(_pile_buttons[which] as Button).text = str(_pile_cards(which).size())
 
 func _open_piles(which: String) -> void:
 	_close_piles()
@@ -3386,7 +3580,7 @@ func _build_shop(remove_mode: bool) -> void:
 			var mod := m as Modifier
 			var owned: bool = p.has_modifier(mod.modifier_name)
 			var can_m: bool = not owned and p.Influence >= mod.InfluenceCost
-			var item_m := _shop_item(mod.modifier_name, Modifier.create_sprite_for(mod.modifier_name, Vector2(64, 64)), [mod.Effect], mod.InfluenceCost, can_m, owned, func():
+			var item_m := _shop_item(mod.modifier_name, _modifier_art(mod.modifier_name, 64), [mod.Effect], mod.InfluenceCost, can_m, owned, func():
 				if _war.buy_modifier(_me(), mod):
 					_sfx("shop_buy")
 					_log_line("You adopt %s.%s" % [mod.modifier_name, _modifier_effect_note(_war.last_modifier_changes)])

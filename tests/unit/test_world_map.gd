@@ -88,6 +88,11 @@ func test_long_hover_texts_never_resize_the_map():
 	for i in range(5):
 		await get_tree().process_frame
 	var size0: Vector2 = scene._view.size
+	assert_eq(size0, scene.size, "the map fills the whole screen")
+	# the capital opens in the middle of what the HUD leaves free
+	var free: Rect2 = scene._view.area()
+	assert_true(Rect2(Vector2.ZERO, size0).encloses(free) and free.size < size0, "the HUD covers part of it")
+	assert_true(free.has_point(scene._view.hex_global_rect(scene._campaign().capital_site("State Troops")).get_center() - scene._view.global_position), "the capital is in the clear")
 	for text in ["", "Short.", "A very long description of a hex and everything on it. ".repeat(3), "Even longer. ".repeat(60)]:
 		scene._hover_bar.text = text
 		for i in range(3):

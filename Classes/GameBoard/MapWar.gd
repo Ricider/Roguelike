@@ -1275,9 +1275,10 @@ func buy_modifier(nation: String, mod: Modifier) -> bool:
 	if mod == null or not (shop["mods"] as Array).has(mod) or p.Influence < mod.InfluenceCost or p.has_modifier(mod.modifier_name):
 		return false
 	p.Influence -= mod.InfluenceCost
+	var before := _full_hp_by_card(nation)
 	p.Modifiers.append(mod)
 	(shop["mods"] as Array).erase(mod)
-	last_modifier_changes = apply_modifiers_to_map(nation)
+	last_modifier_changes = apply_modifiers_to_map(nation, before)
 	last_modifier_changes_nation = nation
 	return true
 
@@ -1287,22 +1288,19 @@ var last_modifier_changes_nation: String = ""
 
 # Modifiers take effect on cards already on the map, not just new deployments.
 # Damage, cost and Range modifiers are read live on every shot; HP modifiers are
-# re-applied here: each card's max HP is recomputed with all of the nation's
-# modifiers and its current HP shifts by the same amount (damage taken is kept).
+# re-applied here: a card's max and current HP both shift by what the new modifier
+# changed (`before`: full HP per card name without it, from _full_hp_by_card), so damage
+# taken is kept and a modifier that has nothing to do with HP never touches it.
 # A card whose HP would drop to 0 or below is pinned at 1.
-func apply_modifiers_to_map(nation: String) -> Array:
-	var p: Player = players[nation]
+func apply_modifiers_to_map(nation: String, before: Dictionary) -> Array:
+	var after := _full_hp_by_card(nation)
 	var changes: Array = []
 	for k in cards_of(nation):
 		var card: Card = units[k]["card"]
-		var fresh := p._base_card_by_name(card.card_name)
-		if fresh == null:
-			continue
-		var new_max: int = maxi(1, p.effective_hitpoints_for(fresh))
-		var old_max: int = int(card.get_meta("map_max_hp", card_hp(card)))
-		var delta: int = new_max - old_max
+		var delta: int = int(after.get(card.card_name, 0)) - int(before.get(card.card_name, 0))
 		if delta == 0:
 			continue
+		var new_max: int = maxi(1, int(card.get_meta("map_max_hp", card_hp(card))) + delta)
 		var hp: int = maxi(1, card_hp(card) + delta)
 		if card is Unit:
 			(card as Unit).HitPoints = hp
@@ -1311,6 +1309,18 @@ func apply_modifiers_to_map(nation: String) -> Array:
 		card.set_meta("map_max_hp", new_max)
 		changes.append({"key": k, "name": card.card_name, "delta": delta})
 	return changes
+
+# Undamaged HP of each kind of card `nation` has on the map, with its modifiers.
+func _full_hp_by_card(nation: String) -> Dictionary:
+	var p: Player = players[nation]
+	var out := {}
+	for k in cards_of(nation):
+		var nm: String = (units[k]["card"] as Card).card_name
+		if not out.has(nm):
+			var fresh := p._base_card_by_name(nm)
+			if fresh != null:
+				out[nm] = maxi(1, p.effective_hitpoints_for(fresh))
+	return out
 
 # Remove one card (by instance, else by name) from the draw/discard piles or hand.
 func remove_card(nation: String, card: Card) -> bool:
@@ -2783,10 +2793,10 @@ func to_data() -> Dictionary:
 	var us: Array = []
 	for k in units.keys():
 		var info: Dictionary = units[k]
-		us.append({"key": k, "name": (info["card"] as Card).card_name, "owner": info["owner"], "hp": card_hp(info["card"])})
+		us.append({"key": k, "name": (info["card"] as Card).card_name, "owner": info["owner"], "hp": card_hp(info["card"]),
+			"max": int((info["card"] as Card).get_meta("map_max_hp", card_hp(info["card"])))})
 		if (info["card"] as Card).has_meta("tag"):
 			us[-1]["tag"] = str((info["card"] as Card).get_meta("tag"))
-			us[-1]["max"] = int((info["card"] as Card).get_meta("map_max_hp", 0))
 			if (info["card"] as Card).has_meta("pace"):
 				us[-1]["pace"] = int((info["card"] as Card).get_meta("pace"))
 	var sh: Dictionary = {}
@@ -2840,14 +2850,18 @@ static func from_data(d: Dictionary, c: MapCampaign, make_player: Callable, huma
 		var card: Card = (w.players[owner] as Player)._base_card_by_name(str(ud.get("name", "")))
 		if card == null:
 			continue
+		# full HP: saved with the card; older saves didn't, so it is worked out again
+		# (without it a damaged card would count as undamaged from here on)
+		var full: int = int(ud.get("max", 0))
+		if full <= 0:
+			full = (w.players[owner] as Player).effective_hitpoints_for(card)
+		card.set_meta("map_max_hp", maxi(full, int(ud.get("hp", 1))))
 		if card is Unit:
 			(card as Unit).HitPoints = int(ud.get("hp", 1))
 		elif card is Building:
 			(card as Building).HitPoints = int(ud.get("hp", 1))
 		if ud.has("tag"):
 			card.set_meta("tag", str(ud["tag"]))
-			if int(ud.get("max", 0)) > 0:
-				card.set_meta("map_max_hp", int(ud["max"]))
 			if ud.has("pace"):
 				card.set_meta("pace", int(ud["pace"]))
 		w._put(owner, card, key_to_hex(str(ud["key"])))
